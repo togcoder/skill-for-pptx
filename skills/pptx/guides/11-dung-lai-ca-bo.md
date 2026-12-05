@@ -166,3 +166,9 @@ Ver5 lấy bộ Ver4 đã bị loại làm nền 26/38 slide, qua `check` 8/9 nh
 8. **Mỗi đợt 5–8 slide:** dựng → render → mở **từng ảnh 1920×1080** → đặt cũ/mới cạnh nhau → sửa → đợt sau.
 9. **`check` không phải thước đo chất lượng;** phải chấm tầng 2 (mắt) và so bản gốc từng slide.
 10. **Tự quyết từ nguồn** (cause–branch, cặp video, chart type...): đọc sơ đồ/notes/bản gốc; chỉ hỏi khi nguồn mâu thuẫn thật.
+11. **Bản người dùng sửa tay là nguồn, và phải so tới từng đoạn.** File người dùng vừa sửa có thể khác ở
+    màu, cỡ chữ, chữ trong biểu đồ — không chỉ vị trí và câu chữ. So từng run/chart trước khi dựng lại;
+    đừng "chuẩn hoá" một khác biệt của người dùng mà không hỏi (guide 15, mục 1).
+12. **Sau khi lưu, mở bằng PowerPoint một lần.** `python-pptx` có thể để `r:embed` trỏ vào quan hệ đã bị
+    bỏ (target `NULL`) hoặc giữ đuôi part viết hoa (`….MOV`); cả hai làm PowerPoint từ chối mở file.
+    Sửa trong script dựng rồi mở lại (guide 15, mục 2).

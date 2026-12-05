@@ -14,6 +14,12 @@ Regenerate everything with the commands at the end.
 | `corpus_motion_design.json` | 797 licensed real decks sampled from Zenodo10K (CC BY etc.), read XML-only over HTTP Range | How real people animate and typeset; the most motion-complex decks. |
 | `motion_phrases.json` | the 60 most motion-complex corpus decks | Object lifecycles and click-group shapes, i.e. what "complex" means in practice. |
 
+## Case studies
+
+| File | What it gives the guides |
+|---|---|
+| `case_studies/qcc-2026.md` | A delivered bilingual QCC deck: nine rebuild and timing failures that only PowerPoint frames caught, with the fix that held. Sanitized; no project asset or customer name. |
+
 ## Design: what designers do (Office themes)
 
 - **Type scale:**

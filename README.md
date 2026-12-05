@@ -76,6 +76,7 @@ Repo đang private nên trình cài cần quyền truy cập GitHub.
 | [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) | Phần nào chạy ở đâu |
 | [docs/COLLABORATION.md](docs/COLLABORATION.md), [research/tasks/INDEX.md](research/tasks/INDEX.md) | Cộng tác, sổ đăng ký mã task |
 | [docs/SOURCES.md](docs/SOURCES.md), [knowledge/README.md](knowledge/README.md) | Nguồn và dữ liệu tri thức |
+| [knowledge/case_studies/qcc-2026.md](knowledge/case_studies/qcc-2026.md) | Bài học hiện trường từ một bộ QCC song ngữ đã giao (sanitized) |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Nhật ký nghiên cứu theo task |
 | [docs/archive/](docs/archive/) | Tài liệu đã thay thế, giữ để tái lập |
 

@@ -54,6 +54,11 @@ duyệt). Vỏ cũ nằm cả trong slide master. "Đừng làm hỏng nội dun
 việc của **từng yếu tố** (luận điểm, bằng chứng, nhãn, dẫn mắt, cách làm, vỏ, trang trí), sắp bằng vùng
 (`arrange`), xuất ảnh, **mở ảnh ra nhìn**, viết ba điều tệ nhất, sửa, tối đa ba vòng.
 
+**Bộ đã giao, người dùng đã sửa tay, hoặc bản song ngữ:** đọc
+[guides/15-hien-truong-qcc.md](guides/15-hien-truong-qcc.md). So từng đoạn chữ và định dạng với bản người
+dùng sửa trước khi dựng lại; một hình có hai hiệu ứng phải có hai `grpId`; vật trong
+`mc:AlternateContent` không nằm trong `slide.shapes`; nhịp sau đo từ cuối nhịp trước, không quá 1 giây.
+
 **Tách thành phần dùng lại** (khung xương cá, thanh bước, Gantt, icon trong bộ cũ): đừng chụp ảnh và đừng
 vẽ lại. `extract` chỉ lấy ảnh/video gốc + manifest, **không** lấy hình vector; `cutout` chỉ dành cho một ảnh
 có nền đơn giản. Dùng `components` → `ungroup` / `component` để tách ra một file một-slide, rồi `place` để
@@ -62,7 +67,7 @@ dán lại: [guides/12-tach-thanh-phan.md](guides/12-tach-thanh-phan.md).
 Chọn **mức** chuyển động theo phòng, không theo số hiệu ứng: một lớp học cần ít
 hơn một sân khấu hội nghị. Đơn giản mà vừa tốt hơn phức tạp mà gượng (guide 6).
 
-## Mười bốn điều không làm (lỗi đã gặp thật trong dự án)
+## Mười lăm điều không làm (lỗi đã gặp thật trong dự án)
 
 1. **Bịa nội dung.** Không tự điền số, "100%", "Bước hoàn thiện"; thiếu thì hỏi.
 2. **Slide mở ra trống.** Vừa hiện, tiêu đề và khung chính phải đọc được ngay.
@@ -78,6 +83,9 @@ hơn một sân khấu hội nghị. Đơn giản mà vừa tốt hơn phức t�
 12. **Thêm thứ không có việc.** Câu tóm tắt tự viết, khẩu hiệu, số to, icon, khung thẻ, dải màu, ghi chú cách làm: không lên slide.
 13. **Kiểm bằng lệnh thay cho mắt.** "0 lỗi" vẫn có thể sai bố cục; mở ảnh, viết ra thấy gì, nộp mã nhìn.
 14. **Vá chồng lên vá.** Sửa trong script dựng, dựng lại từ bản gốc; không lấy bản lỗi làm nền.
+15. **Để một vật hiện sẵn trước khung của nó.** Vật trong `mc:AlternateContent` không có trong
+    `slide.shapes`; hai hiệu ứng nguyên hình dùng chung `grpId` cũng làm vật hiện ngay từ đầu. Kiểm khung
+    đầu của slide, không chỉ ảnh sau cùng (guide 15).
 
 ## Nếu bạn là model nhỏ hoặc nhanh
 
