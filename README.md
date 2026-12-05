@@ -21,6 +21,21 @@ kỹ thuật, đáp ứng đúng ý người dùng ngay từ lượt đầu.
 | svg | Vector, in ấn | [domains/svg](domains/svg/DOMAIN.md) |
 | cross | Điều phối giữa các ứng dụng | [domains/cross](domains/cross/DOMAIN.md) |
 
+## Bắt đầu nhanh
+
+```powershell
+git clone https://github.com/togcoder/skill-for-pptx.git
+cd skill-for-pptx
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+python scripts/pptx_tools.py inventory "duong/dan/deck.pptx"
+```
+
+- Cần **Python 3.12+**. Các lệnh mở PowerPoint (`look`, `glance`, `watch`) cần **Windows + PowerPoint 16**; các lệnh còn lại chạy được trên Linux/macOS.
+- Cài đặt, kiểm tra, lỗi thường gặp: [docs/QUICKSTART.md](docs/QUICKSTART.md).
+- Giấy phép: Apache License 2.0 ([LICENSE](LICENSE)); nguồn bên thứ ba giữ giấy phép riêng ([NOTICE](NOTICE)).
+
 - Bắt đầu tại **[HANDOFF.md](HANDOFF.md)**.
 - Cách agent làm việc: [lab/PROTOCOL.md](lab/PROTOCOL.md).
 - Các chuẩn nghiên cứu, phản biện, gộp dữ liệu và nơi đặt file:
@@ -60,13 +75,15 @@ phỏng.
 /plugin install pptx-motion@togcoder-pptx
 ```
 
-Repo đang private nên trình cài cần quyền truy cập GitHub.
+Repo công khai; cài plugin không cần quyền truy cập GitHub đặc biệt.
 
 ## Tài liệu
 
 | Tài liệu | Nội dung |
 |---|---|
 | [AGENTS.md](AGENTS.md) | Quy tắc cho mọi agent |
+| [docs/QUICKSTART.md](docs/QUICKSTART.md) | Cài đặt, chạy thử, kiểm tra, lỗi thường gặp |
+| [LICENSE](LICENSE), [NOTICE](NOTICE) | Apache 2.0 và ghi công bên thứ ba |
 | [HANDOFF.md](HANDOFF.md) | Bắt đầu nhanh, việc tiếp theo, prompt giao việc |
 | [domains/pptx/DOMAIN.md](domains/pptx/DOMAIN.md) | Trạng thái hiện tại của domain PowerPoint |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Sơ đồ module và luồng dữ liệu |
@@ -82,5 +99,6 @@ Repo đang private nên trình cài cần quyền truy cập GitHub.
 
 Các thí nghiệm cũ (E001–T018, đường dựng ChatGPT Work, writer patch v0.2–v0.5)
 được đóng băng để tái lập; xem [docs/CHANGELOG.md](docs/CHANGELOG.md). Demo dùng
-dữ liệu tổng hợp. Tài sản tham khảo bên ngoài chỉ giữ cục bộ. Repo riêng tư,
-chưa chọn giấy phép phát hành.
+dữ liệu tổng hợp. Tài sản tham khảo bên ngoài chỉ giữ cục bộ và giữ giấy phép
+riêng (xem [NOTICE](NOTICE)). Repo công khai, giấy phép
+[Apache License 2.0](LICENSE).

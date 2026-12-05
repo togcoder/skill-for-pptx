@@ -12,6 +12,23 @@ were true at the time. Task IDs and their branches are listed in
 
 
 
+## T107 [cross] Repository readiness: Apache-2.0, quickstart, pinned dependencies — 2026-12-05
+
+- Added `LICENSE` (Apache License 2.0) and `NOTICE` (third-party attributions). The README no longer says
+  the repository is private or unlicensed; it points at the licence and the Quickstart.
+- Added `docs/QUICKSTART.md`: Python 3.12 requirement, what needs Windows + PowerPoint 16, install and
+  verify steps, first commands, plugin install, common failures, layout table.
+- Added pinned `requirements.txt` (runtime) and `requirements-dev.txt` (adds pytest); CI now installs the
+  pinned file instead of an unversioned list. `pyproject.toml` carries the project metadata, Python floor,
+  dependency groups and pytest configuration.
+- `docs/ARCHITECTURE.md`: named the `pptx_tools.py` monolith (3,562 lines) as debt, recorded the target
+  package layout and linked issue #96 for the split. The repository is not yet pip-installable and the docs
+  now say so instead of implying a package.
+- `lab/tools/check_layout.py`: the root allowlist now accepts `LICENSE`, `NOTICE`, `pyproject.toml` and
+  `requirements*.txt` — standard project files that belong at the root. `tests/test_lab_layout.py` passes.
+  No product script changed.
+- `HANDOFF.md` records the public repo and the licence.
+
 ## T106 [pptx] QCC case study: what a delivered bilingual deck taught the skill — 2026-12-05
 
 - Added `knowledge/case_studies/qcc-2026.md`: a sanitized retrospective of a delivered 30–40 slide,

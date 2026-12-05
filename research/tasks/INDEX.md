@@ -138,5 +138,5 @@ status `claimed`, using the next free ID (**T108**). Push the row before you do
 | T104 | [pptx] Repair the skill and prove it end to end (brief 2026-11-11) | lead | `work/T104-lead-fix2` | review requested (A1–A3, A4, B1 v2 and B2 v2 done; owner's B4 verdict pending) | `experiments/T104-20261111-lead-repair-and-test/REPORT.md` |
 | T105 | [pptx] Clean out old skills and stale docs | claude | `work/T105-claude-cleanup-old-docs` | merged at the owner's word | `experiments/T105-20261112-claude-cleanup-old-docs/REPORT.md` |
 | T106 | [pptx] QCC case study: what a delivered bilingual deck taught the skill | lead | `work/T106-lead-qcc-case-study` | reviewed: accept-with-fixes (R1-R8 fixed) | `experiments/T106-20261205-lead-qcc-case-study/REPORT.md` |
-| T107 | [cross] Repository readiness: Apache-2.0, quickstart, pinned deps, packaging metadata | lead | `work/T107-lead-repo-readiness` | claimed | `experiments/T107-20261205-lead-repo-readiness/REPORT.md` |
+| T107 | [cross] Repository readiness: Apache-2.0, quickstart, pinned deps, packaging metadata | lead | `work/T107-lead-repo-readiness` | review requested | `experiments/T107-20261205-lead-repo-readiness/REPORT.md` |
 | T108 | *next free ID* | | | | |

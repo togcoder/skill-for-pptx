@@ -20,7 +20,7 @@ trình). Tệp này được **viết lại** mỗi lần bàn giao, không ghi 
 > Lưu tệp văn bản bằng **UTF-8 không BOM**. `lab/tools/check_layout.py` chặn mojibake, BOM, ký
 > tự điều khiển và mã task trùng.
 
-Repo: https://github.com/togcoder/skill-for-pptx (private). Chủ dự án: togcoder.
+Repo: https://github.com/togcoder/skill-for-pptx (public, Apache-2.0). Chủ dự án: togcoder.
 
 ## Mục tiêu không đổi
 

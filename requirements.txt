@@ -1,0 +1,11 @@
+# Runtime dependencies, pinned for reproducible installs (Python 3.12+).
+# CI installs requirements-dev.txt, which includes this file.
+# Keep in sync with [project].dependencies in pyproject.toml.
+lxml==6.1.1
+python-pptx==1.0.2
+Pillow==13.0.0
+python-docx==1.2.0
+openpyxl==3.1.5
+numpy==2.5.4
+scipy==1.18.1
+PyMuPDF==1.28.0

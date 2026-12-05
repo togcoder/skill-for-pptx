@@ -84,3 +84,27 @@ The scripts sit in `scripts/`, data in `knowledge/`, and the skills in
   `morph_studio.py propose`.
 - **Forge spec:** `slide_forge.py schema`.
 - **Design system:** `knowledge/design_system.json` (version 1.0.0).
+
+## Packaging and module size
+
+`scripts/pptx_tools.py` is **3,562 lines** and is both the CLI and the library
+the skill calls. That is known debt, not a design goal:
+
+- The skill and the guides call it as `python scripts/pptx_tools.py <command>`;
+  tests import it as a top-level module (`import pptx_tools`), so a split must
+  keep a compatibility shim.
+- There is no `src/` layout and no console script yet. `pyproject.toml` now
+  carries the project metadata, the Python floor (3.12) and the pinned
+  dependency groups; the repository is **not** pip-installable, and the
+  Quickstart says so. `pip install .` is deliberately not advertised.
+- Target layout: `src/skill_for_pptx/` with `cli.py`, `facts.py` (PowerPoint
+  COM), `glance/`, `theme/`, `rebuild/`, `components/`; a thin
+  `scripts/pptx_tools.py` shim keeps the documented commands working.
+- Tracked in **issue #96** with acceptance criteria: a `pptx-tools` console
+  script, identical output on the CLI fixtures, unbroken skill paths, and the
+  native Windows suite passing on PowerPoint 16.
+
+Until that lands: add new commands to the existing module (no second CLI),
+import it top-level in tests, and keep every new pure function free of COM so
+it can move without a PowerPoint session.
+

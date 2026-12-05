@@ -1,0 +1,53 @@
+# Metadata and tooling configuration.
+#
+# This repository ships as a Claude Code plugin (see .claude-plugin/). It is not
+# yet a pip-installable distribution: the toolbox runs from the checkout, so
+# `pip install .` is not supported. pyproject.toml carries the project metadata,
+# the pinned dependency set and the test configuration so tools and CI have one
+# source; the package split is tracked in docs/ARCHITECTURE.md.
+
+[project]
+name = "skill-for-pptx"
+version = "0.14.0"
+description = "PPTX guidance skill and toolbox for agentic slide work: theme, rebuild, layout, motion and evidence in PowerPoint"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "togcoder" }]
+keywords = ["powerpoint", "pptx", "presentation", "slides", "animation", "agent", "claude"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Office Suites",
+  "Topic :: Multimedia :: Graphics :: Presentation",
+]
+dependencies = [
+  "lxml==6.1.1",
+  "python-pptx==1.0.2",
+  "Pillow==13.0.0",
+  "python-docx==1.2.0",
+  "openpyxl==3.1.5",
+  "numpy==2.5.4",
+  "scipy==1.18.1",
+  "PyMuPDF==1.28.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+[project.urls]
+Homepage = "https://github.com/togcoder/skill-for-pptx"
+Issues = "https://github.com/togcoder/skill-for-pptx/issues"
+Source = "https://github.com/togcoder/skill-for-pptx"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Native PowerPoint tests are skipped unless PPTX_NATIVE=1; keep the default run
+# identical to CI.
+addopts = "-ra"

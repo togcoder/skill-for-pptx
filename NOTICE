@@ -1,0 +1,15 @@
+skill-for-pptx
+Copyright 2026 togcoder
+
+Licensed under the Apache License, Version 2.0 (see the LICENSE file).
+
+This distribution contains derived data and references to third-party work.
+Those works remain under their own licences; the Apache-2.0 grant above does
+not relicense them. See docs/SOURCES.md and knowledge/README.md.
+
+- Zenodo10K (PPTAgent): deck statistics derived from 797 decks; the source
+  dataset is 93% CC BY 4.0 and NC/ND decks were not redistributed.
+- Microsoft Office designer themes: colours, font pairs and type-scale
+  measurements only; no theme file is redistributed.
+- IBM Carbon motion and Material Design 3 easing tokens: Apache-2.0; used as
+  fitted easing values in knowledge/motion_phrases.json and docs.
