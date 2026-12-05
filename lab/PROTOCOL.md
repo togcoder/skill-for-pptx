@@ -48,10 +48,12 @@ the repository root**. Use `workspace/` for scratch.
 - **Cross-asset pipeline:** Follow `lab/protocols/04_cross_asset_pipeline.md`.
   Never embed raw, unprocessed graphics, unnormalized audio, or unverified
   tables into final deliverables. Pre-process assets with domain tools first.
-- **Local autonomy:** Agents operating locally have full authority to download
-  external resources (fonts, reference decks, sample files) and install any
-  libraries or tools needed for peak craft. All transient files belong in
-  `workspace/` and must be deleted when done.
+- **Bounded local autonomy:** Agents may create a project virtual environment, install the dependencies
+  pinned in `requirements.txt` into it, and use assets already licensed on the machine. They must ask
+  before downloading fonts, models, datasets or reference decks, and must not install into the system
+  Python, upload confidential decks/drawings to any web service, or run an installer from an unverified
+  source. Transient files belong in `workspace/` and are deleted when done. The full permission matrix is
+  `docs/SECURITY.md`.
 
 **4. Self-check.**
 

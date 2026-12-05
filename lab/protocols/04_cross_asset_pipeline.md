@@ -4,7 +4,7 @@
 > 1. Phát triển chéo (cross-domain) các kỹ năng cho Agentic AI: không chỉ tạo ra một tài nguyên đơn lẻ mà có thể tùy biến đa dạng, đáp ứng trọn vẹn nhu cầu người dùng.
 > 2. Nâng trải nghiệm người dùng lên mức cao nhất: thấu hiểu sâu sắc người dùng muốn gì và tạo ra sản phẩm đúng ý nhất ngay từ lượt đầu, triệt tiêu việc phải tạo đi tạo lại nhiều lần.
 > 3. Xâu chuỗi tiền xử lý đa công cụ: dùng công cụ chuyên biệt để tinh chỉnh tài nguyên (chỉnh/cắt/tách nền ảnh, chuẩn hóa âm thanh, dựng biểu đồ) trước khi lồng ghép chéo vào sản phẩm đích (slide, tài liệu, bảng tính, video).
-> 4. Toàn quyền thực thi cục bộ & Tự do tài nguyên: Agent được phép tải bất kỳ tài nguyên, font chữ, mô hình, hoặc cài đặt thư viện code nào cần thiết, với điều kiện giữ môi trường gọn gàng và xóa tệp tạm thời sau khi hoàn tất.
+> 4. Tự chủ cục bộ có giới hạn: Agent được tạo virtualenv của dự án và cài đúng bộ dependency đã pin; muốn tải font, mô hình, dataset hoặc deck tham chiếu phải hỏi chủ dự án; không cài vào Python hệ thống, không đưa tài liệu mật lên dịch vụ web. Ma trận quyền đầy đủ ở `docs/SECURITY.md`.
 
 ---
 
@@ -66,12 +66,19 @@ Mục tiêu tối thượng của công cụ không phải là bắt người d�
 
 ---
 
-## 3. Toàn quyền Cục bộ & Quy tắc Giữ gìn Vệ sinh Môi trường (Local Autonomy & Cleanliness Law)
+## 3. Tự chủ Cục bộ Có giới hạn & Quy tắc Giữ gìn Vệ sinh Môi trường (Bounded Local Autonomy & Cleanliness)
 
 Khi Agent đang làm việc cục bộ cho dự án này:
-* **Tự do cài đặt & tải về:**
-  - Được phép dùng `pip install`, `uv`, hoặc các trình quản lý gói để tải bất kỳ thư viện Python / JavaScript / hệ thống nào phục vụ chất lượng công việc.
-  - Được phép tải các bộ font chữ tiêu chuẩn, mô hình cục bộ, file mẫu tham chiếu từ các nguồn tin cậy.
+* **Được phép:**
+  - Tạo virtualenv của dự án và cài đúng bộ dependency đã pin trong `requirements.txt` / `requirements-dev.txt`.
+  - Dùng asset (font, ảnh, deck mẫu) đã có trên máy và đã có giấy phép cho mục đích dùng.
+* **Phải hỏi trước:**
+  - Tải font, mô hình, dataset, deck tham chiếu hoặc bất kỳ package nào ngoài bộ đã pin.
+* **Không được:**
+  - Cài vào Python hệ thống (không `sudo pip`, không sửa môi trường toàn máy).
+  - Tải font thương mại hoặc nguồn không rõ giấy phép, chạy installer từ nguồn không tin cậy.
+  - Đưa deck, bản vẽ hoặc ảnh mật lên dịch vụ web (kể cả dịch/OCR).
+  - Ma trận quyền đầy đủ: `docs/SECURITY.md`.
 * **Quy tắc Giữ gìn Vệ sinh Không gian:**
   - Mọi tệp tải về tạm thời, file scratch hoặc cache phục vụ chạy thử bắt buộc phải đặt trong thư mục được `.gitignore` bảo vệ: `workspace/` hoặc thư mục scratch riêng của phiên làm việc.
   - Nghiêm cấm xả tệp rác vào thư mục gốc (`root`) của repository.

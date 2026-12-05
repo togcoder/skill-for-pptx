@@ -8,7 +8,7 @@
 
 [project]
 name = "skill-for-pptx"
-version = "0.14.0"
+version = "0.15.0"
 description = "PPTX guidance skill and toolbox for agentic slide work: theme, rebuild, layout, motion and evidence in PowerPoint"
 readme = "README.md"
 requires-python = ">=3.12"
