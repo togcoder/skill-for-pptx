@@ -39,7 +39,9 @@ import coord  # noqa: E402  (T083: registry + single-writer checks)
 ROOT=Path(__file__).resolve().parents[2]
 ROOT_ALLOWED={".claude-plugin",".github",".gitignore",".git","AGENTS.md","HANDOFF.md","README.md","archive","commands",
               "docs","domains","examples","experiments","knowledge","lab","output","research","scripts","skills",
-              "tests","workspace","local-media",".venv","build","node_modules","__pycache__",".env",".pytest_cache"}
+              "tests","workspace","local-media",".venv","build","node_modules","__pycache__",".env",".pytest_cache",
+              # Standard project metadata and licence files: they belong at the root, not in a task folder.
+              "LICENSE","NOTICE","pyproject.toml","requirements.txt","requirements-dev.txt"}
 MEDIA=re.compile(r"\.(pptx|potx|docx|xlsx|svg|pdf|png|jpe?g|gif|mp4|mov|zip)$",re.I)
 OUTPUT_FROZEN_BEFORE="2026-11-01"
 NEW_REPORT_FROM=40
@@ -172,13 +174,20 @@ def _size_warnings(files):
     return out
 
 
-def problems():
+def _root_problems(root=None):
+    """Root entries that are not allowed, or media/office files at the root."""
+    root=ROOT if root is None else Path(root)
     out=[]
-    for p in ROOT.iterdir():
+    for p in root.iterdir():
         if p.name not in ROOT_ALLOWED:
             out.append(f"root: unexpected '{p.name}' (put outputs in experiments/<ID>/artifacts/ or workspace/)")
         elif p.is_file() and MEDIA.search(p.name):
             out.append(f"root: media/office file '{p.name}'")
+    return out
+
+
+def problems():
+    out=_root_problems()
     legacy=ROOT/"output"/"LEGACY.md"
     if legacy.is_file():
         allowed=set(re.findall(r"`([^`]+)`",legacy.read_text(encoding="utf-8")))
