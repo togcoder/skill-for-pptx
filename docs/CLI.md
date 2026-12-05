@@ -34,10 +34,10 @@ other command is plain Python and runs on Windows, Linux or macOS.
 | `shell DECK [--strip m1,r1] [--background HEX] [-o OUT]` | Where the old shell lives: master/layout shapes and shapes repeated at the same place on many slides. `--strip` removes them (animated objects stay); stripped text goes to `<out>.shell.json`. | no |
 | `fit DECK --into X,Y,W,H [--slides 2-36] [--skip NAME] -o OUT` | Scale each slide's content as one block into the area the theme leaves free; arrangement, ids and animation kept; text never below the floor. | no |
 | `arrange DECK SLIDE LAYOUT.json -o OUT` | Place shapes by regions (rows/columns with weights), no coordinates. Pictures and blocks fit their cell unstretched; words take the cell width. | no |
-| `retable DECK SLIDE [--fill FFFF00=0062AC] -o OUT` | Restyle a native table in place (a Gantt, a check sheet): text, merges and size kept; borders, fills and type follow the deck. | no |
-| `rechart DECK SLIDE --kind column\|bar\|line\|pie -o OUT` | Rebuild a chart (3D included) as a flat native chart from its own numbers, same place and id. | no |
+| `retable DECK SLIDE NAME [--fill FFFF00=0062AC] -o OUT` | Restyle a native table in place (a Gantt, a check sheet): text, merges and size kept; borders, fills and type follow the deck. | no |
+| `rechart DECK SLIDE NAME --kind column\|bar\|line\|pie -o OUT` | Rebuild a chart (3D included) as a flat native chart from its own numbers, same place and id. | no |
 | `cutout IMAGE -o OUT.png` | Take a plain background off a picture (a diagram frame, a logo): soft edges, inner parts kept, faint marks dropped, no fringe. | no |
-| `unstretch DECK SLIDE [--box] -o OUT` | Undo a stretched picture: crop it to its frame, or with `--box` resize the frame to the picture. | no |
+| `unstretch DECK SLIDE NAME [--box] -o OUT` | Undo a stretched picture: crop it to its frame, or with `--box` resize the frame to the picture. | no |
 | `scale DECK SLIDE NAME… --by F -o OUT` | Shrink or grow a set of shapes as one block: places, sizes, font sizes, line widths, table cells and the motion paths inside it; ids and animation kept. | no |
 
 ## Reusable components
@@ -46,7 +46,7 @@ other command is plain Python and runs on Windows, Linux or macOS.
 |---|---|---|
 | `components DECK [--slide N]` | What on a slide could become a component: groups, tables, charts, pictures, full-slide backgrounds. | no |
 | `ungroup DECK SLIDE [--all-groups] -o OUT` | Flatten groups into separate, correctly placed shapes. | no |
-| `component DECK SLIDE [--name N] [--exclude N] --freeze -o OUT.pptx` | One-slide component trimmed to its shapes, theme optionally frozen; `--png` renders a preview. | `--png` only |
+| `component DECK SLIDE [--name N] [--exclude N] [--freeze] -o OUT.pptx` | One-slide component trimmed to its shapes, theme optionally frozen; `--png` renders a preview. | `--png` only |
 | `place COMPONENT DECK --slide N -o OUT` | Put the component back onto a slide; pictures and text stay editable. | no |
 
 ## Write and verify motion

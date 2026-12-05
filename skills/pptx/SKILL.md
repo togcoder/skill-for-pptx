@@ -59,7 +59,7 @@ Autonomy without a budget burns tokens; a budget without a stop rule ships fault
 - **Done means all four:**
   1. `glance` reports no faults, **or** every remaining fault has a one-line reason the user can accept (for example, the fault is in the source deck);
   2. you opened every `slide-NN.png` at full size and submitted the `seen` codes for all of them;
-  3. `check` passes (12/12 with a map, 6/6 without), and `numbers` reports nothing missing;
+  3. `check` passes (13/13 with a map, 7/7 without), and `numbers` reports nothing missing;
   4. you opened the `watch` strips for the slides you changed.
 - Never write "0 faults" before you have run `glance` yourself and opened the images. A subagent's report does not count.
 

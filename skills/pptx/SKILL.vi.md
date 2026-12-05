@@ -81,7 +81,7 @@ giới hạn cứng, không phải gợi ý.
   1. `glance` không còn lỗi, **hoặc** mỗi lỗi còn lại có một dòng lý do người dùng chấp nhận được (ví dụ
      lỗi có sẵn trong bộ gốc);
   2. đã mở từng `slide-NN.png` cỡ lớn và nộp mã `seen` cho tất cả;
-  3. `check` đạt (12/12 khi có map, 6/6 khi không), và `numbers` không báo mất số nào;
+  3. `check` đạt (13/13 khi có map, 7/7 khi không), và `numbers` không báo mất số nào;
   4. đã mở dải `watch` của các slide đã sửa.
 - Không viết "0 lỗi" trước khi tự chạy `glance` và mở ảnh. Báo cáo của subagent không tính.
 

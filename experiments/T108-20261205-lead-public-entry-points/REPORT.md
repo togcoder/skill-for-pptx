@@ -17,12 +17,12 @@ guidance layer. No product script changed.
 
 | Risk | Fix in this PR |
 |---|---|
-| Tool confusion: README, the `pptx_tools.py` docstring and `scripts/` disagree | [docs/CLI.md](../docs/CLI.md) is the canonical list of all 23 commands (grouped, PowerPoint requirement, exit codes). [scripts/README.md](../scripts/README.md) separates the entry point, libraries, product tools, bridges, fixtures, experimental modules and frozen writers. README and SKILL list only existing commands. `tests/test_cli_docs.py` parses `--help` and fails if a documented command is missing or a doc names a nonexistent one. |
+| Tool confusion: README, the `pptx_tools.py` docstring and `scripts/` disagree | [docs/CLI.md](../../docs/CLI.md) is the canonical list of all 23 commands (grouped, PowerPoint requirement, exit codes). [scripts/README.md](../../scripts/README.md) separates the entry point, libraries, product tools, bridges, fixtures, experimental modules and frozen writers. README and SKILL list only existing commands. `tests/test_cli_docs.py` parses `--help` and fails if a command is missing, duplicated in `docs/CLI.md`, or a doc names a nonexistent one. |
 | Vietnamese entry points | `README.md`, `skills/pptx/SKILL.md`, `skills/pptx/CARD.md` are English; `README.vi.md`, `SKILL.vi.md`, `CARD.vi.md` keep the Vietnamese text for the owner. `skills/pptx/guides/README.md` is an English index of the 15 guides; the full translation is issue #99. |
-| No versioning / release policy | [CHANGELOG.md](../CHANGELOG.md) (Keep a Changelog) with 0.15.0; [docs/RELEASING.md](../docs/RELEASING.md) defines SemVer, what counts as breaking, deprecation and the release checklist. `pyproject.toml` and `.claude-plugin/plugin.json` are bumped to 0.15.0. The tag/release are made after merge (see below). |
-| "Full local autonomy" red flag | The `AGENTS.md` rule is now **bounded** local autonomy: project venv + pinned dependencies only; ask before downloads; no system Python, unverified installers or confidential uploads. [docs/SECURITY.md](../docs/SECURITY.md) has the permission matrix, supply chain, font licensing, confidentiality and an incident checklist. |
+| No versioning / release policy | [CHANGELOG.md](../../CHANGELOG.md) (Keep a Changelog) with 0.15.0; [docs/RELEASING.md](../../docs/RELEASING.md) defines SemVer, what counts as breaking, deprecation and the release checklist. `pyproject.toml` and `.claude-plugin/plugin.json` are bumped to 0.15.0. The tag/release are made after merge (see below). |
+| "Full local autonomy" red flag | The `AGENTS.md` rule is now **bounded** local autonomy: project venv + pinned dependencies only; ask before downloads; no system Python, unverified installers or confidential uploads. [docs/SECURITY.md](../../docs/SECURITY.md) has the permission matrix, supply chain, font licensing, confidentiality and an incident checklist. |
 | No quantitative exit criteria | The skill has a **loop budget**: 5–8 slide batches, at most 3 `glance` rounds per batch, at most 2 full re-renders, and four "done" conditions (clean or justified faults, every image opened + `seen`, `check`/`numbers`, `watch` reviewed). Guide 8 carries the same rules in Vietnamese. |
-| Agent setup only for Claude Code | [docs/AGENT_SETUP.md](../docs/AGENT_SETUP.md): Claude Code plugin and checkout, OpenCode, Codex CLI, Cursor, plain shell; common requirements and a verification checklist. |
+| Agent setup only for Claude Code | [docs/AGENT_SETUP.md](../../docs/AGENT_SETUP.md): Claude Code plugin and checkout, OpenCode, Codex CLI, Cursor, plain shell; common requirements and a verification checklist. |
 
 ## Decisions
 
@@ -42,7 +42,7 @@ guidance layer. No product script changed.
 - `python scripts/pptx_tools.py --help` → 23 subcommands; `docs/CLI.md` documents all 23; the new test
   asserts the sets match.
 - `python lab/tools/check_layout.py` → `layout OK`.
-- `python -m pytest tests -q` → **655 passed, 14 skipped**, 63 subtests passed.
+- `python -m pytest tests -q` → **656 passed, 14 skipped**, 63 subtests passed.
 - Link check over README, SKILL, CARD, CLI, SECURITY, AGENT_SETUP, RELEASING, scripts/README and the guide
   index: all relative links resolve.
 - CI runs Ubuntu + Windows on the pinned requirements.

@@ -34,7 +34,7 @@ dùng ở **ba chỗ** (cột cuối).
 |---|---|---|
 | **1. Hiểu** | (1) Bóc tách: `extract`, `inventory`, `look`; chạy `watch --slides` cho mọi slide có từ 20 hiệu ứng và nhìn dải ảnh, ghi mỗi slide kể cơ chế gì. (2) Hỏi cho tới khi hiểu (mục 1, phần cuối), viết **bản hiểu ý** và `map.json`. (3) Dựng **3 slide mẫu**, trong đó có slide khó giữ nhất (sơ đồ chuẩn, mô phỏng); `check` đạt trên 3 slide đó. | Duyệt bản hiểu ý. Duyệt 3 slide mẫu: chưa ổn thì sửa mẫu, không làm tiếp. |
 | **2. Làm** | Dựng trên bản sao bộ gốc, mỗi đợt một phần câu chuyện (không quá 8 slide). Sau mỗi đợt: `check --map`, `inventory`, `look`, và nhìn **từng** slide của đợt. Xong cả bộ thì làm chuyển động (mục 6, 7). | Không dừng, trừ khi gặp điều bản hiểu ý chưa nói: khi đó hỏi, đừng đoán. Người dùng góp ý giữa chừng: xếp loại theo mục 1, "Sau khi đã hiểu"; sửa nhỏ thì làm luôn, hiểu sai thì hỏi lại đúng phần sai. |
-| **3. Kiểm** | `glance` không còn lỗi, từng slide đã mở ở cỡ lớn, từng cặp `compare` đã xem (mục 13). Rồi `check` đạt 12/12 khi có `--map` (6/6 khi chưa có map), rồi chấm tầng 2 (dưới đây). Tốt nhất là một phiên khác, model khác, chưa đọc báo cáo của người dựng. Không có thì agent tự chấm và ghi rõ "tự chấm". | Người dùng mở file, đọc bảng điểm. |
+| **3. Kiểm** | `glance` không còn lỗi, từng slide đã mở ở cỡ lớn, từng cặp `compare` đã xem (mục 13). Rồi `check` đạt 13/13 khi có `--map` (7/7 khi chưa có map), rồi chấm tầng 2 (dưới đây). Tốt nhất là một phiên khác, model khác, chưa đọc báo cáo của người dựng. Không có thì agent tự chấm và ghi rõ "tự chấm". | Người dùng mở file, đọc bảng điểm. |
 
 Mỗi bước ghi kết quả ra file (bản hiểu ý, map, mẫu, bộ slide, bảng điểm). Vì vậy một phiên khác hoặc một
 agent khác đọc file là làm tiếp được, không cần nhớ phiên trước.
@@ -103,17 +103,26 @@ python scripts/pptx_tools.py check goc.pptx moi.pptx --map map.json
 python scripts/pptx_tools.py inventory moi.pptx
 ```
 
-`check` có 9 cổng:
+`check` có **13 cổng**: 7 cổng luôn chạy và 6 cổng chỉ chạy khi có `--map`.
 
-1. kiểu chuyển slide chỉ còn Fade, Morph hoặc không có;
-2. không hiệu ứng nào trỏ tới vật thể đã xóa;
-3. đủ video;
-4. video tràn slide (trừ slide người dùng đã đồng ý để nhỏ);
-5. đủ số liệu;
-6. ảnh gốc không bị cắt chặt hơn bản gốc;
-7. mọi slide gốc đều có mặt trong map;
-8. slide `keep` đủ hiệu ứng;
-9. ảnh gốc nằm đúng slide.
+Luôn chạy (7):
+
+1. biểu đồ có XML hợp lệ;
+2. kiểu chuyển slide chỉ còn Fade, Morph hoặc không có;
+3. không hiệu ứng nào trỏ tới vật thể đã xóa;
+4. đủ video;
+5. video tràn slide (trừ slide người dùng đã đồng ý để nhỏ);
+6. đủ số liệu;
+7. ảnh gốc không bị cắt chặt hơn bản gốc.
+
+Khi có `--map` (6):
+
+8. mọi slide gốc đều có mặt trong map;
+9. slide `keep` đủ hiệu ứng;
+10. ảnh gốc nằm đúng slide;
+11. đủ biểu đồ (không mất loại);
+12. dữ liệu biểu đồ không đổi hoặc không mất;
+13. bảng còn đủ và không bị rỗng ruột.
 
 Lệnh còn liệt kê những ảnh không lấy từ bộ gốc, để người chấm nhìn từng ảnh. `inventory` kiểm thêm: một
 hoặc hai font, 3–6 cỡ chữ, không chữ nào nhỏ hơn mốc.

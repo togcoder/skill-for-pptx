@@ -32,7 +32,10 @@ chart synthesis) before compound assembly into target applications (pptx, docx, 
 - Domain cards may reject a cross-layer rule for their domain, with reasons.
 - **Pre-process before embedding (`lab/protocols/04`):** Never embed raw, unprocessed assets. Images must be cropped/masked; audio must be normalized (-14 LUFS); data must be verified in spreadsheets before embedding.
 - **Office Interoperability Law (`T047`):** Charts shared between Excel and PowerPoint/Word must either maintain a live external link (`TargetMode="External"`) or embed the full multi-sheet SheetCraft model, and maintain synchronized cache values (`<c:numCache>`, `<c:strCache>`) so that clicking "Edit Data in Excel" opens the real calculation model.
-- **Local autonomy & hygiene:** Full authority to download external assets and libraries locally; all transient scratch files must remain in `workspace/` and be cleaned up when done.
+- **Bounded local autonomy & hygiene:** A project venv with the pinned dependencies and assets already
+  licensed on the machine are allowed; downloading fonts/models/datasets needs the owner's approval; no
+  system-Python installs, unverified installers or confidential uploads. The full matrix is
+  `docs/SECURITY.md`.
 
 ## State (2026-11-04)
 - T044 added Protocol 04 (Cross-Asset Pipeline & Local Autonomy Charter) per official owner mandate.

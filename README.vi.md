@@ -21,7 +21,7 @@ pip install -r requirements-dev.txt
 python scripts/pptx_tools.py inventory "duong/dan/deck.pptx"
 ```
 
-- Cần **Python 3.12+**. Các lệnh mở PowerPoint (`look`, `glance`, `watch`) cần **Windows + PowerPoint 16**;
+- Cần **Python 3.12+**. Các lệnh mở PowerPoint (`look`, `glance`, `watch`, `compare`) cần **Windows + PowerPoint 16**;
   các lệnh còn lại chạy được trên Linux/macOS.
 - Cài đặt, kiểm tra, lỗi thường gặp: [docs/QUICKSTART.md](docs/QUICKSTART.md).
 - Bản này không phải pip package; việc tách package ở [issue #96](https://github.com/togcoder/skill-for-pptx/issues/96).

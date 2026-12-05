@@ -45,7 +45,7 @@ Open Claude Code in the deck's folder and add this to its `CLAUDE.md` (or the re
 - Read `C:\tools\skill-for-pptx\skills\pptx\SKILL.md` before any slide work.
 - Run the toolkit only through:
   `python "C:\tools\skill-for-pptx\scripts\pptx_tools.py" <command> …`
-- Python 3.12+, `PYTHONUTF8=1` on Windows; `look`/`glance`/`watch` need PowerPoint 16.
+- Python 3.12+, `PYTHONUTF8=1` on Windows; `look`/`glance`/`watch`/`compare` need PowerPoint 16.
 - Do not call other files in `scripts/`; see `scripts/README.md`.
 ```
 
@@ -86,7 +86,7 @@ alwaysApply: false
 Read C:\tools\skill-for-pptx\skills\pptx\SKILL.md before editing slides.
 Use only: python "C:\tools\skill-for-pptx\scripts\pptx_tools.py" <command> …
 Full command list: C:\tools\skill-for-pptx\docs\CLI.md.
-Windows + PowerPoint 16 is required for look/glance/watch.
+Windows + PowerPoint 16 is required for look/glance/watch/compare.
 ```
 
 ## Plain shell / any other agent

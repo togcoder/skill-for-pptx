@@ -7,7 +7,8 @@ English in [docs/CLI.md](../../../docs/CLI.md).
 
 | # | English title | Use it when | File |
 |---|---|---|---|
-| 1 | Audience and outline | You are starting a deck, or a large job needs the user's intent restated | `1-nguoi-nghe-va-dan-y.md` || 2 | Identity | Choosing logo, colours, fonts, a reference document | `2-nhan-dien.md` |
+| 1 | Audience and outline | You are starting a deck, or a large job needs the user's intent restated | `1-nguoi-nghe-va-dan-y.md` |
+| 2 | Identity | Choosing logo, colours, fonts, a reference document | `2-nhan-dien.md` |
 | 3 | Layout | Placing the point, the object, the eye path | `3-bo-cuc.md` |
 | 4 | Type and colour | Type scale, contrast, colour roles | `4-chu-va-mau.md` |
 | 5 | Images, numbers, charts | Evidence photos, charts, tables, numbers | `5-anh-so-do-bieu-do.md` |

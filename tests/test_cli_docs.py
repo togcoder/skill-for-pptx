@@ -36,6 +36,12 @@ class CliDocs(unittest.TestCase):
         missing = sorted(name for name in EXPECTED if not re.search(rf"`{name}\b", text))
         self.assertEqual(missing, [], f"docs/CLI.md does not document: {missing}")
 
+    def test_cli_reference_lists_each_command_once(self):
+        text = (ROOT / "docs" / "CLI.md").read_text(encoding="utf-8")
+        names = [m.group(1) for m in re.finditer(r"(?m)^\|\s*`([a-z][a-z-]*)\b", text)]
+        self.assertEqual(len(names), len(set(names)), f"duplicate command rows: {names}")
+        self.assertEqual(set(names), EXPECTED)
+
     def test_no_fake_command_in_the_entry_points(self):
         names = cli_names()
         for rel in ("README.md", "skills/pptx/SKILL.md", "skills/pptx/CARD.md"):

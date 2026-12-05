@@ -2,7 +2,7 @@
 
 This is the chronological record each task wrote when it finished. It used to
 be `docs/STATUS.md`; since T034 the current state lives in
-[STATUS.md](STATUS.md), and this file is append-only history. The entries are
+[STATUS.md](archive/STATUS.md), and this file is append-only history. The entries are
 kept verbatim: older ones mention test counts, versions and "next steps" that
 were true at the time. Task IDs and their branches are listed in
 [research/tasks/INDEX.md](../research/tasks/INDEX.md).
