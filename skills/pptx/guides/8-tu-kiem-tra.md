@@ -53,6 +53,31 @@ chuỗi hiệu ứng) có thêm ba khung giữa chừng. **Mở và nhìn từng
 Sửa rồi chạy lại `watch --slides` cho các slide vừa sửa. Chưa chạy `watch` và chưa nhìn dải ảnh thì
 không được nói "chuyển động ổn".
 
+### Khi `watch` báo DEAD hoặc bỏ sót lần bấm
+
+`watch` chạy trình chiếu thật, nhưng đã có lần bỏ sót một nhóm bấm (bộ QCC; nguyên nhân chưa tách
+được). Trước khi xoá một lần bấm vì lệnh báo `NOTHING CHANGES`:
+
+1. đếm hiệu ứng của slide trong PowerPoint (`TimeLine.MainSequence.Count`) hoặc xem `p:timing` của slide;
+2. nếu slide có hiệu ứng, chạy lại `watch --slides N` hoặc bấm tay đúng slide đó.
+
+Lần bấm thật sự chết mới là lỗi; "lệnh không thấy" chưa phải bằng chứng. Lỗi này đã gặp trên bộ QCC
+(một slide có hiệu ứng, `watch` báo 0 lần bấm) — xem guide 15.
+
+### Quay cả trình chiếu khi thứ tự là điểm phải chấm
+
+Ảnh tĩnh và dải `watch` cho thấy từng mốc; chúng không cho thấy **thứ tự** giữa các vật trong một nhịp
+dài. Khi slide có mô phỏng dài, chuỗi hiệu ứng dày, hoặc người dùng phàn nàn "hiện một phần lên trước":
+
+- quay trình chiếu bằng PowerPoint `CreateVideo` (hoặc `powerpoint_render.ps1`), rồi cắt thành ảnh có
+  ghi thời gian;
+- xem từng slide: không vật nào hiện trước khung chứa nó, không khung nào trống quá ~0,5 giây, không
+  đường/mũi tên trỏ vào chỗ trống, chờ giữa hai nhịp không quá ~1 giây;
+- một slide đứng ngay sau slide có video có thể trễ 1–2 giây trong bản quay; quay riêng slide đó trước
+  khi kết luận.
+
+Quay cả bộ tốn thời gian; chỉ cần cho các slide đã sửa và các slide có mô phỏng. Chi tiết ở guide 15.
+
 Khi lệnh đang chạy, cửa sổ trình chiếu nằm gần hết ngoài mép phải màn hình (ló ra một dải mỏng).
 Đừng thu nhỏ hay đóng nó.
 
@@ -72,6 +97,7 @@ thấy đúng lúc đó, không phải đoán.
 - Các khối có thẳng hàng không? Tiêu đề có ở cùng một chỗ với các slide khác không?
 - Có một khối nhỏ treo trên nền trống không?
 - Ảnh có bị méo, bị cắt mất chủ thể, hay quá nhỏ không?
+- Ảnh bằng chứng có bị xoay/nghiêng không? (Lệnh `glance` không đọc góc xoay; phải nhìn ảnh.)
 - Chữ có đủ tương phản với nền không, nhất là chữ nhạt và chữ trên ảnh?
 - Slide này có giống y hệt kiểu slide liền trước không?
 - Có số liệu hay nhãn nào bạn tự nghĩ ra không?

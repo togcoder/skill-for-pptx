@@ -27,7 +27,9 @@ hãy làm cho cú cắt trở nên hiển nhiên.
 ## Luật
 
 1. **Slide mở ra phải đọc được ngay.** Tiêu đề, khung, trục biểu đồ, ảnh nền đều có mặt từ đầu. Chỉ
-   những thứ người nói **sắp nói tới** mới chờ lần bấm.
+   những thứ người nói **sắp nói tới** mới chờ lần bấm. Vật không có hiệu ứng vào, vật trong
+   `mc:AlternateContent`, và hai hiệu ứng nguyên hình dùng chung `grpId` đều hiện sẵn từ khung đầu —
+   kiểm ba trường hợp này ở guide 15, mục 3.
 2. **Một lần bấm là một ý người nói nói ra.** Không chia một câu thành ba lần bấm. Không bắt bấm sáu
    lần ở slide bìa: bìa không có lần bấm nào.
 3. **Mỗi lúc chỉ một thứ chuyển động.** Những thứ cùng nhóm thì xuất hiện cùng một lần bấm, cách nhau

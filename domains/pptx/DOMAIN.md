@@ -96,7 +96,18 @@ Skill: `skills/pptx` (the older skills were removed in T105).
   fade-in with a 0.40 s blank. Verified at rung 5, PowerPoint 16.0 build 17932;
   see `experiments/T064-20261104-opencode-native-3d/REPORT.md`.
 
-## State (2026-11-11)
+## State (2026-12-05)
+- **Field case study (T106):** the same QCC deck was delivered through three phases — theme rebuild, rebuild
+  from the owner's hand-edited file, then an English/Japanese pair for every slide (about 60 slides). Nine
+  failures were reproduced and fixed; the ones that matter here are: a shape shown at `t=0` because two
+  effects shared one `grpId`; shapes inside `mc:AlternateContent` missing from `slide.shapes`; waits measured
+  from the start of a beat; owner hand-edits lost by a compare that ignored per-run colour/size and chart
+  text; a save that left a dangling `r:embed` and an upper-case `.MOV` part; duplicated slides keeping old
+  `spid`s; Japanese runs given the Latin font. Motion evidence is rung 5 (CreateVideo frames reviewed;
+  COM click captures were a working check, not a rung-6 audit). The deck was presented and accepted by
+  the owner, not audited click by click. The rules are
+  guide 15; the evidence is `knowledge/case_studies/qcc-2026.md`. Issue #83's rotation, empty-card and
+  two-different-marks chrome faults remain open — `glance` never reads `Shape.Rotation`.
 - **Cleanup (T105):** `skills/pptx` is the only PPTX skill the plugin loads (plus `script-writer`); the
   older skills and `/animate-deck`, `/forge-deck` were removed; stale docs archived.
   - **Theme hardening & workflow guards (T102, issue 83; adopted in T104):** `glance` now reads native

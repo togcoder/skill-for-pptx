@@ -12,6 +12,24 @@ were true at the time. Task IDs and their branches are listed in
 
 
 
+## T106 [pptx] QCC case study: what a delivered bilingual deck taught the skill — 2026-12-05
+
+- Added `knowledge/case_studies/qcc-2026.md`: a sanitized retrospective of a delivered 30–40 slide,
+  20×11.25 in English/Japanese QCC report built with guides 10/11/13/14. Nine failures, their causes and the
+  fixes that held: shared `grpId` on two effects of one shape (shown at `t=0`); `mc:AlternateContent` shapes
+  missing from `slide.shapes`; waits measured from a beat's start; owner hand-edits reverted by a compare that
+  ignored per-run colour/size and chart text; a `python-pptx` save with a dangling `r:embed` and an upper-case
+  `.MOV` part; duplicated slides keeping old `spid`s; Latin font set on Japanese runs; ordering faults invisible
+  in still frames; `watch` under-reporting a click group. Evidence rung 5 (CreateVideo frames reviewed;
+  COM click captures were a working check, not a rung-6 audit); the deck was presented and accepted, not
+  audited click by click.
+- Added `skills/pptx/guides/15-hien-truong-qcc.md` (the rules) and linked it from `SKILL.md`; added rule 15
+  ("no object visible before its frame"). Guide 6 names the three "visible at `t=0`" causes; guide 8 adds the
+  `watch` caveat and the record-the-show check; guide 11 adds the owner-edit and save preflight laws.
+- `knowledge/README.md`, `README.md` and `domains/pptx/DOMAIN.md` updated. No script changed; the new rules
+  are guidance only (D011). Open gaps are named, not fixed: issue #83's rotation, empty-card and
+  two-different-marks chrome checks.
+
 ## T105 [pptx] Clean out old PPTX skills and stale docs — 2026-11-12
 
 - Removed `skills/deck-director`, `skills/pptx-motion`, `skills/pptx-motion-director`, `skills/slide-forge` and
