@@ -25,7 +25,7 @@ review items rather than ask again.
 | `.github/workflows/tests.yml` | Installs `requirements-dev.txt` instead of an unversioned package list. |
 | `docs/QUICKSTART.md` | New: Python floor, what needs Windows + PowerPoint 16, install/verify, first commands, plugin install, common failures, layout table, licence. |
 | `README.md` | New quickstart section; the "private / unlicensed" sentences are corrected to public + Apache-2.0; docs table gains Quickstart, LICENSE and NOTICE. |
-| `HANDOFF.md` | Records the public repo and the licence. |
+| `HANDOFF.md` | Not changed in this branch: `check_layout.py` blocks `HANDOFF.md` on any non-main branch (D006). The lead makes the public/licence correction directly on `main` after merge. |
 | `docs/ARCHITECTURE.md` | New "Packaging and module size" section: names the monolith debt, target `src/skill_for_pptx/` layout, and links issue #96. |
 | `lab/tools/check_layout.py` | Root allowlist accepts the standard project files above; the checker was rejecting `LICENSE`, `NOTICE`, `pyproject.toml` and `requirements*.txt`. |
 | `docs/CHANGELOG.md` | T107 entry. |

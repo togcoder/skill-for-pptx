@@ -27,7 +27,8 @@ were true at the time. Task IDs and their branches are listed in
 - `lab/tools/check_layout.py`: the root allowlist now accepts `LICENSE`, `NOTICE`, `pyproject.toml` and
   `requirements*.txt` — standard project files that belong at the root. `tests/test_lab_layout.py` passes.
   No product script changed.
-- `HANDOFF.md` records the public repo and the licence.
+- `HANDOFF.md` is not touched here: the layout guard blocks it on a work branch (D006); the lead corrects
+  the private/licence line directly on `main`.
 
 ## T106 [pptx] QCC case study: what a delivered bilingual deck taught the skill — 2026-12-05
 
