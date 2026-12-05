@@ -3,7 +3,7 @@
 Since T040: every new title starts with its domain in brackets: `[pptx]`, `[docx]`, `[xlsx]`, `[svg]` or `[cross]` (see `domains/README.md`). Lifecycle: `lab/PROTOCOL.md`. A row may carry `review requested` / `reviewed: <verdict>`.
 
 This file is the one place to take a task ID. Before starting, add a row with
-status `claimed`, using the next free ID (**T108**). Push the row before you do
+status `claimed`, using the next free ID (**T109**). Push the row before you do
 expensive work. IDs are never reused. T024 was taken three times in parallel,
 so those rows carry a suffix. The experiment folders keep the names they were
 created with.
@@ -127,7 +127,7 @@ owner's machine. The "Agent" column comes from claims and reports.
 | T095 | [pptx] Guide 10 fixes from T094: diagram form and notes are content, no blank opening; inventory theme fonts and fills; numbers per slide | claude | `work/T095-claude-guide10-fixes` | review requested | `experiments/T095-20261109-claude-guide10-fixes/REPORT.md` |
 | T096 | [pptx] Style from a reference PDF; small-text floor scaled to slide size | claude | `work/T096-claude-sample-style-and-scaled-floor` | review requested | `experiments/T096-20261109-claude-sample-style-and-scaled-floor/REPORT.md` |
 | T097 | [pptx] Rebuild an existing deck with agents: extract, score, staged pipeline | claude | `work/T097-claude-rebuild-pipeline` | review requested (stacked on T096) | `experiments/T097-20261109-claude-rebuild-pipeline/REPORT.md` |
-status `claimed`, using the next free ID (**T108**). Push the row before you do
+status `claimed`, using the next free ID (**T109**). Push the row before you do
 
 | T098 | [pptx] Extract reusable components from an existing deck: vector groups, ungroup, background removal, component library | dsh | \work/T098-dsh-component-extraction\ | main (lead review: accept; owner-authorized merge) | \experiments/T098-20261110-dsh-component-extraction/REPORT.md\ |
 | T099 | [pptx] Apply actionable review findings: number parsing, sample errors, table fills, image API | lead | \work/T099-lead-followup-review-fixes\ | review requested (PR #82) | \experiments/T099-20261110-lead-followup-review-fixes/REPORT.md\ |
@@ -139,4 +139,5 @@ status `claimed`, using the next free ID (**T108**). Push the row before you do
 | T105 | [pptx] Clean out old skills and stale docs | claude | `work/T105-claude-cleanup-old-docs` | merged at the owner's word | `experiments/T105-20261112-claude-cleanup-old-docs/REPORT.md` |
 | T106 | [pptx] QCC case study: what a delivered bilingual deck taught the skill | lead | `work/T106-lead-qcc-case-study` | merged (PR #95) | `experiments/T106-20261205-lead-qcc-case-study/REPORT.md` |
 | T107 | [cross] Repository readiness: Apache-2.0, quickstart, pinned deps, packaging metadata | lead | `work/T107-lead-repo-readiness` | merged (PR #98) | `experiments/T107-20261205-lead-repo-readiness/REPORT.md` |
-| T108 | *next free ID* | | | | |
+| T108 | [cross] Public entry points: English docs, CLI canon, bounded autonomy, release policy | lead | `work/T108-lead-public-entry-points` | claimed | `experiments/T108-20261205-lead-public-entry-points/REPORT.md` |
+| T109 | *next free ID* | | | | |
