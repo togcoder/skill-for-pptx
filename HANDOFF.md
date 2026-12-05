@@ -1,9 +1,10 @@
 # Handoff — Design Research Lab
 
-> **Tình trạng (2026-11-12):** đợt tu bổ và thử nghiệm (T104) đã xong, báo cáo ở
-> `experiments/T104-20261111-lead-repair-and-test/REPORT.md`. Skill PPTX duy nhất là `skills/pptx/`
-> (model nhỏ đọc `skills/pptx/CARD.md` trước). Các skill PPTX cũ (trừ `script-writer`, mục 1 và 6 dùng nó) và lệnh `/animate-deck`, `/forge-deck` đã gỡ
-> (T105). Việc còn mở: một lệnh "áp vỏ theme" (cả model mạnh lẫn model nhỏ đều phải tự viết builder).
+> **Tình trạng (2026-12-05):** v0.15.0 đã phát hành (tag `v0.15.0`, GitHub release). Entry point công khai
+> bằng tiếng Anh: `README.md`, `skills/pptx/SKILL.md`, `CARD.md`; bản tiếng Việt giữ ở các file `*.vi.md`.
+> Một cửa CLI: `scripts/pptx_tools.py`, danh sách đủ ở `docs/CLI.md`; quyền tự chủ có giới hạn ở
+> `docs/SECURITY.md`. Repo công khai, Apache-2.0. PR còn mở: #79 (T089, cần rebase + review).
+> Việc đang mở: #83 (rotation/empty-card), #96 (tách package), #97 (F6/F9), #99 (dịch guide).
 > Phần còn lại của tệp này viết từ 04/11 và đã cũ ở nhiều chỗ.
 
 Cập nhật: 04/11/2026 tối, sau **T070** (Claude, trưởng nhóm: tổng hợp T001–T069, phản biện, lộ

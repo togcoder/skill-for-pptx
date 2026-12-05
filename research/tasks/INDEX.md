@@ -139,5 +139,5 @@ status `claimed`, using the next free ID (**T109**). Push the row before you do
 | T105 | [pptx] Clean out old skills and stale docs | claude | `work/T105-claude-cleanup-old-docs` | merged at the owner's word | `experiments/T105-20261112-claude-cleanup-old-docs/REPORT.md` |
 | T106 | [pptx] QCC case study: what a delivered bilingual deck taught the skill | lead | `work/T106-lead-qcc-case-study` | merged (PR #95) | `experiments/T106-20261205-lead-qcc-case-study/REPORT.md` |
 | T107 | [cross] Repository readiness: Apache-2.0, quickstart, pinned deps, packaging metadata | lead | `work/T107-lead-repo-readiness` | merged (PR #98) | `experiments/T107-20261205-lead-repo-readiness/REPORT.md` |
-| T108 | [cross] Public entry points: English docs, CLI canon, bounded autonomy, release policy | lead | `work/T108-lead-public-entry-points` | review requested | `experiments/T108-20261205-lead-public-entry-points/REPORT.md` |
+| T108 | [cross] Public entry points: English docs, CLI canon, bounded autonomy, release policy | lead | `work/T108-lead-public-entry-points` | merged (PR #100); released v0.15.0 | `experiments/T108-20261205-lead-public-entry-points/REPORT.md` |
 | T109 | *next free ID* | | | | |
