@@ -174,13 +174,20 @@ def _size_warnings(files):
     return out
 
 
-def problems():
+def _root_problems(root=None):
+    """Root entries that are not allowed, or media/office files at the root."""
+    root=ROOT if root is None else Path(root)
     out=[]
-    for p in ROOT.iterdir():
+    for p in root.iterdir():
         if p.name not in ROOT_ALLOWED:
             out.append(f"root: unexpected '{p.name}' (put outputs in experiments/<ID>/artifacts/ or workspace/)")
         elif p.is_file() and MEDIA.search(p.name):
             out.append(f"root: media/office file '{p.name}'")
+    return out
+
+
+def problems():
+    out=_root_problems()
     legacy=ROOT/"output"/"LEGACY.md"
     if legacy.is_file():
         allowed=set(re.findall(r"`([^`]+)`",legacy.read_text(encoding="utf-8")))

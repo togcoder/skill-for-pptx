@@ -5,7 +5,7 @@ reports what is present; it installs nothing and verifies no playback.
 
 | Work | Needs | Notes |
 |---|---|---|
-| Director, Morph Studio, design system, critic (structure), tests | Python 3.10+, `lxml` | Tested with Python 3.11.15 and lxml 6.1.3 (cloud), and Python 3.12 (desktop) |
+| Director, Morph Studio, design system, critic (structure), tests | Python 3.12+, `lxml` | Tested with Python 3.12 in CI (Ubuntu and Windows) and Python 3.13 on the desktop; install from `requirements-dev.txt` |
 | Slide Forge build/QA, fixtures | + `python-pptx`, `Pillow` | Forge measures text with Pillow fonts. On Windows set `PYTHONUTF8=1` |
 | Forge online assets | Network to Openverse/Iconify. `PEXELS_API_KEY` (optional) | Without network Forge uses generated art |
 | Previews, storyboards, LibreOffice cross-check, `design_critic --render lo` | LibreOffice **Impress** (`libreoffice-impress`; `libreoffice-core` cannot open PPTX), poppler (`pdftoppm`) | ImageMagick `montage`/`convert` are optional; there is a Pillow fallback (T032). Tested with LibreOffice 24.2.7.2 |
@@ -16,8 +16,8 @@ reports what is present; it installs nothing and verifies no playback.
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
-python -m pip install lxml python-pptx Pillow
-python -m unittest discover -s tests          # 289 tests at T034
+python -m pip install -r requirements-dev.txt
+python -m pytest tests -q                     # 650 tests at 2026-12-05
 ```
 
 ## Text encoding (T065)

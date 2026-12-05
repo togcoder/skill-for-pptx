@@ -27,7 +27,9 @@ review items rather than ask again.
 | `README.md` | New quickstart section; the "private / unlicensed" sentences are corrected to public + Apache-2.0; docs table gains Quickstart, LICENSE and NOTICE. |
 | `HANDOFF.md` | Not changed in this branch: `check_layout.py` blocks `HANDOFF.md` on any non-main branch (D006). The lead makes the public/licence correction directly on `main` after merge. |
 | `docs/ARCHITECTURE.md` | New "Packaging and module size" section: names the monolith debt, target `src/skill_for_pptx/` layout, and links issue #96. |
-| `lab/tools/check_layout.py` | Root allowlist accepts the standard project files above; the checker was rejecting `LICENSE`, `NOTICE`, `pyproject.toml` and `requirements*.txt`. |
+| `docs/ENVIRONMENT.md` | Python floor corrected to 3.12+; install from `requirements-dev.txt`; stale test count updated. |
+| `lab/tools/check_layout.py` | Root allowlist accepts the standard project files above; the root loop is now `_root_problems(root)`. |
+| `tests/test_lab_layout.py` | New negative test: an arbitrary root file and a media file are still reported. |
 | `docs/CHANGELOG.md` | T107 entry. |
 
 Also: **remote branch cleanup**. 85 remote branches whose tips were already
@@ -64,8 +66,9 @@ These decisions are posted on the issues/PRs by the lead in the same session
 - `python -c "tomllib.load(...)"` parses `pyproject.toml`; 8 runtime deps; the
   declared licence resolves to `LICENSE`.
 - `python lab/tools/check_layout.py` → `layout OK`.
-- `python -m pytest tests/test_lab_layout.py -q` → 2 passed (the allowlist change).
-- `PYTHONUTF8=1 python -m pytest tests -q` → **650 passed, 14 skipped**,
+- `python -m pytest tests/test_lab_layout.py -q` → 3 passed (the allowlist
+  change and its negative case).
+- `PYTHONUTF8=1 python -m pytest tests -q` → **651 passed, 14 skipped**,
   63 subtests passed.
 - Internal links in README/QUICKSTART/ARCHITECTURE resolve.
 - CI on the PR runs the pinned requirements on Ubuntu and Windows.

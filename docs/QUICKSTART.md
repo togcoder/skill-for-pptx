@@ -9,7 +9,7 @@ plugin.
 
 - **Python 3.12 or newer** (3.12 is what CI runs; 3.13 is used locally).
 - **Microsoft PowerPoint 16** (Microsoft 365) on **Windows** for the commands
-  that drive PowerPoint itself: `look`, `glance`, `watch`, `render` and any
+  that drive PowerPoint itself: `look`, `glance`, `watch` and any
   other command that says *"this command needs PowerPoint on Windows"*.
   Everything else (`inventory`, `numbers`, `extract`, `check`, `retable`,
   `components`, `sample`, ...) is plain Python and runs on Windows, Linux or
@@ -18,6 +18,9 @@ plugin.
   skipped unless `PPTX_NATIVE=1`.
 
 ## Install from a clone (recommended)
+
+This checkout is **not a pip distribution**: `pip install .` does not install
+the toolbox. Run it from the checkout; the package split is issue #96.
 
 ```bash
 git clone https://github.com/togcoder/skill-for-pptx.git

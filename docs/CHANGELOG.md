@@ -25,8 +25,13 @@ were true at the time. Task IDs and their branches are listed in
   package layout and linked issue #96 for the split. The repository is not yet pip-installable and the docs
   now say so instead of implying a package.
 - `lab/tools/check_layout.py`: the root allowlist now accepts `LICENSE`, `NOTICE`, `pyproject.toml` and
-  `requirements*.txt` — standard project files that belong at the root. `tests/test_lab_layout.py` passes.
-  No product script changed.
+  `requirements*.txt` — standard project files that belong at the root. The root loop is
+  `_root_problems(root)`, and `tests/test_lab_layout.py` gains a negative case that an arbitrary root file
+  and a media file are still reported.
+- `docs/ENVIRONMENT.md`: Python floor corrected to 3.12+ (numpy/scipy pins require it), install from
+  `requirements-dev.txt`, stale test count updated. `docs/QUICKSTART.md` says the checkout is not a pip
+  distribution. `NOTICE` adds the PowerPoint preset XML and fixes the Carbon/Material and Office-theme
+  attributions. No product script changed.
 - `HANDOFF.md` is not touched here: the layout guard blocks it on a work branch (D006); the lead corrects
   the private/licence line directly on `main`.
 

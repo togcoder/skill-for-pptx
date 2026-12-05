@@ -9,7 +9,13 @@ not relicense them. See docs/SOURCES.md and knowledge/README.md.
 
 - Zenodo10K (PPTAgent): deck statistics derived from 797 decks; the source
   dataset is 93% CC BY 4.0 and NC/ND decks were not redistributed.
-- Microsoft Office designer themes: colours, font pairs and type-scale
-  measurements only; no theme file is redistributed.
-- IBM Carbon motion and Material Design 3 easing tokens: Apache-2.0; used as
-  fitted easing values in knowledge/motion_phrases.json and docs.
+- Microsoft Office designer themes: colours, font pairs, type scale, and
+  layout/decoration measurements only; no theme file is redistributed.
+- PowerPoint 16 animation templates (`knowledge/powerpoint_presets.json`):
+  198 effect XML fragments authored by PowerPoint through COM
+  (`scripts/harvest_presets.ps1`); Microsoft application output, not relicensed
+  by this licence. Redistribution outside this repository is the owner's
+  decision.
+- IBM Carbon motion and Material Design 3 easing tokens: Apache-2.0; the fitted
+  easing roles live in `scripts/motion_tokens.py` and
+  `knowledge/design_system.json`, with the sources named in both.
