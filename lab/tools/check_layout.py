@@ -41,7 +41,7 @@ ROOT_ALLOWED={".claude-plugin",".github",".gitignore",".git","AGENTS.md","HANDOF
               "docs","domains","examples","experiments","knowledge","lab","output","research","scripts","skills",
               "tests","workspace","local-media",".venv","build","node_modules","__pycache__",".env",".pytest_cache",
               # Standard project metadata and licence files: they belong at the root, not in a task folder.
-              "LICENSE","NOTICE","pyproject.toml","requirements.txt","requirements-dev.txt"}
+              "LICENSE","NOTICE","pyproject.toml","requirements.txt","requirements-dev.txt","CHANGELOG.md","README.vi.md"}
 MEDIA=re.compile(r"\.(pptx|potx|docx|xlsx|svg|pdf|png|jpe?g|gif|mp4|mov|zip)$",re.I)
 OUTPUT_FROZEN_BEFORE="2026-11-01"
 NEW_REPORT_FROM=40

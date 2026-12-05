@@ -9,13 +9,19 @@ plugin.
 
 - **Python 3.12 or newer** (3.12 is what CI runs; 3.13 is used locally).
 - **Microsoft PowerPoint 16** (Microsoft 365) on **Windows** for the commands
-  that drive PowerPoint itself: `look`, `glance`, `watch` and any
+  that drive PowerPoint itself: `look`, `glance`, `watch`, `compare` and any
   other command that says *"this command needs PowerPoint on Windows"*.
   Everything else (`inventory`, `numbers`, `extract`, `check`, `retable`,
   `components`, `sample`, ...) is plain Python and runs on Windows, Linux or
   macOS.
 - No PowerPoint? You can still develop and run the test suite; native tests are
   skipped unless `PPTX_NATIVE=1`.
+
+For other agents (OpenCode, Codex, Cursor), see
+[docs/AGENT_SETUP.md](AGENT_SETUP.md). The permission boundary is
+[docs/SECURITY.md](SECURITY.md): project virtualenv and pinned dependencies
+only; no system-Python installs, no unlicensed downloads, no confidential
+uploads.
 
 ## Install from a clone (recommended)
 

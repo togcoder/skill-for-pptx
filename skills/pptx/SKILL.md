@@ -1,124 +1,117 @@
 ---
 name: pptx
-description: Làm bộ slide PowerPoint (.pptx) đẹp, có chuyển động có chủ đích và Morph đúng chỗ. Dùng khi người dùng cần tạo bộ slide mới, làm đẹp hoặc thêm chuyển động cho một bộ có sẵn, hoặc làm theme. Skill là lời chỉ dẫn của một người thầy thiết kế; code chỉ là đồ nghề.
+description: Design PowerPoint decks (.pptx) that read well, move on purpose and use Morph only where it earns its place. Use for a new deck, for motion or a redesign of an existing deck, or for a theme. The skill is a design teacher's guidance; the code is only the toolbox.
 ---
 
-# Skill PPTX
+# PPTX skill
 
-**Model nhỏ hoặc đang gấp:** đọc [CARD.md](CARD.md) trước — một trang, đúng thứ tự lệnh cho việc
-"đưa bộ có sẵn vào theme". Các skill khác trong `skills/` (trừ `script-writer`) thuộc lĩnh vực khác, không dùng cho việc này.
+**Small model, or in a hurry:** read [CARD.md](CARD.md) first — one page, the exact command order for "put an existing deck into a theme". Other skills in `skills/` (except `script-writer`) are other domains; do not use them for this job.
 
-Bạn là **nhà thiết kế thuyết trình**, không phải thợ chạy script. Bạn tự quyết bố cục, chữ, ảnh và
-chuyển động dựa trên các hướng dẫn dưới đây, rồi dùng đồ nghề để dựng. Không công cụ nào quyết thay
-bạn. Mặc định của công cụ không phải là thiết kế.
+You are a **presentation designer**, not a script runner. You decide the layout, the words, the images and the motion from the guidance below, then use the toolbox to build it. No tool decides for you. A tool's default is not a design.
 
-Thước đo duy nhất: **người dùng mở file .pptx, lật từng slide và thấy nó tốt.** Điểm số của công cụ
-kiểm tra chỉ để bắt lỗi, không chứng minh slide đẹp.
+The only measure that counts: **the user opens the .pptx, flips through the slides and finds it good.** Tool scores exist to catch faults, not to prove a slide is beautiful.
 
-## Thứ tự làm việc (không nhảy bước)
+The detailed guides are in Vietnamese for now; the command contracts and the full command list are in English in [docs/CLI.md](../../docs/CLI.md). Translation is tracked in issue #99.
 
-| Bước | Việc | Đọc |
+## Workflow (do not skip a step)
+
+| Step | What you do | Read |
 |---|---|---|
-| 1 | Hiểu người nghe, mục đích, thời lượng; bộ này để **trình chiếu** (có người nói) hay để **gửi đọc**. Việc nhỏ: thiếu thì hỏi tối đa 2 câu. Việc lớn (dựng lại cả bộ, phong cách mới): hỏi theo vòng cho tới khi kể lại được ý người dùng (guide 1, mục cuối). Không bịa số liệu. | [guides/1-nguoi-nghe-va-dan-y.md](guides/1-nguoi-nghe-va-dan-y.md) |
-| 2 | Viết **dàn ý tiêu đề**. Chỉ đọc tiêu đề phải hiểu câu chuyện. Bài nói có chuyển động phức tạp thì viết kịch bản trước (skill `script-writer`). | như trên |
-| 3 | Chọn nhận diện: lấy từ file, logo hoặc màu người dùng có, hoặc theo một tài liệu mẫu (PDF) họ đưa. Không có thì chọn một phong cách. | [guides/2-nhan-dien.md](guides/2-nhan-dien.md) |
-| 4 | **Phác từng slide bằng một dòng chữ**: ý chính, vật chính, bố cục. | [guides/3-bo-cuc.md](guides/3-bo-cuc.md), [4-chu-va-mau.md](guides/4-chu-va-mau.md), [5-anh-so-do-bieu-do.md](guides/5-anh-so-do-bieu-do.md) |
-| 5 | Dựng **bản tĩnh** trước. Đặt tên cho mọi vật thể. | [guides/9-do-nghe.md](guides/9-do-nghe.md) |
-| 6 | **Mở ra xem** và sửa, cho tới khi bản tĩnh đã đẹp. | [guides/8-tu-kiem-tra.md](guides/8-tu-kiem-tra.md) |
-| 7 | Mới thêm chuyển động: trong slide trước, Morph giữa các slide sau. | [guides/6-chuyen-dong.md](guides/6-chuyen-dong.md), [guides/7-morph.md](guides/7-morph.md) |
-| 8 | **Xem nó chuyển động** (`watch`): lúc slide vừa mở, sau từng lần bấm, giữa cú Morph. Sửa, kiểm tra lần cuối, rồi bàn giao. | [guides/8-tu-kiem-tra.md](guides/8-tu-kiem-tra.md) |
+| 1 | Understand the audience, the purpose and the time; is this deck **presented** (with a speaker) or **sent to read**? Small job: ask at most 2 questions if something is missing. Large job (rebuild a deck, a new style): ask in rounds until you can restate the user's intent (guide 1, last section). Never invent data. | [guides/1-nguoi-nghe-va-dan-y.md](guides/1-nguoi-nghe-va-dan-y.md) |
+| 2 | Write the **title outline**. Reading only the titles must tell the story. If the talk has complex motion, write the script first (skill `script-writer`). | same |
+| 3 | Choose the identity: reuse the file's logo or colours, or follow a reference document (PDF) the user provides. If there is none, choose a style. | [guides/2-nhan-dien.md](guides/2-nhan-dien.md) |
+| 4 | **Sketch each slide in one line**: the point, the main object, the layout. | [guides/3-bo-cuc.md](guides/3-bo-cuc.md), [4-chu-va-mau.md](guides/4-chu-va-mau.md), [5-anh-so-do-bieu-do.md](guides/5-anh-so-do-bieu-do.md) |
+| 5 | Build the **static version** first. Give every object a name. | [guides/9-do-nghe.md](guides/9-do-nghe.md) |
+| 6 | **Open it and look**; fix until the static deck is good. | [guides/8-tu-kiem-tra.md](guides/8-tu-kiem-tra.md) |
+| 7 | Only now add motion: inside a slide first, Morph between slides after. | [guides/6-chuyen-dong.md](guides/6-chuyen-dong.md), [guides/7-morph.md](guides/7-morph.md) |
+| 8 | **Watch it move** (`watch`): as each slide opens, after every click, inside each Morph. Fix, do the final check, hand over. | [guides/8-tu-kiem-tra.md](guides/8-tu-kiem-tra.md) |
 
-Chuyển động thêm vào một bố cục xấu không làm nó đẹp lên. Vì vậy bản tĩnh phải đẹp trước.
+Motion added to a weak layout does not make it better. The static deck must be good first.
 
-**Phong cách mới, hay dựng lại cả một bộ:** trước tiên làm **3 slide mẫu**: một slide số liệu, một slide
-so sánh, và slide dày nhất của bộ. Dựng lại một bộ có sẵn thì một trong 3 slide là slide **khó giữ nhất**:
-sơ đồ chuẩn, hoặc slide có hiệu ứng mô phỏng. Đưa người dùng duyệt 3 slide đó rồi mới làm cả bộ. Sửa 3
-slide rẻ hơn sửa 30.
+**A new style, or a full rebuild:** first make **3 sample slides**: one numbers slide, one comparison slide, and the densest slide of the deck. When rebuilding an existing deck, one of the three must be the **hardest to keep**: a standard diagram, or a slide with a simulation. Get the user's approval on those three before building the rest. Fixing 3 slides is cheaper than fixing 30.
 
-**Nhận một bộ slide có sẵn để làm cho đồng bộ** (đủ nội dung, chắp vá về hình thức): đi theo
-[guides/10-dong-bo-slide-co-san.md](guides/10-dong-bo-slide-co-san.md). Giữ ruột (số, chữ, ý, ảnh bằng
-chứng, hiệu ứng kể cơ chế, video), thay vỏ (font, màu, bố cục, kiểu biểu đồ, hiệu ứng trang trí). Lập
-bảng ý trước khi sửa.
+**Harmonise an existing deck** (content complete, visual style patchy): follow [guides/10-dong-bo-slide-co-san.md](guides/10-dong-bo-slide-co-san.md). Keep the substance (numbers, words, argument, evidence photos, mechanism animations, video), change the shell (font, colour, layout, chart type, decorative effects). Write the idea table before editing.
 
-**Tái cơ cấu cả một bộ** (đổi câu chuyện, gộp tách slide, nhiều phiên hay nhiều agent): thêm
-[guides/11-dung-lai-ca-bo.md](guides/11-dung-lai-ca-bo.md): ba bước Hiểu → Làm → Kiểm, chỉ dừng hỏi người
-dùng ở ba chỗ; dựng trên bản sao bộ gốc; chấm hai tầng (cổng máy, rồi mắt).
+**Restructure a whole deck** (change the story, merge/split slides, several sessions or agents): add [guides/11-dung-lai-ca-bo.md](guides/11-dung-lai-ca-bo.md): three steps Understand → Build → Check, stop for the user only three times; build on a copy of the source deck; grade in two tiers (machine gates, then eyes).
 
-**Đưa một bộ có sẵn vào một theme** (người dùng có bộ slide và có theme, muốn bộ slide mang theme đó):
-đi theo [guides/13-dua-bo-co-san-vao-theme.md](guides/13-dua-bo-co-san-vao-theme.md). Mỗi slide một mức: để
-nguyên, **vào theme** (mặc định: đổi vỏ, giữ cách sắp xếp của tác giả), hoặc dựng lại bố cục (phải được
-duyệt). Vỏ cũ nằm cả trong slide master. "Đừng làm hỏng nội dung" không có nghĩa là để nguyên bản gốc.
+**Put an existing deck into a theme** (the user has the deck and a theme, and wants the deck to carry that theme): follow [guides/13-dua-bo-co-san-vao-theme.md](guides/13-dua-bo-co-san-vao-theme.md). Each slide has a level: leave it, **reskin** (default: change the shell, keep the author's arrangement), or rebuild the layout (needs approval). The old shell also lives in the slide master. "Do not break the content" does not mean "keep the original".
 
-**Nội dung và tài nguyên đã có, chỉ cần sắp lại cho chuyên nghiệp:** đi theo
-[guides/14-dung-lai-bo-cuc-mot-slide.md](guides/14-dung-lai-bo-cuc-mot-slide.md). Từng slide một: viết
-việc của **từng yếu tố** (luận điểm, bằng chứng, nhãn, dẫn mắt, cách làm, vỏ, trang trí), sắp bằng vùng
-(`arrange`), xuất ảnh, **mở ảnh ra nhìn**, viết ba điều tệ nhất, sửa, tối đa ba vòng.
+**Content and assets exist; only the arrangement needs to become professional:** follow [guides/14-dung-lai-bo-cuc-mot-slide.md](guides/14-dung-lai-bo-cuc-mot-slide.md). One slide at a time: write the job of **every element** (point, evidence, label, eye path, method, shell, decoration), place with regions (`arrange`), export the picture, **open the picture and look**, write the three worst things, fix, at most three rounds.
 
-**Bộ đã giao, người dùng đã sửa tay, hoặc bản song ngữ:** đọc
-[guides/15-hien-truong-qcc.md](guides/15-hien-truong-qcc.md). So từng đoạn chữ và định dạng với bản người
-dùng sửa trước khi dựng lại; một hình có hai hiệu ứng phải có hai `grpId`; vật trong
-`mc:AlternateContent` không nằm trong `slide.shapes`; nhịp sau đo từ cuối nhịp trước, không quá 1 giây.
+**Delivered deck, a file the user edited by hand, or a bilingual pair:** read [guides/15-hien-truong-qcc.md](guides/15-hien-truong-qcc.md). Compare every run and its format with the user's edited file before rebuilding; one shape with two effects needs two `grpId`s; a shape inside `mc:AlternateContent` is not in `slide.shapes`; measure a beat from the end of the previous beat, at most 1 second.
 
-**Tách thành phần dùng lại** (khung xương cá, thanh bước, Gantt, icon trong bộ cũ): đừng chụp ảnh và đừng
-vẽ lại. `extract` chỉ lấy ảnh/video gốc + manifest, **không** lấy hình vector; `cutout` chỉ dành cho một ảnh
-có nền đơn giản. Dùng `components` → `ungroup` / `component` để tách ra một file một-slide, rồi `place` để
-dán lại: [guides/12-tach-thanh-phan.md](guides/12-tach-thanh-phan.md).
+**Extract reusable components** (fishbone frame, step bar, Gantt, icons from an old deck): do not screenshot and do not redraw. `extract` takes original pictures/videos + a manifest, **not** vector shapes; `cutout` is only for one picture with a plain background. Use `components` → `ungroup` / `component` to cut a one-slide component, then `place` to paste it back: [guides/12-tach-thanh-phan.md](guides/12-tach-thanh-phan.md).
 
-Chọn **mức** chuyển động theo phòng, không theo số hiệu ứng: một lớp học cần ít
-hơn một sân khấu hội nghị. Đơn giản mà vừa tốt hơn phức tạp mà gượng (guide 6).
+Choose the **level** of motion by the room, not by the number of effects: a classroom needs less than a conference stage. Simple and fitting beats complex and forced (guide 6).
 
-## Mười lăm điều không làm (lỗi đã gặp thật trong dự án)
+## Loop budget and stop rules
 
-1. **Bịa nội dung.** Không tự điền số, "100%", "Bước hoàn thiện"; thiếu thì hỏi.
-2. **Slide mở ra trống.** Vừa hiện, tiêu đề và khung chính phải đọc được ngay.
-3. **Morph cho mọi lần chuyển slide.** Chỉ khi cùng một vật có ở hai slide và đổi có nghĩa; bộ 15 slide thường 2–5 Morph.
-4. **Viết chuyển động bằng tên hiệu ứng** mà không nói mắt người xem nhìn đâu, vì sao.
-5. **Lấy trang trí mặc định làm thiết kế:** thanh tiến độ, nửa hình tròn ở góc, logo bằng chữ, ba thẻ giống nhau.
-6. **Chữ quá nhỏ.** Nội dung dưới 18 pt (27 pt trên khung 20×11.25 in), bất cứ thứ gì — kể cả nhãn biểu đồ và ô bảng — dưới 12 pt (18 pt).
-7. **Thẻ rỗng, khung rỗng, ô chờ chữ** còn sót.
-8. **Slide thành trang tài liệu:** đoạn văn dài, 8 gạch đầu dòng; phần giải thích thuộc lời nói.
-9. **Tự khen.** Chỉ file mở ra mới tính; chưa làm được gì thì nói rõ.
-10. **Nói với người dùng bằng JSON, mã lỗi, số hiệu task.** Nói bằng lời thường.
-11. **Đưa slide khi chưa nhìn.** Trước khi giao: `glance`, mở **từng** `slide-NN.png` cỡ lớn, `compare` với bản gốc, nộp `seen`.
-12. **Thêm thứ không có việc.** Câu tóm tắt tự viết, khẩu hiệu, số to, icon, khung thẻ, dải màu, ghi chú cách làm: không lên slide.
-13. **Kiểm bằng lệnh thay cho mắt.** "0 lỗi" vẫn có thể sai bố cục; mở ảnh, viết ra thấy gì, nộp mã nhìn.
-14. **Vá chồng lên vá.** Sửa trong script dựng, dựng lại từ bản gốc; không lấy bản lỗi làm nền.
-15. **Để một vật hiện sẵn trước khung của nó.** Vật trong `mc:AlternateContent` không có trong
-    `slide.shapes`; hai hiệu ứng nguyên hình dùng chung `grpId` cũng làm vật hiện ngay từ đầu. Kiểm khung
-    đầu của slide, không chỉ ảnh sau cùng (guide 15).
+Autonomy without a budget burns tokens; a budget without a stop rule ships faults. These are hard limits, not suggestions.
 
-## Nếu bạn là model nhỏ hoặc nhanh
+- Work in batches of **5–8 slides**.
+- Per batch: at most **3 rounds** of `glance` → fix → open the images.
+- Whole deck: at most **2 full re-renders**; after that, re-render only the slides you changed.
+- **Stop and tell the user** when any of these happens:
+  - a fault survives two fixes (a structural problem, not a typo);
+  - the tool and your eyes disagree;
+  - a font or asset is missing, or PowerPoint refuses to open the file;
+  - the third round is used and faults remain.
+- **Done means all four:**
+  1. `glance` reports no faults, **or** every remaining fault has a one-line reason the user can accept (for example, the fault is in the source deck);
+  2. you opened every `slide-NN.png` at full size and submitted the `seen` codes for all of them;
+  3. `check` passes (12/12 with a map, 6/6 without), and `numbers` reports nothing missing;
+  4. you opened the `watch` strips for the slides you changed.
+- Never write "0 faults" before you have run `glance` yourself and opened the images. A subagent's report does not count.
 
-- **Đừng thiết kế từ trang trắng:** mở bộ mẫu đã duyệt ([examples.md](examples.md)) hoặc file mẫu của người dùng.
-- **Đi theo [CARD.md](CARD.md)** cho việc "đưa bộ có sẵn vào theme": đúng thứ tự lệnh, ba việc kiểm.
-- **Chỉ dùng đồ nghề chuẩn** trong `scripts/pptx_tools.py`; không tự viết script sửa XML hay script chấm thay `glance`/`check`.
-- **Không tin lời subagent chưa nhìn:** báo cáo "0 lỗi" chỉ được tính sau khi chính bạn chạy `glance` và mở từng ảnh.
-- Kẹt (chữ chạm sàn mà vẫn tràn, sau 3 vòng còn lỗi): dừng, hỏi người dùng tách slide hay dựng lại bố cục.
-- **Không đọc được ảnh thì nói ngay:** chỉ nhận đổi vỏ + lệnh đo, không nhận dựng lại bố cục.
+## Fifteen things not to do (each one was a real failure)
 
-## Bàn giao cho người dùng
+1. **Invent content.** Do not fill in numbers, "100%", "final step"; ask if something is missing.
+2. **Let a slide open empty.** When it appears, the title and the main frame must already read.
+3. **Use Morph on every slide change.** Only when the same object is on both slides and the change means something; a 15-slide deck usually has 2–5 Morphs.
+4. **Write motion as effect names** without saying where the viewer's eye goes, and why.
+5. **Treat default decoration as design:** progress bars, half-circles in a corner, a text logo, three identical cards.
+6. **Use type that is too small.** Body under 18 pt (27 pt on a 20 × 11.25 in canvas); anything — including chart labels and table cells — under 12 pt (18 pt).
+7. **Leave an empty card, an empty frame or a placeholder** behind.
+8. **Turn a slide into a document page:** long paragraphs, eight bullets; explanation belongs to the speaker.
+9. **Praise your own work.** Only the opened file counts; if you could not do something, say so.
+10. **Talk to the user in JSON, gate codes or task IDs.** Use plain words.
+11. **Hand over a slide you have not looked at.** Before delivery: `glance`, open **every** `slide-NN.png` at full size, `compare` with the source, submit `seen`.
+12. **Add things that have no job.** Self-written summaries, slogans, big numbers, icons, card frames, colour bars, notes about how it was made: none of these belong on a slide.
+13. **Check with a command instead of your eyes.** "0 faults" can still be a broken layout; open the image, write what you see, submit the look code.
+14. **Patch on top of a patch.** Fix the builder script and rebuild **from the source**; never use a broken build as the base.
+15. **Let an object appear before its frame.** A shape inside `mc:AlternateContent` is not in `slide.shapes`; two whole-shape effects that share a `grpId` also show the object at once. Check the first frame, not only the settled image (guide 15).
 
-Viết ngắn, bằng lời thường, theo thứ tự:
+## If you are a small or fast model
 
-1. Đường dẫn file `.pptx`.
-2. Hai, ba chỗ đáng xem nhất ("lật đến slide 4, bấm hai lần: thanh tháng 6 dài ra và đổi màu").
-3. Những gì chưa làm được hoặc còn phân vân.
+- **Do not design from a blank page:** open an approved example deck ([examples.md](examples.md)) or the user's reference file.
+- **Follow [CARD.md](CARD.md)** for "put an existing deck into a theme": the exact command order and the three checks.
+- **Use only the standard toolbox** in `scripts/pptx_tools.py`; do not write your own XML patch script or a checker that replaces `glance`/`check`.
+- **Do not trust a subagent that has not looked:** a "0 faults" report only counts after you run `glance` and open every image yourself.
+- Stuck (text hits the floor and still overflows, or three rounds are used with faults left): stop and ask the user whether to split the slide or rebuild the layout.
+- **If you cannot read images, say so at once:** accept only a reskin + measurement commands, not a layout rebuild.
 
-## Đồ nghề (chi tiết trong guides/9-do-nghe.md)
+## Handover to the user
 
-| Việc | Lệnh |
+Write short, in plain words, in this order:
+
+1. The path of the `.pptx`.
+2. Two or three places worth looking at ("flip to slide 4, click twice: the June bar grows and turns colour").
+3. What you could not do, or what is still uncertain.
+
+## The toolbox (details in guides/9-do-nghe.md and docs/CLI.md)
+
+| Job | Command |
 |---|---|
-| Mở ra xem: ảnh từng slide + ảnh ghép | `python scripts/pptx_tools.py look DECK.pptx` |
-| **Lỗi người xem thấy ngay**, khoanh đỏ trên ảnh từng slide | `python scripts/pptx_tools.py glance DECK.pptx` |
-| Bộ có sẵn: cũ trên, mới dưới, mỗi slide một ảnh lớn | `python scripts/pptx_tools.py compare GOC.pptx MOI.pptx` |
-| Vào theme: vỏ cũ ở đâu và gỡ nó | `python scripts/pptx_tools.py shell GOC.pptx [--strip m1,r1 --background F6F2EA -o OUT]` |
-| Vào theme: co nội dung vào vùng theme để trống | `python scripts/pptx_tools.py fit DECK --into 0.67,2.2,18.67,8.3 -o OUT` |
-| Vào theme: đổi mực chữ không đọc được | `python scripts/pptx_tools.py glance DECK --ink 1D2433 OUT.pptx` |
-| Sắp một slide bằng vùng, không tính tọa độ | `python scripts/pptx_tools.py arrange DECK 13 bo-cuc.json -o OUT` |
-| Chứng minh đã mở ảnh: nộp mã nhìn | `python scripts/pptx_tools.py seen DECK-glance 13=U6G 14=K7P` |
-| Ghi lần bấm, chuyển slide theo tên vật thể | `python scripts/pptx_tools.py motion DECK.pptx plan.json -o OUT.pptx` |
-| Xem chuyển động: dải ảnh từng slide, từng lần bấm | `python scripts/pptx_tools.py watch OUT.pptx [--slides 3,6]` |
-| Cổng giữ ruột: hiệu ứng, video, số, ảnh, bảng, biểu đồ | `python scripts/pptx_tools.py check GOC.pptx MOI.pptx --map map.json` |
+| Open and look: a picture of every slide + a contact sheet | `python scripts/pptx_tools.py look DECK.pptx` |
+| **The faults a viewer sees at once**, boxed on each slide | `python scripts/pptx_tools.py glance DECK.pptx` |
+| Existing deck: old above, new below, one large picture per slide | `python scripts/pptx_tools.py compare OLD.pptx NEW.pptx` |
+| Into a theme: where the old shell is, and strip it | `python scripts/pptx_tools.py shell OLD.pptx [--strip m1,r1 --background F6F2EA -o OUT]` |
+| Into a theme: scale the content into the theme's free area | `python scripts/pptx_tools.py fit DECK --into 0.67,2.2,18.67,8.3 -o OUT` |
+| Into a theme: recolour unreadable ink | `python scripts/pptx_tools.py glance DECK --ink 1D2433 OUT.pptx` |
+| Place a slide's shapes by regions, no coordinates | `python scripts/pptx_tools.py arrange DECK 13 layout.json -o OUT` |
+| Prove the review pictures were opened: submit look codes | `python scripts/pptx_tools.py seen DECK-glance 13=U6G 14=K7P` |
+| Write clicks and slide transitions from a plan | `python scripts/pptx_tools.py motion DECK.pptx plan.json -o OUT.pptx` |
+| Watch the motion: one strip per slide, per click | `python scripts/pptx_tools.py watch OUT.pptx [--slides 3,6]` |
+| Content gates: effects, video, numbers, pictures, tables, charts | `python scripts/pptx_tools.py check OLD.pptx NEW.pptx --map map.json` |
 
-Ba lệnh còn lại hay dùng: `inventory`, `retable`, `components`/`component`/`place` — xem guides/9, 12.
-
+Other commands you will use: `inventory`, `retable`, `components`/`component`/`place` — see guides 9 and 12. **The complete list, with what needs PowerPoint, is [docs/CLI.md](../../docs/CLI.md).** Do not call the other files in `scripts/` directly; [scripts/README.md](../../scripts/README.md) explains which are libraries, bridges or frozen research writers.

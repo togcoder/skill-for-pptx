@@ -12,6 +12,26 @@ were true at the time. Task IDs and their branches are listed in
 
 
 
+## T108 [cross] Public entry points: English docs, CLI canon, bounded autonomy, release policy — 2026-12-05
+
+- **English entry points:** `README.md`, `skills/pptx/SKILL.md` and `CARD.md` are now English; the
+  Vietnamese copies are `README.vi.md`, `SKILL.vi.md`, `CARD.vi.md`. The detailed guides stay Vietnamese
+  with an English index (`skills/pptx/guides/README.md`); translation tracked in issue #99.
+- **One CLI, documented:** `docs/CLI.md` lists all 23 `pptx_tools.py` commands, grouped, with the
+  PowerPoint requirement and the exit-code contract; `scripts/README.md` separates the entry point,
+  libraries, product tools, bridges, fixtures, experimental modules and frozen writers. The README and
+  SKILL tool lists now name only commands that exist; `tests/test_cli_docs.py` guards the drift.
+- **Bounded autonomy:** `AGENTS.md` replaces "full local authority" with the project-venv/pinned-deps rule;
+  `docs/SECURITY.md` adds the permission matrix, supply chain, font licensing, confidentiality and an
+  incident checklist.
+- **Loop budget:** the skill now states hard limits (5–8 slide batches, 3 `glance` rounds per batch, 2 full
+  re-renders) and four "done" conditions; guide 8 carries the same rules.
+- **Setup per agent:** `docs/AGENT_SETUP.md` for Claude Code (plugin and checkout), OpenCode, Codex CLI,
+  Cursor and plain shell, with a verification checklist.
+- **Release policy:** `CHANGELOG.md` (user-facing, Keep a Changelog), `docs/RELEASING.md` (SemVer, breaking
+  changes, tags/releases), version bumped to 0.15.0 in `pyproject.toml` and `plugin.json`.
+- `lab/tools/check_layout.py` allows a root `CHANGELOG.md`; no product script changed.
+
 ## T107 [cross] Repository readiness: Apache-2.0, quickstart, pinned dependencies — 2026-12-05
 
 - Added `LICENSE` (Apache License 2.0) and `NOTICE` (third-party attributions). The README no longer says

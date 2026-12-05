@@ -1,6 +1,6 @@
 {
   "name": "pptx-motion",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "PowerPoint guidance skill (skills/pptx): put an existing deck into a theme, re-lay out slides, check every slide by looking at its picture; with a small toolbox (scripts/pptx_tools.py).",
   "author": {
     "name": "togcoder"

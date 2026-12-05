@@ -34,10 +34,12 @@ Fetch remote branches and read open claims first.
     choreo (DeckCraft).
   - *Data & Charts:* Verify zero-error formulas and render Tufte-grade vector
     charts in SheetCraft before embedding into slides or annual report docs.
-- **Local Autonomy & Cleanliness Law.** When operating locally, agents have full
-  operational authority to download any necessary resources (fonts, reference
-  decks, sample media, models) and install any programming language, CLI, or
-  library (pip, uv, npm, ffmpeg) required for peak craft.
+- **Bounded local autonomy and cleanliness.** Agents may create a project virtual environment, install the
+  dependencies pinned in `requirements.txt` into it, and use assets already licensed on the machine. They
+  must ask before downloading a font, model, dataset or reference deck, and must not install into the
+  system Python, upload confidential decks/drawings to any web service, or run an installer from an
+  unverified source. The full permission matrix and supply-chain rules are in
+  [docs/SECURITY.md](docs/SECURITY.md).
   *Cleanliness constraint:* Transient downloads and scratch scripts belong strictly
   in git-ignored workspace/ or task scratch folders; delete temporary files when
   no longer needed so python3 lab/tools/check_layout.py always passes.

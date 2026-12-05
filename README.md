@@ -1,27 +1,17 @@
-# Design Research Lab (khởi đầu từ PPTX Motion Lab)
+# Skill for PPTX — design guidance and a PowerPoint toolbox for AI agents
 
-Lab nghiên cứu thiết kế **đa lĩnh vực (Cross-Domain Agentic AI Lab)**: nhiều agent và nhiều model cùng
-nghiên cứu, phản biện và xâu chuỗi kết quả, để AI tạo ra các sản phẩm thiết kế vừa đẹp vừa chuẩn xác
-kỹ thuật, đáp ứng đúng ý người dùng ngay từ lượt đầu.
+**English** · [Tiếng Việt](README.vi.md)
 
-### Triết lý Cốt lõi của Hệ thống Kỹ năng Agentic AI:
-1. **Không tạo tài nguyên đơn lẻ:** Kỹ năng không bị giới hạn trong việc sinh ra một file rời rạc, mà xâu chuỗi đa tài nguyên (ảnh, video, âm thanh, bảng tính, đồ thị, vector, slide, tài liệu) thành sản phẩm hoàn chỉnh theo nhu cầu đa dạng.
-2. **Nâng trải nghiệm người dùng lên mức cao nhất (First-Pass Excellence):** Thấu hiểu sâu sắc tâm lý người dùng, bối cảnh thưởng thức và đối tượng khán giả để tạo ra sản phẩm đúng ý ngay từ lượt đầu, triệt tiêu việc phải làm đi làm lại nhiều lần.
-3. **Đường ống Tiền xử lý Chuyên sâu (Pre-process Before Embedding):**
-   - **Ảnh:** Dùng công cụ chỉnh ảnh (Pillow, PhotoCraft) để cắt cúp, tách nền kênh Alpha, cân màu đồng bộ với tone slide/tài liệu trước khi chèn.
-   - **Âm thanh:** Khử ồn, chuẩn hóa âm lượng chuẩn phát sóng (EBU R128 -14 LUFS), tự động auto-ducking nhạc nền trước khi ghép vào video (FilmCraft) hay hiệu ứng chuyển cảnh.
-   - **Dữ liệu & Đồ thị:** Xử lý và kiểm toán công thức bảng tính (SheetCraft), tạo biểu đồ chuẩn Tufte trước khi nhúng vào slide báo cáo hoặc tài liệu Word.
-4. **Toàn quyền Thực thi Cục bộ & Tự do Tài nguyên:** Agent hoạt động cục bộ có toàn quyền tải font chữ, file mẫu, mô hình và cài đặt mọi thư viện code cần thiết; mọi tệp tạm thời phải lưu gọn trong `workspace/` và được dọn dẹp sạch sẽ sau khi hoàn tất.
+A skill for AI coding agents (Claude Code, OpenCode, Codex, Cursor, …) to do real PowerPoint work:
+put an existing deck into a theme, rebuild a slide's layout, write motion that follows the talk, and
+**check the result in PowerPoint itself**. The skill is written guidance; `scripts/pptx_tools.py` is
+its toolbox.
 
-| Domain | Ứng dụng | Thẻ |
-|---|---|---|
-| pptx | PowerPoint (domain trưởng thành nhất) | [domains/pptx](domains/pptx/DOMAIN.md) |
-| docx | Word | [domains/docx](domains/docx/DOMAIN.md) |
-| xlsx | Excel | [domains/xlsx](domains/xlsx/DOMAIN.md) |
-| svg | Vector, in ấn | [domains/svg](domains/svg/DOMAIN.md) |
-| cross | Điều phối giữa các ứng dụng | [domains/cross](domains/cross/DOMAIN.md) |
+The repository began as a cross-domain design research lab (PowerPoint, Word, Excel, vector) and the
+PowerPoint track is the mature one. Old PPTX skills (Motion Director, Morph Studio, Slide Forge, Deck
+Director) were removed on 2026-11-12; their code remains in `scripts/` as toolbox and in git history.
 
-## Bắt đầu nhanh
+## Quickstart
 
 ```powershell
 git clone https://github.com/togcoder/skill-for-pptx.git
@@ -29,76 +19,84 @@ cd skill-for-pptx
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
-python scripts/pptx_tools.py inventory "duong/dan/deck.pptx"
+python scripts/pptx_tools.py inventory "path/to/deck.pptx"
 ```
 
-- Cần **Python 3.12+**. Các lệnh mở PowerPoint (`look`, `glance`, `watch`) cần **Windows + PowerPoint 16**; các lệnh còn lại chạy được trên Linux/macOS.
-- Cài đặt, kiểm tra, lỗi thường gặp: [docs/QUICKSTART.md](docs/QUICKSTART.md).
-- Giấy phép: Apache License 2.0 ([LICENSE](LICENSE)); nguồn bên thứ ba giữ giấy phép riêng ([NOTICE](NOTICE)).
+- **Python 3.12+.** Commands that drive PowerPoint (`look`, `glance`, `watch`, `compare`) need **Windows +
+  PowerPoint 16**; the rest run on Linux/macOS.
+- Install, verify and troubleshoot: [docs/QUICKSTART.md](docs/QUICKSTART.md).
+- This checkout is not a pip package; the split is [issue #96](https://github.com/togcoder/skill-for-pptx/issues/96).
 
-- Bắt đầu tại **[HANDOFF.md](HANDOFF.md)**.
-- Cách agent làm việc: [lab/PROTOCOL.md](lab/PROTOCOL.md).
-- Các chuẩn nghiên cứu, phản biện, gộp dữ liệu và nơi đặt file:
-  [lab/standards/](lab/standards/).
-- Không file đầu ra nào được nằm ở thư mục gốc: kết quả của mỗi task vào
-  `experiments/<ID>-…/artifacts/`, file nháp vào `workspace/`.
+## One entry point
 
-## PowerPoint: dùng skill nào
+Every deck command goes through `python scripts/pptx_tools.py …`. The other files in `scripts/` are
+libraries, bridges or frozen research writers; do not call them from the skill. The canonical list of
+the 23 commands, with what needs PowerPoint, is [docs/CLI.md](docs/CLI.md); the map of `scripts/` is
+[scripts/README.md](scripts/README.md).
 
-**Một skill duy nhất: [`skills/pptx/SKILL.md`](skills/pptx/SKILL.md).** Model nhỏ đọc
-[`skills/pptx/CARD.md`](skills/pptx/CARD.md) (một trang) trước. Skill là lời hướng dẫn; đồ nghề đi kèm là
-`scripts/pptx_tools.py` (`glance`, `shell`, `fit`, `arrange`, `compare`, `seen`, `watch`, `check`…).
+The skill: **[`skills/pptx/SKILL.md`](skills/pptx/SKILL.md)** (English). Small models read
+[`skills/pptx/CARD.md`](skills/pptx/CARD.md) (one page) first. What the skill does best today: **put an
+existing deck into a theme**, re-lay out one slide, rebuild a deck, and check every slide by looking at
+its picture (guides 13, 14, 11 and 8).
 
-Việc skill làm tốt nhất hiện nay: **đưa một bộ slide có sẵn vào theme** và dựng lại bố cục từng slide, kiểm
-bằng ảnh (mục 13, 14 của skill). Các skill PPTX cũ (Motion Director, Morph Studio, Slide Forge, Deck
-Director) đã gỡ khỏi repo ngày 2026-11-12; mã của chúng vẫn nằm trong `scripts/` làm đồ nghề
-và lịch sử còn trong git.
+## Evidence, not self-praise
 
-Số "đẹp" (thời lượng, tương phản, thang chữ) nằm ở
-[`knowledge/design_system.json`](knowledge/design_system.json), chi tiết ở
-[docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
+Every claim names its rung in [docs/VERIFICATION.md](docs/VERIFICATION.md): structure → simulation →
+LibreOffice → PowerPoint-parsed → PowerPoint-rendered (`CreateVideo`) → interactive playback.
 
-## Mức bằng chứng
+Parts of the system have been opened and rendered by PowerPoint 16.0. **No deck has yet been played
+click-by-click in PowerPoint as a rung-6 audit**; GIFs and storyboards are simulations. A tool score
+catches faults; it does not prove a deck is good — the user opening the file is the only measure.
 
-Mọi tuyên bố đều ghi rõ đạt bậc nào theo
-[docs/VERIFICATION.md](docs/VERIFICATION.md): cấu trúc → mô phỏng → LibreOffice
-→ PowerPoint đọc → PowerPoint render (CreateVideo) → trình chiếu tương tác.
-
-Một phần hệ thống đã được PowerPoint 16.0 đọc và render. **Chưa có deck nào được
-trình chiếu tương tác bằng click trong PowerPoint.** Ảnh GIF và storyboard là mô
-phỏng.
-
-## Cài như plugin Claude Code
+## Install as a Claude Code plugin
 
 ```text
 /plugin marketplace add togcoder/skill-for-pptx
 /plugin install pptx-motion@togcoder-pptx
 ```
 
-Repo công khai; cài plugin không cần quyền truy cập GitHub đặc biệt.
+The repository is public; no special GitHub access is needed. Other agents (OpenCode, Codex, Cursor,
+plain shell) are covered in [docs/AGENT_SETUP.md](docs/AGENT_SETUP.md).
 
-## Tài liệu
+## Safety and autonomy
 
-| Tài liệu | Nội dung |
+The agent works locally with **bounded** autonomy: it may use the project's virtual environment and
+install what the task pins, but it must not touch the system Python, download commercial fonts or
+unverified models, or upload confidential decks/drawings to any web service. The rules, the permission
+boundary and the supply-chain checklist are in [docs/SECURITY.md](docs/SECURITY.md).
+
+## Documentation
+
+| Document | What it is |
 |---|---|
-| [AGENTS.md](AGENTS.md) | Quy tắc cho mọi agent |
-| [docs/QUICKSTART.md](docs/QUICKSTART.md) | Cài đặt, chạy thử, kiểm tra, lỗi thường gặp |
-| [LICENSE](LICENSE), [NOTICE](NOTICE) | Apache 2.0 và ghi công bên thứ ba |
-| [HANDOFF.md](HANDOFF.md) | Bắt đầu nhanh, việc tiếp theo, prompt giao việc |
-| [domains/pptx/DOMAIN.md](domains/pptx/DOMAIN.md) | Trạng thái hiện tại của domain PowerPoint |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Sơ đồ module và luồng dữ liệu |
-| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Hệ thiết kế: token, luật, bằng chứng, critic |
-| [docs/VERIFICATION.md](docs/VERIFICATION.md) | Thang bằng chứng và quy trình kiểm chứng native |
-| [docs/CLICK_BEAT_CHOREOGRAPHY.md](docs/CLICK_BEAT_CHOREOGRAPHY.md), [docs/MOTION_PACKING.md](docs/MOTION_PACKING.md) | Chính sách nhịp click và đóng gói chuyển động |
-| [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) | Phần nào chạy ở đâu |
-| [docs/COLLABORATION.md](docs/COLLABORATION.md), [research/tasks/INDEX.md](research/tasks/INDEX.md) | Cộng tác, sổ đăng ký mã task |
-| [docs/SOURCES.md](docs/SOURCES.md), [knowledge/README.md](knowledge/README.md) | Nguồn và dữ liệu tri thức |
-| [knowledge/case_studies/qcc-2026.md](knowledge/case_studies/qcc-2026.md) | Bài học hiện trường từ một bộ QCC song ngữ đã giao (sanitized) |
-| [docs/CHANGELOG.md](docs/CHANGELOG.md) | Nhật ký nghiên cứu theo task |
-| [docs/archive/](docs/archive/) | Tài liệu đã thay thế, giữ để tái lập |
+| [AGENTS.md](AGENTS.md) | Rules for every agent working in this repository |
+| [docs/QUICKSTART.md](docs/QUICKSTART.md) | Install, verify, first commands, common failures |
+| [docs/CLI.md](docs/CLI.md) | All 23 toolbox commands, grouped, with requirements |
+| [docs/AGENT_SETUP.md](docs/AGENT_SETUP.md) | Setup per agent: Claude Code, OpenCode, Codex, Cursor |
+| [docs/SECURITY.md](docs/SECURITY.md) | Bounded autonomy, supply chain, fonts, confidentiality |
+| [docs/RELEASING.md](docs/RELEASING.md) | SemVer policy, tags, releases, breaking changes |
+| [CHANGELOG.md](CHANGELOG.md) | Release notes (this file); [docs/CHANGELOG.md](docs/CHANGELOG.md) is the research log |
+| [HANDOFF.md](HANDOFF.md) | Where the lab is, next work, task prompts |
+| [domains/pptx/DOMAIN.md](domains/pptx/DOMAIN.md) | Current state of the PowerPoint domain |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Module map, packaging plan, data flow |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Design tokens, rules, evidence, critic |
+| [docs/VERIFICATION.md](docs/VERIFICATION.md) | The evidence ladder and native QA process |
+| [docs/CLICK_BEAT_CHOREOGRAPHY.md](docs/CLICK_BEAT_CHOREOGRAPHY.md), [docs/MOTION_PACKING.md](docs/MOTION_PACKING.md) | Click rhythm and motion packing policy |
+| [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) | What runs where |
+| [docs/COLLABORATION.md](docs/COLLABORATION.md), [research/tasks/INDEX.md](research/tasks/INDEX.md) | Collaboration and task registry |
+| [docs/SOURCES.md](docs/SOURCES.md), [knowledge/README.md](knowledge/README.md) | Sources and derived knowledge |
+| [knowledge/case_studies/qcc-2026.md](knowledge/case_studies/qcc-2026.md) | Field lessons from a delivered bilingual QCC deck (sanitized) |
+| [LICENSE](LICENSE), [NOTICE](NOTICE) | Apache-2.0 and third-party attribution |
 
-Các thí nghiệm cũ (E001–T018, đường dựng ChatGPT Work, writer patch v0.2–v0.5)
-được đóng băng để tái lập; xem [docs/CHANGELOG.md](docs/CHANGELOG.md). Demo dùng
-dữ liệu tổng hợp. Tài sản tham khảo bên ngoài chỉ giữ cục bộ và giữ giấy phép
-riêng (xem [NOTICE](NOTICE)). Repo công khai, giấy phép
+The old experiments (E001–T018, the ChatGPT Work build path, writer patches v0.2–v0.5) are frozen for
+reproduction; see [docs/CHANGELOG.md](docs/CHANGELOG.md). Demos use synthetic data. External reference
+assets stay local and keep their own licences ([NOTICE](NOTICE)). The repository is public under the
 [Apache License 2.0](LICENSE).
+
+## Language
+
+English is the public entry point (`README`, `SKILL.md`, `CARD.md`). The detailed guides under
+`skills/pptx/guides/` are still Vietnamese; the English translation is tracked in
+[issue #99](https://github.com/togcoder/skill-for-pptx/issues/99). The Vietnamese copies of the entry
+points live in [README.vi.md](README.vi.md), [SKILL.vi.md](skills/pptx/SKILL.vi.md) and
+[CARD.vi.md](skills/pptx/CARD.vi.md).

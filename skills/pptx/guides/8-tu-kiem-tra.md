@@ -23,6 +23,16 @@ Bạn không được nói "xong" trước khi **nhìn thấy** từng slide. "�
 4. Tối đa ba vòng. Sau ba vòng còn chỗ chưa ổn thì **báo cho người dùng chỗ đó**, đừng tuyên bố đã
    đạt.
 
+### Ngân sách vòng lặp (giới hạn cứng)
+
+- Làm theo đợt **5–8 slide**; mỗi đợt tối đa **3 vòng** `glance` → sửa → mở ảnh.
+- Cả bộ tối đa **2 lần dựng lại toàn bộ**; sau đó chỉ dựng lại slide đã sửa.
+- **Dừng và báo người dùng** khi: một lỗi còn sau hai lần sửa; công cụ và mắt nói khác nhau; thiếu
+  font/tài nguyên hoặc PowerPoint từ chối mở file; đã dùng vòng thứ ba mà còn lỗi.
+- **Xong** khi đủ: `glance` sạch (hoặc mỗi lỗi còn lại có lý do người dùng chấp nhận); đã mở và nộp
+  `seen` cho **mọi** slide; `check` đạt và `numbers` không mất số; đã mở `watch` cho các slide đã sửa.
+- Không viết "0 lỗi" trước khi tự chạy `glance` và mở ảnh; báo cáo của subagent không tính.
+
 Lưu ý: ảnh `look` là slide **đã hiện đủ mọi thứ**. Nó không cho thấy lúc slide vừa mở, từng lần
 bấm, hay giữa một cú Morph. Muốn thấy những lúc đó thì dùng `watch` (phần dưới).
 
