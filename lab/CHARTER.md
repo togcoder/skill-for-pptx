@@ -1,8 +1,10 @@
 # Lab charter — multi-domain design research
 
-This repository is a **research lab where several agents (different models and
-sessions) research and critique design for many applications**. It began as
-PPTX Motion Lab; PowerPoint is now one domain among several.
+The lab studies design across disciplines. **PowerPoint is the current product
+priority.** The [long-term aim](../docs/PPTX_VISION.md) is to teach AI agents
+how to preserve meaning, finish work professionally and make exceptional visual
+decisions. A person opening, presenting and editing a PowerPoint file is the
+first test. Other domains keep their own evidence requirements.
 
 ## Goals
 
@@ -30,6 +32,7 @@ PPTX Motion Lab; PowerPoint is now one domain among several.
 | `domains/<domain>/DOMAIN.md` | One card per domain: scope, thesis, owners, code, data, evidence ladder, open questions |
 | `research/tasks/INDEX.md` | The only place to take a task ID (each row names its domain) |
 | `research/claims/`, `research/reviews/` | Claims of work in progress; peer reviews |
+| [`research/ideas/`](../research/ideas/README.md) | Credit, evidence, individual decisions and ways to resume work |
 | `experiments/<ID>-<date>-<agent>-<slug>/` | One folder per task: REPORT, inputs, artifacts, previews |
 | `knowledge/` | Data that has passed review, with provenance |
 | `scripts/`, `tests/`, `skills/`, `commands/` | Code, tests, agent skills and slash commands (each module belongs to one domain, see the domain cards) |
@@ -53,6 +56,12 @@ same task.
 
 ## Principles
 
+- **Keep the work of every contributor traceable.** Judge a proposal, its
+  implementation and its evidence separately. Record who contributed what,
+  what survived review and what could change a decision. Follow the
+  [contribution process](../research/ideas/README.md) even for interrupted
+  work, superseded branches and rejected submissions.
+
 - **Domain-native first.** Learn the target application's own canon
   (PowerPoint presets, Word styles, Excel chart model, SVG/print standards)
   before transferring ideas from another domain. Write down every transfer and
@@ -69,7 +78,7 @@ same task.
   image editing tools to crop, mask, and tone-grade images before embedding into
   slides or documents; master audio before muxing with video; embed validated
   spreadsheet charts into presentations.
-- **Local autonomy with cleanliness.** When working locally, agents have full
-  operational authority to download any resources, models, fonts, or language
-  libraries needed for peak craft, provided transient files are kept in
-  git-ignored workspace/ and cleaned up when done.
+- **Bounded research autonomy.** Agents can choose sources, compare interpretations
+  and design tests within the assignment. Follow the current
+  [permission matrix](../docs/SECURITY.md) for assets, downloads and confidential
+  material. Keep scratch files in git-ignored `workspace/`.

@@ -12,6 +12,14 @@ were true at the time. Task IDs and their branches are listed in
 
 
 
+## T109 [pptx] PowerPoint vision, research and contribution handoff — 2026-12-15
+
+- [Development brief](PPTX_VISION.md) and [research method](PPTX_RESEARCH.md) for accurate,
+  editable presentations and visual decisions tested against audience understanding.
+- [Contribution records](../research/ideas/README.md) retain credit, useful negative results and
+  next tests across authors, reviews and interrupted work. Updated the lab protocol and templates.
+- Documentation only. The first proposed experiment has no deck or viewer verdict yet.
+
 ## T108 [cross] Public entry points: English docs, CLI canon, bounded autonomy, release policy — 2026-12-05
 
 - **English entry points:** `README.md`, `skills/pptx/SKILL.md` and `CARD.md` are now English; the

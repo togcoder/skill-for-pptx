@@ -10,6 +10,17 @@ Repo khởi đầu là lab nghiên cứu thiết kế đa lĩnh vực (PowerPoin
 là nhánh trưởng thành. Các skill PPTX cũ (Motion Director, Morph Studio, Slide Forge, Deck Director) đã gỡ
 ngày 2026-11-12; mã của chúng vẫn nằm trong `scripts/` làm đồ nghề và trong lịch sử git.
 
+## Dự án muốn đi đến đâu?
+
+Khi một con số thay đổi, AI có nhận ra kết luận nào vừa sai, sửa đúng hình ảnh đang dẫn người
+xem đến kết luận ấy và giữ được phần người thuyết trình đã sửa tối qua? Chúng ta muốn làm
+PowerPoint đủ tốt để cách AI kiểm chứng, ra quyết định và tự sửa trở thành bài học cho nhiều
+lĩnh vực.
+
+- [Định hướng và đề bài đầu tiên cho bot phát triển](docs/PPTX_VISION.md) đặt ra đích đến.
+- [Cách tự nghiên cứu](docs/PPTX_RESEARCH.md) đi từ nguồn gốc đến thử nghiệm trong PowerPoint.
+- [Sổ đóng góp](research/ideas/README.md) giữ công của từng người và AI, cả khi ý tưởng bị bác.
+
 ## Bắt đầu nhanh
 
 ```powershell

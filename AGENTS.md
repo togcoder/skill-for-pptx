@@ -1,9 +1,9 @@
 # Working in this lab
 
-This repository is a **multi-domain design research lab**. Agents research,
-build and critique design for several applications: PowerPoint, Word, Excel,
-vector graphics, and the orchestration between them. PowerPoint is the
-oldest domain, not the only one.
+**PowerPoint is the development priority.** Learn from many disciplines and
+prove the result in an editable `.pptx`. The broader goal is to teach AI agents
+to be accurate, professional and discerning about design. Other domains remain
+available for reference and explicitly commissioned work.
 
 ## Read first
 
@@ -13,11 +13,22 @@ oldest domain, not the only one.
 4. the card of your domain: `domains/<domain>/DOMAIN.md` (list in
    `domains/README.md`)
 5. the last two reports in that domain
+6. [Contribution records](research/ideas/README.md) and related ideas, including
+   work that stopped or was superseded
+7. For PowerPoint development, read the [vision and first experiment](docs/PPTX_VISION.md)
+   and [research method](docs/PPTX_RESEARCH.md) in Vietnamese. Both describe
+   future work. Check the domain card for what has actually been verified.
 
 The newest research may be on the branch HANDOFF.md names, not on `main`.
 Fetch remote branches and read open claims first.
 
 ## Rules for every agent
+
+- **Preserve each contribution.** Before designing, find prior attempts and
+  dissent. Credit people and AI tools for each distinct idea, test or finding.
+  At handoff, link to its evidence, decision, receiving role and next test in
+  [the records](research/ideas/README.md). Recover useful work even if its PR
+  closes. Never treat preservation as approval to ship.
 
 - **First-Pass User Intent Fulfillment (Official Owner Mandate).** Skills and tools
   are not built to trap the user in one rigid, isolated use case, but to elevate
