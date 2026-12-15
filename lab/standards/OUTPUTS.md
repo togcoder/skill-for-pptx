@@ -6,6 +6,7 @@
 | Previews, renders, contact sheets | `experiments/<ID>-…/preview/` | yes, if small |
 | Inputs and specs of a task | `experiments/<ID>-…/inputs/` | yes |
 | Reusable example specs | `examples/<domain>/` | yes |
+| Contribution decisions, partial results and credit | [`research/ideas/`](../../research/ideas/README.md), task file or dated inbox | yes, public-safe summaries with evidence links |
 | Scratch, intermediate builds, large renders, videos | `workspace/` | **no** (git-ignored) |
 | Reference media from outside (templates, decks, fonts) | `local-media/` | **no** |
 | Legacy E001–T006 decks | `output/` | frozen: add nothing |

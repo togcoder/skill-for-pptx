@@ -11,6 +11,17 @@ The repository began as a cross-domain design research lab (PowerPoint, Word, Ex
 PowerPoint track is the mature one. Old PPTX skills (Motion Director, Morph Studio, Slide Forge, Deck
 Director) were removed on 2026-11-12; their code remains in `scripts/` as toolbox and in git history.
 
+## Where we are going
+
+When one number changes, can an AI catch the claim that just became false, adjust what the
+audience sees and preserve the speaker's last edit? That is the ambition. Our proving ground
+is an editable PowerPoint file. We want other AI agents to learn how to make and verify those
+decisions, including from experiments that failed.
+
+Read the [vision and first development brief](docs/PPTX_VISION.md) and the
+[research method](docs/PPTX_RESEARCH.md) in Vietnamese. The [contribution records](research/ideas/README.md)
+credit people and AI tools and show what to pick up next. These are plans and research notes.
+
 ## Quickstart
 
 ```powershell

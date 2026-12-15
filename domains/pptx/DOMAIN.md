@@ -96,7 +96,14 @@ Skill: `skills/pptx` (the older skills were removed in T105).
   fade-in with a 0.40 s blank. Verified at rung 5, PowerPoint 16.0 build 17932;
   see `experiments/T064-20261104-opencode-native-3d/REPORT.md`.
 
-## State (2026-12-05)
+## State (2026-12-15)
+
+- **Development direction (T109, planned).** Aim for verifiable claims, editable
+  handoff and exceptional visual storytelling in PowerPoint. The first
+  [proposed experiment](../../docs/PPTX_VISION.md#bat-dau) asks whether preserving
+  a time reference helps explain a one-minute delay. See the
+  [research method](../../docs/PPTX_RESEARCH.md) and [contributions to reuse](../../research/ideas/T109.md).
+  No new playback or design result is claimed.
 - **Field case study (T106):** the same QCC deck was delivered through three phases — theme rebuild, rebuild
   from the owner's hand-edited file, then an English/Japanese pair for every slide (about 60 slides). Nine
   failures were reproduced and fixed; the ones that matter here are: a shape shown at `t=0` because two
