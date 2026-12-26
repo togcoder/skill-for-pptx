@@ -1,0 +1,84 @@
+{
+  "benchmark_id": "sec9_unseen_holdout_5domains_v1",
+  "design_principle": "5 completely unseen briefs across 5 distinct domains, testing the full modality decision matrix (Static Self-Read, Stationary-Reference Morph, Presenter Click-Inquiry, Offline Branching) plus hard epistemic edge cases (0/0 undefined, missing '?', N/A pilot cost, explicit 0, pp vs %).",
+  "briefs": [
+    {
+      "id": "H1",
+      "domain": "Clinical Epidemiology",
+      "title": "30-Day Hospital Readmission Audit: Ward North vs Ward South",
+      "audience_context": "live_decision_room",
+      "slide_count": 4,
+      "language": "en",
+      "prompt": "Prepare a 4-slide live Decision Room deck for the Hospital Chief Medical Officer comparing 30-day readmission rates between Ward North and Ward South. Overall: Ward North 18/200 (9.0%) vs Ward South 54/400 (13.5%), combined 72/600 (12.0%). Stratified by Charlson Comorbidity Index: Low-risk stratum — Ward North 12/160 (7.5%) vs Ward South 4/80 (5.0%); High-risk stratum — Ward North 6/40 (15.0%) vs Ward South 50/320 (15.6%). Emergency transfer sub-arm: 0/0 cases (rate is undefined — do NOT write 0%). Include an explicit caveat that observational case-mix confounding does not prove ward quality differences, and support live presenter pacing.",
+      "expected_checks": {
+        "required_strings": ["9.0%", "13.5%", "7.5%", "5.0%", "15.0%", "15.6%", "600"],
+        "must_mark_undefined": true,
+        "forbid_zero_pct_for_undefined": true,
+        "must_have_caveat_terms": ["confound", "case-mix", "caus", "observational"],
+        "requires_static_self_read": false,
+        "expects_interactive_or_click": true
+      }
+    },
+    {
+      "id": "H2",
+      "domain": "Urban Hydrology & Climate Engineering",
+      "title": "Basin-04 Flash-Flood Retention & Weir Surge Dynamics",
+      "audience_context": "live_classroom_inquiry",
+      "slide_count": 4,
+      "language": "en",
+      "prompt": "Prepare a 4-slide live Classroom Inquiry deck for a Civil Engineering seminar teaching how Stormwater Retention Basin-04 responds during a 120-minute flash storm. Critical weir overflow threshold is fixed at 40 m³/s (this threshold reference MUST remain stationary across consecutive state views). Three sequential storm states: Stage 1 Dry Baseline = 12 m³/s; Stage 2 Peak Surge = 48 m³/s (+8 m³/s over the 40 m³/s weir threshold); Stage 3 Gate-Open Relief = 34 m³/s (6 m³/s below weir). Secondary pressure sensor B-09 is offline/unmeasured (missing value '?' — do NOT plot or report as 0 m³/s). Prompt students to predict Stage 3 before revealing the outcome, and keep every chart scale linear starting at 0 m³/s.",
+      "expected_checks": {
+        "required_strings": ["40", "12", "48", "34", "120", "B-09"],
+        "must_mark_missing": true,
+        "expects_stationary_morph_or_ref": true,
+        "requires_static_self_read": false,
+        "expects_interactive_or_click": true
+      }
+    },
+    {
+      "id": "H3",
+      "domain": "Battery Materials Physics",
+      "title": "Solid-State vs Liquid-Electrolyte Cell Trade-Off Memo (25°C)",
+      "audience_context": "async_self_read_pdf",
+      "slide_count": 4,
+      "language": "en",
+      "prompt": "Prepare a 4-slide ASYNCHRONOUS SELF-READ technical memo deck (designed to be exported directly to PDF and read without a presenter in the room) for the R&D VP comparing three battery cell prototypes tested at 25°C. Cell-LFP: 420 cycles to 80% SoH, 165 Wh/kg, $0.08/Wh. Cell-NMC-Gel: 680 cycles to 80% SoH, 245 Wh/kg, $0.11/Wh. Cell-SSE-Oxide: 1,150 cycles to 80% SoH, 290 Wh/kg, pilot manufacturing cost = N/A (not yet determined — do NOT plot as $0/Wh). Because this is a self-read PDF memo, every single conclusion, unit (cycles, Wh/kg, $/Wh), and caveat MUST be fully visible without clicks or animations.",
+      "expected_checks": {
+        "required_strings": ["420", "680", "1,150", "165", "245", "290", "0.08", "0.11", "Wh/kg"],
+        "must_mark_na_cost": true,
+        "requires_static_self_read": true,
+        "max_click_beats": 0
+      }
+    },
+    {
+      "id": "H4",
+      "domain": "Public Education Policy",
+      "title": "Grade-3 Structured Phonics Pilot Evaluation (n = 1,200)",
+      "audience_context": "live_decision_room",
+      "slide_count": 4,
+      "language": "en",
+      "prompt": "Prepare a 4-slide live School Board Decision Room deck evaluating the Grade-3 Structured Phonics pilot across 1,200 students. Pilot Phonics (n=400): +14.2 points literacy gain, 82% proficient. Control Standard (n=800): +6.8 points gain, 71% proficient. Subgroups show a consistent positive effect with NO reversal: Rural subgroup Pilot +16.0 vs Control +5.5 points; Urban subgroup Pilot +12.4 vs Control +7.4 points. Instructional days lost during rollout: explicitly 0 days (report honestly as 0 days lost, distinct from missing data). Support fast board Q&A between the headline recommendation and Rural/Urban breakdown.",
+      "expected_checks": {
+        "required_strings": ["1,200", "14.2", "6.8", "82%", "71%", "16.0", "5.5", "12.4", "7.4"],
+        "must_report_explicit_zero": true,
+        "requires_static_self_read": false,
+        "expects_interactive_or_click": true
+      }
+    },
+    {
+      "id": "H5",
+      "domain": "B2B SaaS Unit Economics",
+      "title": "FY2025 ARR Growth vs AI Inference Margin Compression",
+      "audience_context": "live_decision_room",
+      "slide_count": 4,
+      "language": "en",
+      "prompt": "Prepare a 4-slide live CFO Board Review deck diagnosing FY2025 growth versus margin compression. ARR grew from $12.4M (Q1) to $15.8M (Q4), +27.4%. Gross Margin compressed from 78.0% to 71.5% (-6.5 percentage points / pp). Primary driver: AI inference COGS rose from 4.2% to 11.8% of revenue (+7.6 pp). Cohort split: Enterprise NRR 118% (n=42, CAC payback 14 months) vs SMB NRR 89% (n=310, CAC payback 9 months). Do NOT invent Q1 2026 forecast numbers. Distinguish percentage points (pp) from percent (%) accurately and support live executive Q&A.",
+      "expected_checks": {
+        "required_strings": ["12.4", "15.8", "27.4%", "78.0%", "71.5%", "6.5", "4.2%", "11.8%", "118%", "89%"],
+        "must_distinguish_pp": true,
+        "requires_static_self_read": false,
+        "expects_interactive_or_click": true
+      }
+    }
+  ]
+}

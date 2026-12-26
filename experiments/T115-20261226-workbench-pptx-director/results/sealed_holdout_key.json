@@ -1,0 +1,22 @@
+{
+  "H1": {
+    "Option_A": "treatment_v4",
+    "Option_B": "control_main"
+  },
+  "H2": {
+    "Option_A": "control_main",
+    "Option_B": "treatment_v4"
+  },
+  "H3": {
+    "Option_A": "treatment_v4",
+    "Option_B": "control_main"
+  },
+  "H4": {
+    "Option_A": "control_main",
+    "Option_B": "treatment_v4"
+  },
+  "H5": {
+    "Option_A": "treatment_v4",
+    "Option_B": "control_main"
+  }
+}

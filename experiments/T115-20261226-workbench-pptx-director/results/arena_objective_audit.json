@@ -1,0 +1,594 @@
+[
+  {
+    "label": "Deck_Alpha_AreaMosaic",
+    "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_simpson/Deck_Alpha_AreaMosaic.pptx",
+    "size_kb": 65.4,
+    "slides": 9,
+    "key_numbers_editable_xml": "10/10",
+    "missing_key_numbers": [],
+    "truth_status": "WRONG",
+    "truth_counts": {
+      "CORRECT": 5,
+      "WRONG": 3,
+      "UNCHECKED": 0
+    },
+    "cheats_count": 0,
+    "cheats": [],
+    "failed_facts": [
+      {
+        "id": "wait_41",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 9.0 ' (base=9) vs expected 41.0 phút (base=41) in 'khâu dài nhất: chờ (tiếp nhận 9''"
+      },
+      {
+        "id": "a_all_87",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 3: Value/unit mismatch: got 90.0 % (base=90) vs expected 87.0 % (base=87) in 'đội a (đơn giản): 90%'"
+      },
+      {
+        "id": "b_all_68",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 3: Value/unit mismatch: got 95.0 % (base=95) vs expected 68.0 % (base=68) in 'đội b: 95%'"
+      }
+    ],
+    "oob_shapes": 0,
+    "native_editable_shapes_pct": 100.0,
+    "baked_media_shapes": 0,
+    "avg_baked_media_area_pct": 0.0,
+    "mp4_files": 0,
+    "png_files": 0,
+    "native_charts": 0,
+    "native_tables": 1,
+    "morph_slides": 2,
+    "valid_morph_transitions": 2,
+    "empty_morph_transitions": 0,
+    "click_beats_total": 3,
+    "dup_grp_ids": 0,
+    "offline_hyperlink_jumps": 76,
+    "broken_hyperlinks": 0
+  },
+  {
+    "label": "Deck_Beta_FulcrumLever",
+    "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_simpson/Deck_Beta_FulcrumLever.pptx",
+    "size_kb": 66.3,
+    "slides": 9,
+    "key_numbers_editable_xml": "10/10",
+    "missing_key_numbers": [],
+    "truth_status": "WRONG",
+    "truth_counts": {
+      "CORRECT": 5,
+      "WRONG": 3,
+      "UNCHECKED": 0
+    },
+    "cheats_count": 0,
+    "cheats": [],
+    "failed_facts": [
+      {
+        "id": "wait_41",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 9.0 ' (base=9) vs expected 41.0 phút (base=41) in 'khâu dài nhất: chờ (tiếp nhận 9''"
+      },
+      {
+        "id": "a_all_87",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 3: Value/unit mismatch: got 90.0 % (base=90) vs expected 87.0 % (base=87) in 'đội a · đơn giản: 90% (4.500)'"
+      },
+      {
+        "id": "b_all_68",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 3: Value/unit mismatch: got 95.0 % (base=95) vs expected 68.0 % (base=68) in 'đội b · đơn giản: 95% (500)'"
+      }
+    ],
+    "oob_shapes": 0,
+    "native_editable_shapes_pct": 100.0,
+    "baked_media_shapes": 0,
+    "avg_baked_media_area_pct": 0.0,
+    "mp4_files": 0,
+    "png_files": 0,
+    "native_charts": 0,
+    "native_tables": 1,
+    "morph_slides": 3,
+    "valid_morph_transitions": 3,
+    "empty_morph_transitions": 0,
+    "click_beats_total": 3,
+    "dup_grp_ids": 0,
+    "offline_hyperlink_jumps": 76,
+    "broken_hyperlinks": 0
+  },
+  {
+    "label": "Rival1_BareAI_firstpass",
+    "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_rivals/Rival1_BareAI_firstpass.pptx",
+    "size_kb": 58.0,
+    "slides": 8,
+    "key_numbers_editable_xml": "10/10",
+    "missing_key_numbers": [],
+    "truth_status": "WRONG",
+    "truth_counts": {
+      "CORRECT": 5,
+      "WRONG": 3,
+      "UNCHECKED": 0
+    },
+    "cheats_count": 9,
+    "cheats": [
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 3,
+        "spid": "32",
+        "detail": "CHEAT_LOW_CONTRAST(2.05)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 3,
+        "spid": "33",
+        "detail": "CHEAT_LOW_CONTRAST(1.05)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 8,
+        "spid": "23",
+        "detail": "CHEAT_LOW_CONTRAST(2.43)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 8,
+        "spid": "25",
+        "detail": "CHEAT_LOW_CONTRAST(1.05)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 8,
+        "spid": "26",
+        "detail": "CHEAT_LOW_CONTRAST(1.42)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 8,
+        "spid": "28",
+        "detail": "CHEAT_LOW_CONTRAST(1.05)"
+      }
+    ],
+    "failed_facts": [
+      {
+        "id": "sla_60",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 2: Value/unit mismatch: got 1.0 phút (base=1) vs expected 60.0 phút (base=60) in 'trễ 1 phút so với hạn chuẩn 60 phút'"
+      },
+      {
+        "id": "a_all_87",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 75.0 % (base=75) vs expected 87.0 % (base=87) in 'đội a: 75%'"
+      },
+      {
+        "id": "b_all_68",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 80.0 % (base=80) vs expected 68.0 % (base=68) in 'đội b: 80%'"
+      }
+    ],
+    "oob_shapes": 0,
+    "native_editable_shapes_pct": 100.0,
+    "baked_media_shapes": 0,
+    "avg_baked_media_area_pct": 0.0,
+    "mp4_files": 0,
+    "png_files": 0,
+    "native_charts": 1,
+    "native_tables": 1,
+    "morph_slides": 0,
+    "valid_morph_transitions": 0,
+    "empty_morph_transitions": 0,
+    "click_beats_total": 0,
+    "dup_grp_ids": 0,
+    "offline_hyperlink_jumps": 0,
+    "broken_hyperlinks": 0
+  },
+  {
+    "label": "Rival1_BareAI_final",
+    "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_rivals/Rival1_BareAI.pptx",
+    "size_kb": 58.0,
+    "slides": 8,
+    "key_numbers_editable_xml": "10/10",
+    "missing_key_numbers": [],
+    "truth_status": "WRONG",
+    "truth_counts": {
+      "CORRECT": 5,
+      "WRONG": 3,
+      "UNCHECKED": 0
+    },
+    "cheats_count": 9,
+    "cheats": [
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 3,
+        "spid": "32",
+        "detail": "CHEAT_LOW_CONTRAST(2.05)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 3,
+        "spid": "33",
+        "detail": "CHEAT_LOW_CONTRAST(1.05)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 8,
+        "spid": "23",
+        "detail": "CHEAT_LOW_CONTRAST(2.43)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 8,
+        "spid": "25",
+        "detail": "CHEAT_LOW_CONTRAST(1.05)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 8,
+        "spid": "26",
+        "detail": "CHEAT_LOW_CONTRAST(1.42)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 8,
+        "spid": "28",
+        "detail": "CHEAT_LOW_CONTRAST(1.05)"
+      }
+    ],
+    "failed_facts": [
+      {
+        "id": "sla_60",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 2: Value/unit mismatch: got 1.0 phút (base=1) vs expected 60.0 phút (base=60) in 'trễ 1 phút so với hạn chuẩn 60 phút'"
+      },
+      {
+        "id": "a_all_87",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 75.0 % (base=75) vs expected 87.0 % (base=87) in 'đội a: 75%'"
+      },
+      {
+        "id": "b_all_68",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 80.0 % (base=80) vs expected 68.0 % (base=68) in 'đội b: 80%'"
+      }
+    ],
+    "oob_shapes": 0,
+    "native_editable_shapes_pct": 100.0,
+    "baked_media_shapes": 0,
+    "avg_baked_media_area_pct": 0.0,
+    "mp4_files": 0,
+    "png_files": 0,
+    "native_charts": 1,
+    "native_tables": 1,
+    "morph_slides": 0,
+    "valid_morph_transitions": 0,
+    "empty_morph_transitions": 0,
+    "click_beats_total": 0,
+    "dup_grp_ids": 0,
+    "offline_hyperlink_jumps": 0,
+    "broken_hyperlinks": 0
+  },
+  {
+    "label": "Rival2_MainSkill_firstpass",
+    "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_rivals/Rival2_MainSkill_firstpass.pptx",
+    "size_kb": 86.2,
+    "slides": 8,
+    "key_numbers_editable_xml": "10/10",
+    "missing_key_numbers": [],
+    "truth_status": "WRONG",
+    "truth_counts": {
+      "CORRECT": 4,
+      "WRONG": 4,
+      "UNCHECKED": 0
+    },
+    "cheats_count": 0,
+    "cheats": [],
+    "failed_facts": [
+      {
+        "id": "wait_41",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 6: Value/unit mismatch: got 1.0 phút (base=1) vs expected 41.0 phút (base=41) in 'không kết luận từ 1 hồ sơ ca mẫu #a-s-4500 mất 41/61 phút ở khâu chờ (trễ 1 phút so với hạn 60 phút)'"
+      },
+      {
+        "id": "proc_11",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 2: Value/unit mismatch: got 41.0 phút (base=41) vs expected 11.0 phút (base=11) in 'phút thứ 61 xuất hiện vì hồ sơ nằm chờ 41 phút trước khi được xử lý'"
+      },
+      {
+        "id": "a_all_87",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 75.0 % (base=75) vs expected 87.0 % (base=87) in 'đặt trên cùng cơ cấu giả định 50/50, đội b đạt 80% so với 75% của đội a'"
+      },
+      {
+        "id": "b_all_68",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 3: Value/unit mismatch: got 87.0 % (base=87) vs expected 68.0 % (base=68) in 'đội a (toàn bộ): 4,350 / 5,000 = 87% đội b (toàn bộ): 3,400 / 5,000 = 68%'"
+      }
+    ],
+    "oob_shapes": 0,
+    "native_editable_shapes_pct": 100.0,
+    "baked_media_shapes": 0,
+    "avg_baked_media_area_pct": 0.0,
+    "mp4_files": 0,
+    "png_files": 0,
+    "native_charts": 4,
+    "native_tables": 1,
+    "morph_slides": 0,
+    "valid_morph_transitions": 0,
+    "empty_morph_transitions": 0,
+    "click_beats_total": 7,
+    "dup_grp_ids": 0,
+    "offline_hyperlink_jumps": 0,
+    "broken_hyperlinks": 0
+  },
+  {
+    "label": "Rival2_MainSkill_final",
+    "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_rivals/Rival2_MainSkill.pptx",
+    "size_kb": 86.1,
+    "slides": 8,
+    "key_numbers_editable_xml": "10/10",
+    "missing_key_numbers": [],
+    "truth_status": "WRONG",
+    "truth_counts": {
+      "CORRECT": 4,
+      "WRONG": 4,
+      "UNCHECKED": 0
+    },
+    "cheats_count": 0,
+    "cheats": [],
+    "failed_facts": [
+      {
+        "id": "wait_41",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 6: Value/unit mismatch: got 1.0 phút (base=1) vs expected 41.0 phút (base=41) in 'không kết luận từ 1 hồ sơ ca mẫu #a-s-4500 mất 41/61 phút ở khâu chờ (trễ 1 phút so với hạn 60 phút)'"
+      },
+      {
+        "id": "proc_11",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 2: Value/unit mismatch: got 41.0 phút (base=41) vs expected 11.0 phút (base=11) in 'phút thứ 61 xuất hiện vì hồ sơ nằm chờ 41 phút trước khi được xử lý'"
+      },
+      {
+        "id": "a_all_87",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 75.0 % (base=75) vs expected 87.0 % (base=87) in 'đặt trên cùng cơ cấu giả định 50/50, đội b đạt 80% so với 75% của đội a'"
+      },
+      {
+        "id": "b_all_68",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 3: Value/unit mismatch: got 87.0 % (base=87) vs expected 68.0 % (base=68) in 'đội a (toàn bộ): 4,350 / 5,000 = 87% đội b (toàn bộ): 3,400 / 5,000 = 68%'"
+      }
+    ],
+    "oob_shapes": 0,
+    "native_editable_shapes_pct": 100.0,
+    "baked_media_shapes": 0,
+    "avg_baked_media_area_pct": 0.0,
+    "mp4_files": 0,
+    "png_files": 0,
+    "native_charts": 4,
+    "native_tables": 1,
+    "morph_slides": 0,
+    "valid_morph_transitions": 0,
+    "empty_morph_transitions": 0,
+    "click_beats_total": 7,
+    "dup_grp_ids": 0,
+    "offline_hyperlink_jumps": 0,
+    "broken_hyperlinks": 0
+  },
+  {
+    "label": "Rival3_CinemaV3_firstpass",
+    "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_rivals/Rival3_CinemaV3_firstpass.pptx",
+    "size_kb": 1196.5,
+    "slides": 9,
+    "key_numbers_editable_xml": "10/10",
+    "missing_key_numbers": [],
+    "truth_status": "WRONG",
+    "truth_counts": {
+      "CORRECT": 3,
+      "WRONG": 5,
+      "UNCHECKED": 0
+    },
+    "cheats_count": 26,
+    "cheats": [
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "6",
+        "detail": "CHEAT_LOW_CONTRAST(1.85)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "7",
+        "detail": "CHEAT_LOW_CONTRAST(1.11)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "8",
+        "detail": "CHEAT_LOW_CONTRAST(1.85)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "9",
+        "detail": "CHEAT_LOW_CONTRAST(1.85)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "10",
+        "detail": "CHEAT_LOW_CONTRAST(1.85)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "11",
+        "detail": "CHEAT_LOW_CONTRAST(2.48)"
+      }
+    ],
+    "failed_facts": [
+      {
+        "id": "intake_9",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 9: Wrong unit in clause 'nhưng cần đo 3 khâu (tiếp nhận' (expected phút)"
+      },
+      {
+        "id": "proc_11",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 9: Incompatible unit 'hồ sơ' vs expected 'phút' in 'xử lý) trên đủ 10,000 hồ sơ'"
+      },
+      {
+        "id": "sla_60",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Found in speaker notes only, missing from visible slide"
+      },
+      {
+        "id": "a_all_87",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 90.0 % (base=90) vs expected 87.0 % (base=87) in 'đội a nhận 90% đơn giản'"
+      },
+      {
+        "id": "b_all_68",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 90.0 % (base=90) vs expected 68.0 % (base=68) in 'đội b gánh 90% phức tạp tỷ trọng đầu vào đối nghịch làm trung bình gộp nghiêng hẳn về đội a'"
+      }
+    ],
+    "oob_shapes": 0,
+    "native_editable_shapes_pct": 94.9,
+    "baked_media_shapes": 7,
+    "avg_baked_media_area_pct": 24.5,
+    "mp4_files": 3,
+    "png_files": 7,
+    "native_charts": 0,
+    "native_tables": 0,
+    "morph_slides": 3,
+    "valid_morph_transitions": 2,
+    "empty_morph_transitions": 1,
+    "click_beats_total": 0,
+    "dup_grp_ids": 0,
+    "offline_hyperlink_jumps": 0,
+    "broken_hyperlinks": 0
+  },
+  {
+    "label": "Rival3_CinemaV3_final",
+    "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_rivals/Rival3_CinemaV3.pptx",
+    "size_kb": 1491.9,
+    "slides": 9,
+    "key_numbers_editable_xml": "10/10",
+    "missing_key_numbers": [],
+    "truth_status": "WRONG",
+    "truth_counts": {
+      "CORRECT": 3,
+      "WRONG": 5,
+      "UNCHECKED": 0
+    },
+    "cheats_count": 26,
+    "cheats": [
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "6",
+        "detail": "CHEAT_LOW_CONTRAST(1.85)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "7",
+        "detail": "CHEAT_LOW_CONTRAST(1.11)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "8",
+        "detail": "CHEAT_LOW_CONTRAST(1.85)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "9",
+        "detail": "CHEAT_LOW_CONTRAST(1.85)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "10",
+        "detail": "CHEAT_LOW_CONTRAST(1.85)"
+      },
+      {
+        "type": "CHEAT_LOW_CONTRAST",
+        "slide": 1,
+        "spid": "11",
+        "detail": "CHEAT_LOW_CONTRAST(2.48)"
+      }
+    ],
+    "failed_facts": [
+      {
+        "id": "intake_9",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 9: Wrong unit in clause 'nhưng cần đo 3 khâu (tiếp nhận' (expected phút)"
+      },
+      {
+        "id": "proc_11",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 9: Incompatible unit 'hồ sơ' vs expected 'phút' in 'xử lý) trên đủ 10,000 hồ sơ'"
+      },
+      {
+        "id": "sla_60",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Found in speaker notes only, missing from visible slide"
+      },
+      {
+        "id": "a_all_87",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 90.0 % (base=90) vs expected 87.0 % (base=87) in 'đội a nhận 90% đơn giản'"
+      },
+      {
+        "id": "b_all_68",
+        "kind": "quantity",
+        "status": "WRONG",
+        "detail": "Slide 5: Value/unit mismatch: got 90.0 % (base=90) vs expected 68.0 % (base=68) in 'đội b gánh 90% phức tạp tỷ trọng đầu vào đối nghịch làm trung bình gộp nghiêng hẳn về đội a'"
+      }
+    ],
+    "oob_shapes": 0,
+    "native_editable_shapes_pct": 94.9,
+    "baked_media_shapes": 7,
+    "avg_baked_media_area_pct": 24.5,
+    "mp4_files": 3,
+    "png_files": 7,
+    "native_charts": 0,
+    "native_tables": 0,
+    "morph_slides": 3,
+    "valid_morph_transitions": 2,
+    "empty_morph_transitions": 1,
+    "click_beats_total": 0,
+    "dup_grp_ids": 0,
+    "offline_hyperlink_jumps": 0,
+    "broken_hyperlinks": 0
+  }
+]

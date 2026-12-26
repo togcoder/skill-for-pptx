@@ -1,0 +1,439 @@
+{
+  "builds": {
+    "alpha": {
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_simpson/Deck_Alpha_AreaMosaic.pptx",
+      "size_bytes": 66887,
+      "build_ms": 3674.8,
+      "ooxml_audit": {
+        "n_slides": 9,
+        "morph_slides": [
+          2,
+          3
+        ],
+        "morph_continuity_counts": {
+          "S1->S2": 1,
+          "S2->S3": 9
+        },
+        "click_beats_per_slide": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0
+        },
+        "dup_grp_ids": [],
+        "hyperlink_edge_count": 76,
+        "broken_hyperlinks": [],
+        "unique_jump_targets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "out_of_bounds_count": 0,
+        "out_of_bounds_sample": []
+      },
+      "truth_status": "CORRECT",
+      "truth_counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "cheats": [],
+      "failed_facts": [],
+      "forbidden_hits": [],
+      "contact_sheet": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_simpson/alpha_contact_sheet_v2.png"
+    },
+    "beta": {
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_simpson/Deck_Beta_FulcrumLever.pptx",
+      "size_bytes": 67933,
+      "build_ms": 3770.2,
+      "ooxml_audit": {
+        "n_slides": 9,
+        "morph_slides": [
+          2,
+          3,
+          8
+        ],
+        "morph_continuity_counts": {
+          "S1->S2": 1,
+          "S2->S3": 9,
+          "S7->S8": 2
+        },
+        "click_beats_per_slide": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0
+        },
+        "dup_grp_ids": [],
+        "hyperlink_edge_count": 76,
+        "broken_hyperlinks": [],
+        "unique_jump_targets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "out_of_bounds_count": 0,
+        "out_of_bounds_sample": []
+      },
+      "truth_status": "CORRECT",
+      "truth_counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "cheats": [],
+      "failed_facts": [],
+      "forbidden_hits": [],
+      "contact_sheet": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_simpson/beta_contact_sheet_v2.png"
+    }
+  },
+  "alpha_area_conservation_max_err_pct": 0.001291,
+  "mutations": {
+    "alpha": [
+      {
+        "id": "M01_baseline_codex_10k",
+        "rebuild_ms": 3548.6,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M02_conclusion_flip_A_wins_both",
+        "rebuild_ms": 3604.7,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M03_mix_flip_overall_flips_B",
+        "rebuild_ms": 3551.5,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M04_zero_denominator_0_of_0",
+        "rebuild_ms": 3574.6,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M05_missing_stage_unknown",
+        "rebuild_ms": 3585.5,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M06_explicit_zero_wait_9_0_11",
+        "rebuild_ms": 3835.6,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M07_exact_tie_all_groups",
+        "rebuild_ms": 3672.5,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M08_long_vietnamese_labels",
+        "rebuild_ms": 3528.6,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M09_phrasing_rewrite",
+        "rebuild_ms": 3639.9,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M10_manual_sticky_note_preserved",
+        "rebuild_ms": 10813.9,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "sticky_preserved=True",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M11_manual_formatting_preserved",
+        "rebuild_ms": 10115.9,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "italic_style_preserved=True",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M12_semantic_conflict_flagged",
+        "rebuild_ms": 10050.1,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "conflicts_flagged=1, owner_note_kept=True",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      }
+    ],
+    "beta": [
+      {
+        "id": "M01_baseline_codex_10k",
+        "rebuild_ms": 3280.9,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M02_conclusion_flip_A_wins_both",
+        "rebuild_ms": 3297.5,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M03_mix_flip_overall_flips_B",
+        "rebuild_ms": 3512.4,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M04_zero_denominator_0_of_0",
+        "rebuild_ms": 3663.5,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M05_missing_stage_unknown",
+        "rebuild_ms": 3679.2,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M06_explicit_zero_wait_9_0_11",
+        "rebuild_ms": 3292.7,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M07_exact_tie_all_groups",
+        "rebuild_ms": 3676.1,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M08_long_vietnamese_labels",
+        "rebuild_ms": 3334.2,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M09_phrasing_rewrite",
+        "rebuild_ms": 3550.9,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M10_manual_sticky_note_preserved",
+        "rebuild_ms": 10273.0,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "sticky_preserved=True",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M11_manual_formatting_preserved",
+        "rebuild_ms": 10052.5,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "italic_style_preserved=True",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      },
+      {
+        "id": "M12_semantic_conflict_flagged",
+        "rebuild_ms": 10068.9,
+        "truth_status": "CORRECT",
+        "cheats": 0,
+        "oob": 0,
+        "broken_links": 0,
+        "edit_ok": true,
+        "edit_detail": "conflicts_flagged=1, owner_note_kept=True",
+        "passed": true,
+        "failed_facts": [],
+        "forbidden_hits": []
+      }
+    ]
+  },
+  "mutation_pass_counts": {
+    "alpha": "12/12",
+    "beta": "12/12"
+  },
+  "median_rebuild_ms": {
+    "alpha": 3639.9,
+    "beta": 3663.5
+  }
+}
