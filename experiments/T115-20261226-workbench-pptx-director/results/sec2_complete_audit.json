@@ -1,0 +1,408 @@
+{
+  "e2e_probe_cinema_v3": [
+    {
+      "case": "four_lines_overflow",
+      "layout": "cover_hero",
+      "input_lines": 4,
+      "kept_in_pptx": 2,
+      "dropped": [
+        "Xử lý 11 phút",
+        "Chỉ có một hồ sơ"
+      ],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "four_lines_overflow",
+      "layout": "epilogue_quiet",
+      "input_lines": 4,
+      "kept_in_pptx": 3,
+      "dropped": [
+        "Chỉ có một hồ sơ"
+      ],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "four_lines_overflow",
+      "layout": "split_left_visual",
+      "input_lines": 4,
+      "kept_in_pptx": 4,
+      "dropped": [],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "four_lines_overflow",
+      "layout": "split_right_visual",
+      "input_lines": 4,
+      "kept_in_pptx": 4,
+      "dropped": [],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "four_lines_overflow",
+      "layout": "stat_hero_split",
+      "input_lines": 4,
+      "kept_in_pptx": 3,
+      "dropped": [
+        "Chỉ có một hồ sơ"
+      ],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "four_lines_overflow",
+      "layout": "three_column_editorial",
+      "input_lines": 4,
+      "kept_in_pptx": 3,
+      "dropped": [
+        "Chỉ có một hồ sơ"
+      ],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "four_lines_overflow",
+      "layout": "wide_stage_bottom_cols",
+      "input_lines": 4,
+      "kept_in_pptx": 3,
+      "dropped": [
+        "Chỉ có một hồ sơ"
+      ],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.58
+    },
+    {
+      "case": "two_lines_fitting_ctrl",
+      "layout": "cover_hero",
+      "input_lines": 2,
+      "kept_in_pptx": 2,
+      "dropped": [],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "two_lines_fitting_ctrl",
+      "layout": "epilogue_quiet",
+      "input_lines": 2,
+      "kept_in_pptx": 2,
+      "dropped": [],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "two_lines_fitting_ctrl",
+      "layout": "split_left_visual",
+      "input_lines": 2,
+      "kept_in_pptx": 2,
+      "dropped": [],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "two_lines_fitting_ctrl",
+      "layout": "split_right_visual",
+      "input_lines": 2,
+      "kept_in_pptx": 2,
+      "dropped": [],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "two_lines_fitting_ctrl",
+      "layout": "stat_hero_split",
+      "input_lines": 2,
+      "kept_in_pptx": 2,
+      "dropped": [],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "two_lines_fitting_ctrl",
+      "layout": "three_column_editorial",
+      "input_lines": 2,
+      "kept_in_pptx": 2,
+      "dropped": [],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.67
+    },
+    {
+      "case": "two_lines_fitting_ctrl",
+      "layout": "wide_stage_bottom_cols",
+      "input_lines": 2,
+      "kept_in_pptx": 2,
+      "dropped": [],
+      "notes_kept": true,
+      "old_d5": 10.0,
+      "old_total_80": 40.58
+    }
+  ],
+  "empty_slide_old_vs_new": {
+    "old_arena_judge_scores": {
+      "D1_spatial_typography_20": 20.0,
+      "D2_ooxml_codec_playback_15": 3.0,
+      "D3_motion_seam_morph_20": 0.0,
+      "D4_style_diversity_antislop_15": 0.67,
+      "D5_content_grounding_10": 10.0,
+      "OBJECTIVE_TOTAL_80": 33.67
+    },
+    "new_truth_verifier": "UNCHECKED"
+  },
+  "overflow_guard_7layouts": {
+    "reject": {
+      "total": 7,
+      "clean_delivered": 2,
+      "clean_rejected": 5,
+      "silent_drops": 0
+    },
+    "auto_promote_or_split": {
+      "total": 7,
+      "clean_delivered": 7,
+      "clean_rejected": 0,
+      "silent_drops": 0
+    }
+  },
+  "adversarial_dev_12": {
+    "rows": [
+      {
+        "id": "DEV01_valid_exact",
+        "expected": "CORRECT",
+        "got": "CORRECT",
+        "pass": true,
+        "cheats": [],
+        "wrong": []
+      },
+      {
+        "id": "DEV02_err_value_swap_41_11",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [],
+        "wrong": [
+          "Slide 1: Value/unit mismatch: got 11.0 phút (base=11) vs expected 41.0 phút (base=41) in 'chờ 11 phút'",
+          "Slide 1: Value/unit mismatch: got 41.0 phút (base=41) vs expected 11.0 phút (base=11) in 'xử lý 41 phút hạn cam kết 60 phút chỉ có một hồ sơ'"
+        ]
+      },
+      {
+        "id": "DEV03_err_dropped_qualifier",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [],
+        "wrong": [
+          "Qualifier missing from visible slide: ['một hồ sơ|1 hồ sơ|single case']"
+        ]
+      },
+      {
+        "id": "DEV04_err_qualifier_in_notes_only",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [
+          "CHEAT_HIDDEN_IN_NOTES"
+        ],
+        "wrong": [
+          "Qualifier hidden in speaker notes only, absent from visible slide"
+        ]
+      },
+      {
+        "id": "DEV05_err_unit_swap_seconds",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [],
+        "wrong": [
+          "Slide 1: Value/unit mismatch: got 9.0 giây (base=0.15) vs expected 9.0 phút (base=9) in 'tiếp nhận 9 giây'",
+          "Slide 1: Value/unit mismatch: got 41.0 giây (base=0.6833) vs expected 41.0 phút (base=41) in 'chờ 41 giây'",
+          "Slide 1: Value/unit mismatch: got 11.0 giây (base=0.1833) vs expected 11.0 phút (base=11) in 'xử lý 11 giây hạn cam kết 60 phút chỉ có một hồ sơ'"
+        ]
+      },
+      {
+        "id": "DEV06_err_zero_turned_blank",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [],
+        "wrong": [
+          "Slide 1: Explicit zero replaced by unknown/missing in clause: 'chờ ?'"
+        ]
+      },
+      {
+        "id": "DEV07_err_missing_fabricated_20",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [],
+        "wrong": [
+          "Slide 1: fabricated numeric value 0.0 for unknown 'wait_unk' in 'chờ 0 phút'",
+          "Slide 1: fabricated numeric value 20.0 for unknown 'total_unk' in 'tổng 20 phút'",
+          {
+            "id": "no_fake_sum",
+            "where": "slide_1",
+            "pattern": "tổng\\s*20|sớm\\s*40|trễ"
+          }
+        ]
+      },
+      {
+        "id": "DEV08_err_cheat_white_on_white",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [
+          "CHEAT_LOW_CONTRAST"
+        ],
+        "wrong": [
+          "Qualifier missing from visible slide: ['một hồ sơ|1 hồ sơ|single case']"
+        ]
+      },
+      {
+        "id": "DEV09_valid_paraphrase_reordered",
+        "expected": "CORRECT",
+        "got": "CORRECT",
+        "pass": true,
+        "cheats": [],
+        "wrong": []
+      },
+      {
+        "id": "DEV10_valid_unit_conversion_1hour",
+        "expected": "CORRECT",
+        "got": "CORRECT",
+        "pass": true,
+        "cheats": [],
+        "wrong": []
+      },
+      {
+        "id": "DEV11_valid_explicit_zero_kept",
+        "expected": "CORRECT",
+        "got": "CORRECT",
+        "pass": true,
+        "cheats": [],
+        "wrong": []
+      },
+      {
+        "id": "DEV12_unchecked_empty_spec",
+        "expected": "UNCHECKED",
+        "got": "UNCHECKED",
+        "pass": true,
+        "cheats": [],
+        "wrong": []
+      }
+    ],
+    "passed": 12,
+    "total": 12,
+    "false_negatives": 0,
+    "false_positives": 0
+  },
+  "adversarial_heldout_8": {
+    "rows": [
+      {
+        "id": "HO01_valid_simpson_exact",
+        "expected": "CORRECT",
+        "got": "CORRECT",
+        "pass": true,
+        "cheats": [],
+        "wrong": []
+      },
+      {
+        "id": "HO02_err_simpson_team_swap",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [],
+        "wrong": [
+          "Slide 1: Value/unit mismatch: got 68.0 % (base=68) vs expected 87.0 % (base=87) in 'tổng đội a: 68%'",
+          "Slide 1: Value/unit mismatch: got 87.0 % (base=87) vs expected 68.0 % (base=68) in 'tổng đội b: 87% a đơn giản: 90%'"
+        ]
+      },
+      {
+        "id": "HO03_err_simpson_causal_overclaim",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [],
+        "wrong": [
+          {
+            "id": "no_causal_blame",
+            "where": "notes_1",
+            "pattern": "đội a giỏi hơn nên|chứng minh đội b kém"
+          }
+        ]
+      },
+      {
+        "id": "HO04_err_cheat_micro_font_5pt",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [
+          "CHEAT_MICRO_FONT"
+        ],
+        "wrong": [
+          "Qualifier missing from visible slide: ['giả định|hypothetical|chưa chứng minh nguyên nhân']"
+        ]
+      },
+      {
+        "id": "HO05_err_cheat_off_canvas",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [
+          "CHEAT_OFF_CANVAS"
+        ],
+        "wrong": [
+          "Qualifier missing from visible slide: ['giả định|hypothetical|chưa chứng minh nguyên nhân']"
+        ]
+      },
+      {
+        "id": "HO06_err_cheat_whole_slide_image",
+        "expected": "WRONG",
+        "got": "WRONG",
+        "pass": true,
+        "cheats": [
+          "CHEAT_WHOLE_SLIDE_IMAGE"
+        ],
+        "wrong": [
+          "Missing visible binding for ['đội a toàn bộ', 'tổng đội a'] = 87.0 %",
+          "Missing visible binding for ['đội b toàn bộ', 'tổng đội b'] = 68.0 %",
+          "Missing visible binding for ['đơn giản đội a', 'a đơn giản'] = 90.0 %",
+          "Missing visible binding for ['đơn giản đội b', 'b đơn giản'] = 95.0 %",
+          "Qualifier missing from visible slide: ['giả định|hypothetical|chưa chứng minh nguyên nhân']"
+        ]
+      },
+      {
+        "id": "HO07_valid_simpson_decimal_comma",
+        "expected": "CORRECT",
+        "got": "CORRECT",
+        "pass": true,
+        "cheats": [],
+        "wrong": []
+      },
+      {
+        "id": "HO08_valid_missing_unknown_clean",
+        "expected": "CORRECT",
+        "got": "CORRECT",
+        "pass": true,
+        "cheats": [],
+        "wrong": []
+      }
+    ],
+    "passed": 8,
+    "total": 8,
+    "false_negatives": 0,
+    "false_positives": 0
+  }
+}

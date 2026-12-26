@@ -1,0 +1,60 @@
+{
+  "protocol": "fair_v2_swapped_order_blind_judge",
+  "renderer_fairness_fix": "Upgraded pptx_visual_renderer.py to composite native OOXML charts via matplotlib + stitched Rival 2's own per-run slide renders into Contender_1.png; invalidated blind v1 where OOXML charts rendered blank.",
+  "key_mapping": {
+    "Contender_1": "Rival2_MainSkill_final",
+    "Contender_2": "Deck_Beta_FulcrumLever",
+    "Contender_3": "Rival3_CinemaV3_final",
+    "Contender_4": "Deck_Alpha_AreaMosaic",
+    "Contender_5": "Rival1_BareAI_final"
+  },
+  "forward_1_to_5": {
+    "order": "fair_v2_forward_1_to_5",
+    "scores": {
+      "Contender_4": {"visual_proof": 19, "narrative_restraint": 17, "visual_craft": 17, "replay_memorability": 18, "qa_depth": 19, "total": 90, "rank": 1},
+      "Contender_2": {"visual_proof": 18, "narrative_restraint": 16, "visual_craft": 15, "replay_memorability": 18, "qa_depth": 18, "total": 85, "rank": 2},
+      "Contender_3": {"visual_proof": 16, "narrative_restraint": 14, "visual_craft": 16, "replay_memorability": 16, "qa_depth": 15, "total": 77, "rank": 3},
+      "Contender_1": {"visual_proof": 11, "narrative_restraint": 15, "visual_craft": 11, "replay_memorability": 9, "qa_depth": 13, "total": 59, "rank": 4},
+      "Contender_5": {"visual_proof": 9, "narrative_restraint": 12, "visual_craft": 7, "replay_memorability": 7, "qa_depth": 13, "total": 48, "rank": 5}
+    }
+  },
+  "reverse_5_to_1": {
+    "order": "fair_v2_reverse_5_to_1",
+    "scores": {
+      "Contender_2": {
+        "visual_proof": 19, "narrative_restraint": 17, "visual_craft": 17, "replay_memorability": 19, "qa_depth": 19, "total": 91, "rank": 1,
+        "strongest_asset": "Slide 3's Archimedes lever-and-fulcrum diagram—and Slide 8's 50/50 equal-mass rebalancing morph—makes Simpson's Paradox physically intuitive by showing Team B ahead on both endpoints while Team A's 4,500-case mass pulls its fulcrum to 87% vs. 68%.",
+        "biggest_weakness": "Slide 1 omits the explicit deck title ('Ai đã lấy mất phút thứ 61?'), placing the Slide 4 branching hub inside the 5-slide main arc slightly interrupts a linear 90-second read-through, and two bottom navigation pills wrap onto two lines on Slides 6–7."
+      },
+      "Contender_4": {
+        "visual_proof": 18, "narrative_restraint": 17, "visual_craft": 16, "replay_memorability": 18, "qa_depth": 19, "total": 88, "rank": 2,
+        "strongest_asset": "Slide 3's area-proportional Marimekko mosaic—paired with the #A-S-4500 orange dot carried from Slide 1's timeline into Slide 2's 13% late zone and Slide 3's Simple late zone—proves both scale asymmetry and Simpson's Paradox before text is read.",
+        "biggest_weakness": "Slide 1 omits the deck's overarching title ('Ai đã lấy mất phút thứ 61?'), Slide 3's middle bar labels ('Đội B: 95%' and 'Đội A: 60%') sit tightly crowded, and Slides 5–8 leave substantial underused lower whitespace."
+      },
+      "Contender_3": {
+        "visual_proof": 16, "narrative_restraint": 15, "visual_craft": 16, "replay_memorability": 16, "qa_depth": 13, "total": 76, "rank": 3,
+        "strongest_asset": "Slide 5 pairs 100% stacked mix bars with a continuous weighted-average line plot proving Team B dominates Team A at every complexity share, while Slide 7 sharply quantifies the 2,250-late-case measurement blind spot.",
+        "biggest_weakness": "It lacks both a consolidated 10,000-case audit table and a branching Q&A hub, Slide 4's equal-width bars hide the 9:1 volume asymmetry, and oscillating dark/light slide themes break visual cohesion."
+      },
+      "Contender_5": {
+        "visual_proof": 13, "narrative_restraint": 14, "visual_craft": 10, "replay_memorability": 11, "qa_depth": 14, "total": 62, "rank": 4,
+        "strongest_asset": "Slide 6 delivers a clear 10,000-case audit table with explicit formula verification and Q&A prompts, supported by thorough inference and causality boundary slides (Slides 7–8).",
+        "biggest_weakness": "Multiple severe text-overlap defects degrade craft, including the Slide 4 legend colliding with the 90%/95% labels and overlapping x-axis labels, the Slide 2 limit badge overlapping the Xử lý bar, and a Slide 5 heading overlapping body text."
+      },
+      "Contender_1": {
+        "visual_proof": 11, "narrative_restraint": 15, "visual_craft": 9, "replay_memorability": 10, "qa_depth": 13, "total": 58, "rank": 5,
+        "strongest_asset": "Slide 2 clearly proportions the 9 + 41 + 11 = 61-minute wait bottleneck against the 60-minute limit, paired with a clean consolidated audit table on Slide 7.",
+        "biggest_weakness": "Slides 3, 4, and 5 expose raw internal placeholder strings ('[Editable Chart: COLUMN_CLUSTERED (51)]' and '[Editable Chart: BAR_STACKED_100 (59)]') over squished bar charts with clipped, colliding category labels."
+      }
+    },
+    "top_2_complementary": false,
+    "top_2_complementarity_note": "Although Contender_2 (Archimedes center-of-mass lever and 50/50 mass morph) and Contender_4 (area-proportional Marimekko mosaic and persistent #A-S-4500 late-zone dot) use distinct visual metaphors for Simpson's Paradox, they are structurally near-identical across all 9 slides, making them stylistic alternatives rather than structurally complementary decks."
+  },
+  "combined_summary": [
+    {"rank": 1, "contender": "Contender_4", "name": "Deck_Alpha_AreaMosaic", "forward_total": 90, "reverse_total": 88, "mean_total": 89.0, "forward_rank": 1, "reverse_rank": 2},
+    {"rank": 2, "contender": "Contender_2", "name": "Deck_Beta_FulcrumLever", "forward_total": 85, "reverse_total": 91, "mean_total": 88.0, "forward_rank": 2, "reverse_rank": 1},
+    {"rank": 3, "contender": "Contender_3", "name": "Rival3_CinemaV3_final", "forward_total": 77, "reverse_total": 76, "mean_total": 76.5, "forward_rank": 3, "reverse_rank": 3},
+    {"rank": 4, "contender": "Contender_1", "name": "Rival2_MainSkill_final", "forward_total": 59, "reverse_total": 58, "mean_total": 58.5, "forward_rank": 4, "reverse_rank": 5},
+    {"rank": 5, "contender": "Contender_5", "name": "Rival1_BareAI_final", "forward_total": 48, "reverse_total": 62, "mean_total": 55.0, "forward_rank": 5, "reverse_rank": 4}
+  ]
+}

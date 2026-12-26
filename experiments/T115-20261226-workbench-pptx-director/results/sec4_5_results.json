@@ -1,0 +1,233 @@
+{
+  "exp4a_phut61": [
+    {
+      "state": "S1_9_41_11",
+      "arm": "A_static",
+      "slides": 1,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 0.0,
+      "anchor_stable": true,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S1_9_41_11_A_static.pptx"
+    },
+    {
+      "state": "S1_9_41_11",
+      "arm": "B_morph_stationary",
+      "slides": 3,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 0.0,
+      "anchor_stable": true,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S1_9_41_11_B_morph_stationary.pptx"
+    },
+    {
+      "state": "S1_9_41_11",
+      "arm": "B_morph_drift",
+      "slides": 3,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 1.45,
+      "anchor_stable": false,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S1_9_41_11_B_morph_drift.pptx"
+    },
+    {
+      "state": "S2_9_40_11",
+      "arm": "A_static",
+      "slides": 1,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 0.0,
+      "anchor_stable": true,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S2_9_40_11_A_static.pptx"
+    },
+    {
+      "state": "S2_9_40_11",
+      "arm": "B_morph_stationary",
+      "slides": 3,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 0.0,
+      "anchor_stable": true,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S2_9_40_11_B_morph_stationary.pptx"
+    },
+    {
+      "state": "S2_9_40_11",
+      "arm": "B_morph_drift",
+      "slides": 3,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 1.45,
+      "anchor_stable": false,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S2_9_40_11_B_morph_drift.pptx"
+    },
+    {
+      "state": "S3_9_11_39",
+      "arm": "A_static",
+      "slides": 1,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 0.0,
+      "anchor_stable": true,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S3_9_11_39_A_static.pptx"
+    },
+    {
+      "state": "S3_9_11_39",
+      "arm": "B_morph_stationary",
+      "slides": 3,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 0.0,
+      "anchor_stable": true,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S3_9_11_39_B_morph_stationary.pptx"
+    },
+    {
+      "state": "S3_9_11_39",
+      "arm": "B_morph_drift",
+      "slides": 3,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 1.45,
+      "anchor_stable": false,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S3_9_11_39_B_morph_drift.pptx"
+    },
+    {
+      "state": "S4_9_unk_11",
+      "arm": "A_static",
+      "slides": 1,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 0.0,
+      "anchor_stable": true,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S4_9_unk_11_A_static.pptx"
+    },
+    {
+      "state": "S4_9_unk_11",
+      "arm": "B_morph_stationary",
+      "slides": 3,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 0.0,
+      "anchor_stable": true,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S4_9_unk_11_B_morph_stationary.pptx"
+    },
+    {
+      "state": "S4_9_unk_11",
+      "arm": "B_morph_drift",
+      "slides": 3,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 1.45,
+      "anchor_stable": false,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S4_9_unk_11_B_morph_drift.pptx"
+    },
+    {
+      "state": "S5_9_0_11",
+      "arm": "A_static",
+      "slides": 1,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 0.0,
+      "anchor_stable": true,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S5_9_0_11_A_static.pptx"
+    },
+    {
+      "state": "S5_9_0_11",
+      "arm": "B_morph_stationary",
+      "slides": 3,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 0.0,
+      "anchor_stable": true,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S5_9_0_11_B_morph_stationary.pptx"
+    },
+    {
+      "state": "S5_9_0_11",
+      "arm": "B_morph_drift",
+      "slides": 3,
+      "truth_status": "CORRECT",
+      "cheats": 0,
+      "vach_60_max_drift_in": 1.45,
+      "anchor_stable": false,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4a_S5_9_0_11_B_morph_drift.pptx"
+    }
+  ],
+  "exp4b_contexts": [
+    {
+      "context": "decision_room",
+      "label": "Phòng họp quyết định (90s)",
+      "slides": 2,
+      "words_per_slide": 60.0,
+      "uses_click_reveal": true,
+      "click_hidden_body_pct": 50.0,
+      "static_pdf_complete": false,
+      "truth_status": "CORRECT",
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4b_decision_room.pptx"
+    },
+    {
+      "context": "classroom_inquiry",
+      "label": "Lớp học chất vấn (Socratic)",
+      "slides": 2,
+      "words_per_slide": 65.5,
+      "uses_click_reveal": true,
+      "click_hidden_body_pct": 50.0,
+      "static_pdf_complete": false,
+      "truth_status": "CORRECT",
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4b_classroom_inquiry.pptx"
+    },
+    {
+      "context": "self_read",
+      "label": "Tài liệu tự đọc (Async PDF/Email)",
+      "slides": 2,
+      "words_per_slide": 106.5,
+      "uses_click_reveal": false,
+      "click_hidden_body_pct": 0.0,
+      "static_pdf_complete": true,
+      "truth_status": "CORRECT",
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp4b_self_read.pptx"
+    }
+  ],
+  "exp5a_geneva": [
+    {
+      "arm": "M1_static_cutaway",
+      "slides": 1,
+      "native_editable_shapes_pct": 100.0,
+      "kinematic_motion_perceived": false,
+      "kinematic_path_error_deg": null,
+      "editability_loss": "None (100% native shapes & labels)",
+      "file_size_kb": 28.6,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp5a_M1_static_cutaway.pptx"
+    },
+    {
+      "arm": "M2_native_morph_5step",
+      "slides": 5,
+      "native_editable_shapes_pct": 100.0,
+      "kinematic_motion_perceived": true,
+      "kinematic_path_error_deg": 5.251,
+      "editability_loss": "Low (100% native shapes; changing slot count requires updating 5 keyframe slides)",
+      "file_size_kb": 36.4,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp5a_M2_native_morph_5step.pptx"
+    },
+    {
+      "arm": "M3_embedded_motion_clip",
+      "slides": 1,
+      "native_editable_shapes_pct": 66.7,
+      "mechanism_geometry_editable_pct": 0.0,
+      "kinematic_motion_perceived": true,
+      "kinematic_path_error_deg": 0.0,
+      "editability_loss": "High on mechanism geometry (0% vector-editable; requires re-rendering GIF on parameter change); 100% preserved on surrounding text callouts",
+      "file_size_kb": 135.4,
+      "gif_frames": 36,
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp5a_M3_embedded_motion_clip.pptx"
+    }
+  ],
+  "exp5b_bilingual": {
+    "en_valid_sticky_preserved": true,
+    "en_conclusion_updated_cleanly": true,
+    "vi_conclusion_updated_cleanly": true,
+    "vi_conflicting_manual_note_flagged": true,
+    "conflicts_count": 1,
+    "rebuild_ms": 6397.0,
+    "all_passed": true,
+    "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp5b_rebuilt_flipped_bilingual.pptx"
+  }
+}
