@@ -1,5 +1,7 @@
 # Giao việc cho Co-Scientist Workbench · AI học cách đạo diễn PowerPoint
 
+**Đích cuối** · [Một tác phẩm khiến chủ dự án muốn chiếu lại và vượt các đối thủ đã kiểm chứng](#challenge). Bài *Phút thứ 61* là phép thử mở đầu. Đi tiếp đến màn trình diễn, thử thay dữ liệu bất ngờ và kiểm chứng trên đề lạ.
+
 [Cách chạy lại phép thử sơ bộ](../experiments/T114-20261226-codex-csw-research/REPORT.md#method) · [Nguồn đóng góp](../research/ideas/T114.md)
 
 Hãy nghiên cứu [skill-for-pptx](https://github.com/togcoder/skill-for-pptx) theo câu hỏi sau.
@@ -108,3 +110,45 @@ Tiếp tục những nhánh độc lập ngay cả khi một phép kiểm còn v
 **Chạy liên tục đến khi đã xử lý hết các hướng trong phạm vi.** Ghi ca có thể đánh lừa bộ chấm, đối chứng sạch và điều có thể làm thay đổi kết luận vào báo cáo ngay từ đầu. Mỗi mốc là lúc lưu kết quả và chuyển tiếp. Không chờ duyệt kế hoạch hay hỏi có tiếp tục không. Nếu phiên buộc phải kết thúc, lưu phiên bản, kết quả đã kiểm, việc chưa xong và lệnh tiếp theo để phiên sau nối lại. Phân biệt kết quả đã chứng minh với việc cần PowerPoint, người xem hoặc phản biện độc lập.
 
 Tham chiếu về cách dùng Workbench trong [Google Labs](https://labs.google/science/) và [mô tả phương pháp Co-Scientist của Google Research](https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/). Đây là kế hoạch nghiên cứu đề xuất, không giả định mọi chức năng đều đã mở trên tài khoản.
+
+<a id="challenge"></a>
+## 8. Đích xa · Tạo ra một tác phẩm khiến chủ dự án muốn chiếu lại ngay
+
+**Đích chủ dự án đặt ra là một bài trình chiếu khiến chính họ kinh ngạc và có năng lực mà một AI đơn lẻ chưa tự làm được trong các phép thử công bằng.** Hãy tìm ra ranh giới đó, vượt qua nó và để người khác thử đánh bại kết quả. Bản hướng dẫn chỉ có giá trị khi nó giúp tái tạo được năng lực này trên một đề khác.
+
+### Một màn trình diễn để vượt qua · Ai đã lấy mất phút thứ 61?
+
+Đây là thử thách sáng tạo đề xuất. Dựng thêm một kịch bản đối thủ có cách kể khác hẳn. Có thể thay toàn bộ ý tưởng dàn dựng dưới đây nếu kịch bản kia thắng. Giữ nguyên độ khó của phép thử.
+
+1. **Mở từ một chi tiết nhỏ.** Một hồ sơ dừng ở phút 61. Người xem nhìn thấy đúng một phút trễ và khoảng chờ 41 phút. Để họ tự dự đoán. Chưa quy lỗi cho ai.
+2. **Đổi quy mô trong một cú chuyển liền mạch.** Giữ hồ sơ đó trong tầm mắt khi nó thu lại thành một dấu giữa 10.000 hồ sơ. Từ dấu được chọn có thể trở lại đúng ba giai đoạn ban đầu. Đề nghị khán giả chọn giữa hai đội. Trên toàn bộ mẫu, A đạt 87% đúng hạn, B chỉ đạt 68%.
+3. **Để người xem tự phát hiện nghịch lý.** Một lần bấm tách chính tập hồ sơ ấy theo độ khó, không tráo số hay đổi mẫu. B hơn A 5 điểm phần trăm ở cả hai nhóm. Dành một khoảng dừng cho người xem nhận ra vì sao kết luận ban đầu phải xét lại. Hình ảnh phải tự giải thích được sự đổi chiều trước khi lời bình xuất hiện.
+4. **Trao quyền chất vấn ngay trong buổi chiếu.** Người thuyết trình có thể chọn xem một nhóm, đổi sang phép so với tỷ trọng hai nhóm bằng nhau, quay về tổng thể hoặc lần lại hồ sơ mở đầu. Thử cả thứ tự bấm bất ngờ và quay lui. Khi trở lại cảnh mở, cùng một vạch 60 phút nay giúp người xem phân biệt điều biết về một hồ sơ với điều chưa biết về cả hệ thống.
+5. **Cho tác phẩm chịu một thay đổi chưa tập trước.** Sau khi khóa bản dựng, người kiểm thử đổi cơ cấu hồ sơ hoặc số đúng hạn, giữ ràng buộc dữ liệu hợp lệ. Có lần phải đảo kết luận, có lần phải giữ nguyên. Cập nhật từ nguồn rồi mở lại bài. Tiêu đề, tỷ lệ, vị trí nhấn, đường đi, ghi chú và bản dịch phải cùng thay đổi đúng chỗ. Một ghi chú và một chỉnh sửa hình thức được thêm thủ công trước đó phải còn nguyên.
+
+**Dữ liệu chuẩn do Codex đề xuất cho thử nghiệm, hoàn toàn giả lập**
+
+| Đội | Hồ sơ đơn giản đúng hạn / tổng | Hồ sơ phức tạp đúng hạn / tổng | Toàn bộ | Nếu hai nhóm có trọng số bằng nhau |
+|---|---|---|---|---|
+| A | 4.050 / 4.500 = 90% | 300 / 500 = 60% | 4.350 / 5.000 = 87% | 75% |
+| B | 475 / 500 = 95% | 2.925 / 4.500 = 65% | 3.400 / 5.000 = 68% | 80% |
+
+Hồ sơ 61 phút thuộc nhóm đơn giản bị trễ của A, đã tính trong 10.000 hồ sơ. Nếu sinh từng dòng, dùng mã ổn định và lưu cách sinh. Nếu gộp điểm để hiển thị, ghi tỷ lệ và kiểm tra bảo toàn số lượng từng nhóm. Phép so 50/50 là tình huống giả định. Chênh lệch quan sát chưa chứng minh nguyên nhân hoặc năng lực của đội. Khi mẫu số bằng 0, ghi chưa xác định.
+
+### Năm điều phải chứng minh cùng lúc
+
+| Điều phải chứng minh | Cách thử để loại một bản chỉ có vẻ thuyết phục |
+|---|---|
+| **Có một phát hiện sáng tạo riêng** | Nộp hai cách kể khác nhau từ kịch bản, hình chủ đạo đến nhịp tiết lộ. Chọn một cảnh mà nếu bỏ đi, người xem sẽ mất một phát hiện. Thử cắt cảnh đó và đo lại. Thay tên đề tài mà vẫn dùng nguyên mọi hình ảnh thì phải thiết kế lại. |
+| **Dùng được trong phòng họp** | Giao một tệp `.pptx` trình chiếu ngoại tuyến, không cần cài thêm công cụ lúc chiếu. Người nói tự quyết thời điểm tiết lộ và nhánh rẽ. Có đường kể 90 giây và đường giải thích 7 phút dùng cùng nguồn. Giữ số, nhãn, biểu đồ chính và điều hướng sửa được. Không chấp nhận một phim toàn màn hình thay cho cả bài. |
+| **Chịu thay đổi bất ngờ** | Sau khi khóa, thử tối thiểu 12 thay đổi độc lập thuộc các nhóm đổi kết luận, đổi cách diễn đạt, thiếu dữ liệu và sửa tay. Đích là 12/12 đúng, không mất sửa tay hợp lệ, không để lọt một kết luận cũ. Báo thời gian thật từ lúc đổi dữ liệu đến khi mở lại. Chỉ rõ bước nào cần công cụ bên ngoài trước buổi chiếu. |
+| **Vượt cách làm mạnh nhất tìm được** | So với skill hiện hành, Cinema v3 và ít nhất một AI đơn lẻ mạnh nhất có thể thử công bằng. Cho đối thủ cùng đề, dữ liệu và cơ hội tự sửa. Đo riêng lượt đầu và lượt sau khi đã dùng cùng ngân sách. Giữ phiên bản, ngày, thời gian, chi phí, tệp gốc và cả đối thủ thắng. Nếu chưa truy cập được đối thủ thì để ngỏ kết luận so sánh ấy. |
+| **Truyền được năng lực** | Sau khi khóa hướng dẫn, dùng năm đề chưa tiết lộ thuộc ít nhất ba lĩnh vực. Đề mới phải thay đổi cả dữ kiện, hình chủ đạo và cấu trúc kể. Đích là không có lỗi nghiêm trọng trên cả năm và được chọn mù ở ít nhất bốn trên năm đề trước đối thủ mạnh nhất đủ điều kiện. Hòa không tính thắng. Ghi rõ ai chấm, số người và số đề. Đây là mốc thử thách, chưa phải bằng chứng về mọi đề. |
+
+### Kiểm tra tính mới và quyền quyết định cuối
+
+Trước khi dựng, tìm những sản phẩm, công trình và bản trình diễn gần nhất có thể kiểm tra. Lập bảng cho từng năng lực và tổ hợp năng lực. Phân biệt điều đã thấy trực tiếp, điều chỉ được quảng cáo và điều chưa thử được. Khi đã có người làm được một phần, dùng kết quả của họ làm mốc để vượt. Tạo ví dụ gốc, giữ nguồn và quyền sử dụng. Nếu đối thủ tái tạo được điều tưởng là mới, ghi nhận và nâng thử thách tiếp.
+
+Giao **hai tệp ẩn tên** với thứ tự ngẫu nhiên và một bản riêng ghi khóa đối chiếu. Cả hai đều phải hoàn chỉnh. Xem lần đầu không được biết bản nào do Workbench tạo. Để chủ dự án tự lật, chọn đường đi, yêu cầu đổi dữ liệu và chỉ ra khoảnh khắc muốn xem lại. Đánh giá mức hiểu trước khi tiết lộ đáp án. Kết quả tự động và ý kiến của AI để ở cột riêng.
+
+**Chỉ chủ dự án mới xác nhận “đã khiến tôi ấn tượng”.** Khi chưa có nhận xét đó, ghi “đã bàn giao, chờ đánh giá trực tiếp”. Đây là nghiệm thu cuối, không phải yêu cầu duyệt từng bước. Nếu người xem không thấy điều đáng nhớ hoặc đối thủ thắng, giữ bằng chứng, tìm điểm thất bại, đổi cách kể rồi thử lại trong phạm vi phiên được giao. Không hạ tiêu chí sau khi xem kết quả. Chỉ tuyên bố vượt những đối thủ đã thử, trên đúng đề và điều kiện được ghi nhận.

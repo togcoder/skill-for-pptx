@@ -71,6 +71,8 @@ print("empty corpus", env["d5_score"])
 | Four body items accepted, fewer than four selected by five of seven layouts | 2, isolated model | [Input and per-layout results](../../docs/CSW_RESEARCH.md#probe) at the pinned revision above |
 | Default checklist with no facts yields 10/10 even for empty text | 1, scoring logic | [Default](https://github.com/togcoder/skill-for-pptx/blob/35ef7907bac3376696a0973fd9fb5d81f65fc07d/experiments/T113-20261225-workbench-cinema-v3/v3_engine/arena_judge.py#L50-L51) and [formula](https://github.com/togcoder/skill-for-pptx/blob/35ef7907bac3376696a0973fd9fb5d81f65fc07d/experiments/T113-20261225-workbench-cinema-v3/v3_engine/arena_judge.py#L745-L755) |
 | Repair, motion comparison, human outcomes and transfer to new briefs | 0, planned | [Research plan](../../docs/CSW_RESEARCH.md) |
+| Synthetic reversal arithmetic | 1, calculated | [Challenge table](../../docs/CSW_RESEARCH.md#challenge). Add the two subgroup counts per team and divide by 5,000. The totals are 87% and 68%. Weight each subgroup equally instead to obtain 75% and 80%. |
+| Standout presentation, direct owner response and comparison with capable single AI systems | 0, planned | [Owner challenge](../../docs/CSW_RESEARCH.md#challenge). Trial counts and targets are proposed by Codex. No ranking has been measured. |
 
 ## Negative results and limitations
 
