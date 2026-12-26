@@ -96,7 +96,14 @@ Skill: `skills/pptx` (the older skills were removed in T105).
   fade-in with a 0.40 s blank. Verified at rung 5, PowerPoint 16.0 build 17932;
   see `experiments/T064-20261104-opencode-native-3d/REPORT.md`.
 
-## State (2026-12-15)
+## State (2026-12-26)
+
+- **Workbench research handoff (T114).** The [brief](../../docs/CSW_RESEARCH.md) and
+  [prompt](../../docs/CSW_PROMPT.md) start with a four-item content check on the
+  experimental Cinema v3 branch. Five of seven layouts selected fewer than four items
+  in the [isolated probe](../../experiments/T114-20261226-codex-csw-research/REPORT.md).
+  The [10,000-case challenge](../../docs/CSW_RESEARCH.md#challenge) sets the long-term target.
+  Full file, playback and audience verification remain open. No product behavior changed.
 
 - **Development direction (T109, planned).** Aim for verifiable claims, editable
   handoff and exceptional visual storytelling in PowerPoint. The first

@@ -12,6 +12,13 @@ were true at the time. Task IDs and their branches are listed in
 
 
 
+## T114 [pptx] Co-Scientist Workbench research brief — 2026-12-26
+
+- Added the Vietnamese [research brief](CSW_RESEARCH.md) and [run prompt](CSW_PROMPT.md) for autonomous comparisons.
+- Proposed an [interactive 10,000-case challenge](CSW_RESEARCH.md#challenge) with independent comparisons and final owner judgement.
+- Documented a [reproducible, isolated probe](../experiments/T114-20261226-codex-csw-research/REPORT.md)
+  of the experimental Cinema v3 layout and scoring code. Full PowerPoint and audience tests remain open.
+
 ## T109 [pptx] PowerPoint vision, research and contribution handoff — 2026-12-15
 
 - [Development brief](PPTX_VISION.md) and [research method](PPTX_RESEARCH.md) for accurate,

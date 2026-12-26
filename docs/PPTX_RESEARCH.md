@@ -2,6 +2,8 @@
 
 [Định hướng và bài thử đầu tiên](PPTX_VISION.md) · [Sổ đóng góp](../research/ideas/README.md) · [Quy trình làm việc](../lab/PROTOCOL.md)
 
+Với Co-Scientist Workbench, xem [chương trình nghiên cứu](CSW_RESEARCH.md) và [lệnh giao việc](CSW_PROMPT.md).
+
 ## Lời giao việc cho bot
 
 > Mỗi phiên, chọn một điều người xem còn hiểu sai, một chỗ người biên tập còn phải sửa tay

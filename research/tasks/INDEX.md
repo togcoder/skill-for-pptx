@@ -141,5 +141,5 @@ status `claimed`, using the next free ID (**T115**). Push the row before you do
 | T107 | [cross] Repository readiness: Apache-2.0, quickstart, pinned deps, packaging metadata | lead | `work/T107-lead-repo-readiness` | merged (PR #98) | `experiments/T107-20261205-lead-repo-readiness/REPORT.md` |
 | T108 | [cross] Public entry points: English docs, CLI canon, bounded autonomy, release policy | lead | `work/T108-lead-public-entry-points` | merged (PR #100); released v0.15.0 | `experiments/T108-20261205-lead-public-entry-points/REPORT.md` |
 | T109 | [pptx] Design ambition and continuous research brief | codex | `work/T109-codex-pptx-vision` | owner-requested direction documented · [contributions](../ideas/T109.md) | `experiments/T109-20261215-codex-pptx-vision/REPORT.md` |
-| T114 | [pptx] Co-Scientist Workbench research brief and autonomous A/B protocol | codex | `work/T114-codex-csw-research` | claimed | `experiments/T114-20261226-codex-csw-research/REPORT.md` |
+| T114 | [pptx] Co-Scientist Workbench research brief and autonomous A/B protocol | codex | `work/T114-codex-csw-research` | review requested · [contributions](../ideas/T114.md) | `experiments/T114-20261226-codex-csw-research/REPORT.md` |
 | T115 | *next free ID* | | | | |
