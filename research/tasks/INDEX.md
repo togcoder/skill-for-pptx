@@ -141,4 +141,5 @@ status `claimed`, using the next free ID (**T110**). Push the row before you do
 | T107 | [cross] Repository readiness: Apache-2.0, quickstart, pinned deps, packaging metadata | lead | `work/T107-lead-repo-readiness` | merged (PR #98) | `experiments/T107-20261205-lead-repo-readiness/REPORT.md` |
 | T108 | [cross] Public entry points: English docs, CLI canon, bounded autonomy, release policy | lead | `work/T108-lead-public-entry-points` | merged (PR #100); released v0.15.0 | `experiments/T108-20261205-lead-public-entry-points/REPORT.md` |
 | T109 | [pptx] Design ambition and continuous research brief | codex | `work/T109-codex-pptx-vision` | owner-requested direction documented · [contributions](../ideas/T109.md) | `experiments/T109-20261215-codex-pptx-vision/REPORT.md` |
-| T110 | *next free ID* | | | | |
+| T113 | [pptx] PPTX Cinema v3 Architecture: declarative 60fps compiler, true-RGBA dual shaders, closed-loop visual critic & unmuted AAC audio (`EXPERIMENTAL`) | workbench | `work/T113-workbench-cinema-v3` | review requested (Rung 1–2 + 5-arm blind arena done; owner PowerPoint 16+/365 playback pending) · [contributions](../ideas/T113.md) | `experiments/T113-20261225-workbench-cinema-v3/REPORT.md` |
+| T114 | *next free ID* | | | | |

@@ -201,6 +201,16 @@ Skill: `skills/pptx` (the older skills were removed in T105).
   `design_critic` `TYP-SMALL` now scales with slide height (27 pt on a 20 x 11.25 in slide).
   `experiments/T096-20261109-claude-sample-style-and-scaled-floor/REPORT.md`.
 
+- **PPTX Cinema v3 Architecture (T113, `EXPERIMENTAL`):** domain-agnostic declarative 60 fps
+  compiler (`v3_strict` schema, 7 Style Packs, 7 editorial layouts, dual-scale `1.0x`/`+22%`
+  Skia text metrics, Vietnamese `Liberation Mono` glyph gate), true-RGBA `kRGBA_8888` dual
+  shader contract (`60 fps` H.264 + `2x HiDPI` static diagrams), optional unmuted 48 kHz AAC
+  audio (`mute="0"`), and closed-loop OOXML+CV visual critic (`critic_audit.py`). Won 5-arm
+  isolated arena (`98.33/100`, `8/8` swapped-order blind wins, `52%` fewer LOC than raw Python)
+  and high-complexity decoupled data-to-visual stress test (`91.99` vs `67.30/100`). Local Rung
+  1–2 + unit tests verified; Windows PowerPoint 16+/365 playback verification (`D001`) pending.
+  `experiments/T113-20261225-workbench-cinema-v3/REPORT.md`.
+
 ## Open questions / dissent
 - **T067 job vocabulary.** The nine beat jobs (`hook`, `name`, `define`, `contrast`,
   `prove`, `mechanism`, `turn`, `land`, `ask`) and six figures are a reasoned

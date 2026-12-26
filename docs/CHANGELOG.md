@@ -7,6 +7,14 @@ kept verbatim: older ones mention test counts, versions and "next steps" that
 were true at the time. Task IDs and their branches are listed in
 [research/tasks/INDEX.md](../research/tasks/INDEX.md).
 
+## T113 [pptx] PPTX Cinema v3 Architecture: declarative 60fps compiler, true-RGBA dual shaders, closed-loop visual critic & unmuted AAC audio (EXPERIMENTAL) — 2026-12-25
+
+- **Domain-agnostic PPTX Cinema v3 Engine (`experiments/T113-20261225-workbench-cinema-v3/v3_engine/`):** Distilled reusable slide-making stack separating strict declarative `story_spec.json` (`--mode v3_strict`), 7 executable multi-act Style Packs, 7 editorial layouts with dual-scale (`1.0x` & `+22%` Windows) Skia wrapping, dual visual stage contract (`shader` 60 fps H.264 `yuv420p` + `static_shader` 2x HiDPI diagrams), optional unmuted 48 kHz AAC audio (`<p:cMediaNode mute="0" vol="80000">`), and a raw-OOXML + OpenCV/ffmpeg closed-loop visual critic (`critic_audit.py`).
+- **Empirical architecture validation:** In an isolated 5-arm arena, `Arm E (v3-Synthesized)` reached `98.33/100` (`19.0/20` swapped-order blind visual score, `8/8` pairwise wins, `52%` fewer LOC than raw Python). Root-caused and fixed Linux Skia BGRA->RGBA double-inversion (`border_seam_mae` dropped to `1.25` RGB) and Vietnamese monospace missing glyphs (`Liberation Mono` -> `0` missing glyphs). High-complexity engineering stress tests validated the decoupled data-to-visual contract, explicit Assumption Card, and synchronized AAC audio (`91.99` vs `67.30/100`, `2/2` blind wins).
+- **Verification (`D001`):** Added `tests/test_t113_cinema_v3.py`, topic-agnostic `examples/quickstart_cinema_demo.py`, and `research/ideas/T113.md` (`0` `D006` edits). Owner verification of 60 fps and unmuted AAC playback in Windows PowerPoint 16+/365 remains pending.
+
+
+
 
 
 
