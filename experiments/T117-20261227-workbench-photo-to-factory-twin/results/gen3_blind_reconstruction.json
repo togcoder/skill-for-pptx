@@ -1,0 +1,266 @@
+{
+  "gen1_params": {
+    "tslot_size_mm": 40.0,
+    "frame_inner_w_mm": 224.0,
+    "frame_height_mm": 355.0,
+    "base_depth_mm": 211.6,
+    "base_thick_mm": 14.0,
+    "cyl_body_w_mm": 58.0,
+    "cyl_body_h_mm": 76.0,
+    "guide_x_mm": 62.72,
+    "table_w_mm": 216.8,
+    "table_d_mm": 175.6,
+    "table_z_bot_mm": 52.0,
+    "table_thick_mm": 16.0,
+    "bore_xy_mm": [
+      -4.01,
+      12.07
+    ],
+    "bore_r_mm": 36.0,
+    "pocket_angle_deg": 18.48,
+    "pins": [
+      {
+        "id": "P1",
+        "x": -69.4,
+        "y": 49.2,
+        "pom_top_z": 109.0
+      },
+      {
+        "id": "P2",
+        "x": 73.7,
+        "y": 52.7,
+        "pom_top_z": 109.0
+      },
+      {
+        "id": "P3",
+        "x": -64.0,
+        "y": -51.8,
+        "pom_top_z": 97.5
+      },
+      {
+        "id": "P4",
+        "x": 68.3,
+        "y": -48.3,
+        "pom_top_z": 97.5
+      }
+    ],
+    "pin_radius_mm": 3.0,
+    "pin_protrude_mm": 15.0,
+    "ear_hole_radius_mm": 3.32,
+    "ear_thick_mm": 6.0,
+    "press_stroke_mm": 45.0,
+    "workpiece_lift_mm": 30.0,
+    "carrier_z_open_bot_mm": 223.65,
+    "carrier_thick_mm": 14.0
+  },
+  "gen1_diagnostics": {
+    "true_col_px_view01": 39.42,
+    "est_frame_inner_w_mm": 224.0,
+    "est_frame_height_mm": 355.0,
+    "est_table_w_mm": 216.8,
+    "est_table_d_mm": 175.6,
+    "bore_ellipse_foreshorten": 0.718,
+    "homography_bore_xy_mm": [
+      -4.01,
+      12.07
+    ],
+    "homography_bore_r_mm": 36.0,
+    "homography_pocket_deg": 18.48,
+    "view04_yellow_pu_blobs_detected": 4
+  },
+  "gen3_params": {
+    "tslot_size_mm": 40.0,
+    "frame_inner_w_mm": 243.62,
+    "frame_height_mm": 334.49,
+    "base_depth_mm": 228.09,
+    "base_thick_mm": 14.0,
+    "cyl_body_w_mm": 60.06,
+    "cyl_body_h_mm": 78.29,
+    "guide_x_mm": 68.22,
+    "table_w_mm": 236.28,
+    "table_d_mm": 191.37,
+    "table_z_bot_mm": 50.78,
+    "table_thick_mm": 15.82,
+    "bore_xy_mm": [
+      4.28,
+      -2.84
+    ],
+    "bore_r_mm": 43.86,
+    "pocket_angle_deg": 33.3,
+    "pins": [
+      {
+        "id": "P1",
+        "x": -76.53,
+        "y": 54.6,
+        "pom_top_z": 108.68
+      },
+      {
+        "id": "P2",
+        "x": 80.96,
+        "y": 58.92,
+        "pom_top_z": 108.61
+      },
+      {
+        "id": "P3",
+        "x": -69.5,
+        "y": -56.25,
+        "pom_top_z": 96.63
+      },
+      {
+        "id": "P4",
+        "x": 74.17,
+        "y": -52.45,
+        "pom_top_z": 96.63
+      }
+    ],
+    "pin_radius_mm": 3.0,
+    "pin_protrude_mm": 15.0,
+    "ear_hole_radius_mm": 3.32,
+    "ear_thick_mm": 6.0,
+    "press_stroke_mm": 46.02,
+    "workpiece_lift_mm": 30.0,
+    "carrier_z_open_bot_mm": 210.4,
+    "carrier_thick_mm": 14.0
+  },
+  "estimated_cameras": {
+    "view_01_iso_overview.png": {
+      "pos_mm": [
+        404.62,
+        -453.89,
+        382.62
+      ],
+      "target_mm": [
+        46.05,
+        -51.57,
+        197.71
+      ],
+      "fovy": 42.0
+    },
+    "view_02_table_closeup_empty.png": {
+      "pos_mm": [
+        -0.72,
+        -184.52,
+        333.76
+      ],
+      "target_mm": [
+        -0.19,
+        -5.36,
+        98.14
+      ],
+      "fovy": 42.0
+    },
+    "view_03_cylinder_head_closeup.png": {
+      "pos_mm": [
+        -225.72,
+        -344.29,
+        343.1
+      ],
+      "target_mm": [
+        23.24,
+        35.77,
+        244.28
+      ],
+      "fovy": 40.0
+    },
+    "view_04_feet_pin_contact.png": {
+      "pos_mm": [
+        218.89,
+        -255.63,
+        166.33
+      ],
+      "target_mm": [
+        -4.47,
+        5.42,
+        115.73
+      ],
+      "fovy": 38.0
+    }
+  },
+  "optimization_history": {
+    "elapsed_s": 1197.71,
+    "history": [
+      {
+        "stage": "global_hemisphere_lock",
+        "losses": [
+          7.0726,
+          6.5928,
+          7.3989,
+          7.1804
+        ]
+      },
+      {
+        "stage": "proxy_iso_gauge_1",
+        "s": 1.05,
+        "cams": [
+          6.8392,
+          4.3023,
+          6.3051,
+          4.6958
+        ]
+      },
+      {
+        "stage": "proxy_coarse_done",
+        "s": 1.0,
+        "cams": [
+          6.7071,
+          3.3876,
+          5.5079,
+          3.9069
+        ]
+      },
+      {
+        "stage": "exact_cad_portal_z_varproj",
+        "w": 239.9,
+        "h": 329.88,
+        "tz_top": 66.88,
+        "cams": [
+          2.3851,
+          2.4784,
+          3.0031,
+          2.548
+        ]
+      },
+      {
+        "stage": "exact_cad_320_pass1",
+        "cams": [
+          1.0272,
+          0.6782,
+          1.1945,
+          0.9578
+        ]
+      },
+      {
+        "stage": "exact_cad_320_pass2",
+        "cams": [
+          0.8483,
+          0.5383,
+          0.9055,
+          0.6357
+        ]
+      },
+      {
+        "stage": "exact_cad_320_pass3",
+        "cams": [
+          0.8172,
+          0.4939,
+          0.8023,
+          0.5772
+        ]
+      },
+      {
+        "stage": "exact_cad_480_scale_gauge",
+        "s_eff": 1.014,
+        "mean_loss_480": 0.5482
+      },
+      {
+        "stage": "exact_cad_final_micro_polish",
+        "cams": [
+          0.6895,
+          0.4215,
+          0.649,
+          0.436
+        ]
+      }
+    ]
+  }
+}

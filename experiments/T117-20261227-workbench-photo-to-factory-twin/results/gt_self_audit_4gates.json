@@ -1,0 +1,195 @@
+{
+  "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+  "all_evaluated_gates_passed": true,
+  "gate1_multiview_photo": {
+    "gate1_passed": true,
+    "gate1_veto": false,
+    "heldout_full_silhouette_iou": 1.0,
+    "heldout_subgroup_mean_iou": 1.0,
+    "heldout_subgroup_ious": {
+      "frame_cylinder": 1.0,
+      "press_head_feet": 1.0,
+      "baffle_table_pins": 1.0,
+      "workpiece": 1.0
+    },
+    "train_full_silhouette_iou": 1.0,
+    "max_keypoint_error_mm": 0.0,
+    "mean_keypoint_error_mm": 0.0,
+    "stroke_error_mm": 0.0,
+    "keypoint_errors_mm": {
+      "pin_top_P1": 0.0,
+      "pin_top_P2": 0.0,
+      "pin_top_P3": 0.0,
+      "pin_top_P4": 0.0,
+      "pom_seat_P1": 0.0,
+      "pom_seat_P2": 0.0,
+      "pom_seat_P3": 0.0,
+      "pom_seat_P4": 0.0,
+      "pu_foot_closed_P1": 0.0,
+      "pu_foot_closed_P2": 0.0,
+      "pu_foot_closed_P3": 0.0,
+      "pu_foot_closed_P4": 0.0,
+      "bore_center": 0.0,
+      "press_stroke_mm": 0.0
+    },
+    "per_view": {
+      "view_01_iso_overview": {
+        "split": "train",
+        "full_iou": 1.0,
+        "subgroup_iou": {
+          "frame_cylinder": 1.0,
+          "press_head_feet": 1.0,
+          "baffle_table_pins": 1.0,
+          "workpiece": 1.0
+        }
+      },
+      "view_02_table_closeup_empty": {
+        "split": "train",
+        "full_iou": 1.0,
+        "subgroup_iou": {
+          "frame_cylinder": 1.0,
+          "press_head_feet": 1.0,
+          "baffle_table_pins": 1.0
+        }
+      },
+      "view_03_cylinder_head_closeup": {
+        "split": "train",
+        "full_iou": 1.0,
+        "subgroup_iou": {
+          "frame_cylinder": 1.0,
+          "press_head_feet": 1.0,
+          "baffle_table_pins": 1.0,
+          "workpiece": 1.0
+        }
+      },
+      "view_04_feet_pin_contact": {
+        "split": "train",
+        "full_iou": 1.0,
+        "subgroup_iou": {
+          "frame_cylinder": 1.0,
+          "press_head_feet": 1.0,
+          "baffle_table_pins": 1.0,
+          "workpiece": 1.0
+        }
+      },
+      "view_05_heldout_rear_iso": {
+        "split": "heldout",
+        "full_iou": 1.0,
+        "subgroup_iou": {
+          "frame_cylinder": 1.0,
+          "press_head_feet": 1.0,
+          "baffle_table_pins": 1.0,
+          "workpiece": 1.0
+        }
+      },
+      "view_06_heldout_low_side": {
+        "split": "heldout",
+        "full_iou": 1.0,
+        "subgroup_iou": {
+          "frame_cylinder": 1.0,
+          "press_head_feet": 1.0,
+          "baffle_table_pins": 1.0,
+          "workpiece": 1.0
+        }
+      }
+    },
+    "overlay_sheet_png": "renders/gt_photo_vs_3d_overlay.png"
+  },
+  "gate2_cad_pbr_assembly": {
+    "gate2_passed": true,
+    "gate2_veto": false,
+    "part_count": 55,
+    "watertight_parts": 55,
+    "total_triangles": 25796,
+    "glb_bytes": 665868,
+    "sharp_12tri_box_pct": 0.0,
+    "sharp_12tri_parts": [],
+    "has_real_tslot_slots": true,
+    "tslot_fill_ratios": {
+      "tslot_col_left": 0.6122,
+      "tslot_col_right": 0.6122,
+      "tslot_top_beam": 0.6501,
+      "tslot_rear_brace": 0.6122
+    },
+    "floating_parts_count": 0,
+    "max_child_parent_gap_mm": 0.0333,
+    "floating_parts": [],
+    "bad_pbr_metalness": [],
+    "has_translucent_pu_material": true,
+    "gltf_min_y_mm": 0.0
+  },
+  "gate3_kinematics_mjcf": {
+    "gate3_passed": true,
+    "gate3_veto": false,
+    "mjcf_valid": true,
+    "mjcf_stats": {
+      "nbody": 4,
+      "njnt": 2,
+      "ngeom": 56,
+      "nu": 2,
+      "nsite": 17
+    },
+    "steps_checked": 100,
+    "penetration_steps_pct": 0.0,
+    "max_solid_penetration_mm": 0.0,
+    "worst_collision": {
+      "step": 50,
+      "part_a": "workpiece_frame",
+      "part_b": "pom_pillar_P1",
+      "penetration_mm": 0.0,
+      "q_press_mm": 0.93,
+      "q_wp_mm": 0.0
+    },
+    "pin_radial_clearance_mm": {
+      "P1": 0.2916,
+      "P2": 0.2916,
+      "P3": 0.2916,
+      "P4": 0.2916
+    },
+    "min_pin_radial_clearance_mm": 0.2916,
+    "ear_seating_dz_mm": {
+      "P1": 0.0,
+      "P2": 0.0,
+      "P3": 0.0,
+      "P4": 0.0
+    },
+    "max_ear_seating_dz_mm": 0.0,
+    "pu_contact_closure_err_mm": {
+      "P1": 0.0,
+      "P2": 0.0,
+      "P3": 0.0,
+      "P4": 0.0
+    },
+    "max_pu_contact_err_mm": 0.0
+  },
+  "gate4_factory_des": {
+    "gate4_passed": true,
+    "gate4_veto": false,
+    "max_conservation_error": 0,
+    "trace_samples": {
+      "nominal": 480,
+      "bottleneck": 480,
+      "quality_shock": 480
+    },
+    "nominal": {
+      "throughput_ppm": 13.794,
+      "pass_throughput_ppm": 13.162,
+      "st3_avg_queue_wip": 0.026,
+      "st3_util_pct": 92.2,
+      "ng_pct": 4.58
+    },
+    "bottleneck_shift_8_5s": {
+      "throughput_ppm": 7.027,
+      "theoretical_bottleneck_ppm": 7.059,
+      "st3_avg_queue_wip": 58.769,
+      "st3_wip_multiplier_vs_nominal": 1175.38,
+      "st3_util_pct": 99.4
+    },
+    "quality_shock_22pct": {
+      "throughput_ppm": 13.796,
+      "pass_throughput_ppm": 10.232,
+      "measured_ng_pct": 25.83,
+      "st3_avg_queue_wip": 0.03
+    }
+  }
+}

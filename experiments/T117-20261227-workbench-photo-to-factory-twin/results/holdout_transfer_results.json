@@ -1,0 +1,96 @@
+{
+  "locked_guide_path": "PHOTO_TO_FACTORY_GUIDE.md",
+  "locked_guide_sha256": "7a982cedb22caeceab3c06102c5feb99416f36874582719463c8b11aff4e817e",
+  "guide_hash_verified_unchanged": true,
+  "holdout_h1_rotary_cam_clamp": {
+    "mechanism": "Rotary Indexing Table & Eccentric Cam Clamp (Single Anchor: base_flange_d = 180.0 mm)",
+    "control": {
+      "label": "control",
+      "part_count": 7,
+      "sharp_12tri_box_pct": 100.0,
+      "train_full_iou": 0.742,
+      "heldout_full_iou": 0.7302,
+      "max_keypoint_error_mm": 58.069,
+      "mean_keypoint_error_mm": 24.243,
+      "keypoint_errors_mm": {
+        "pocket_0": 17.692,
+        "pocket_90": 17.692,
+        "pocket_180": 17.692,
+        "pocket_270": 17.692,
+        "cam_center": 58.069,
+        "clamp_pad_tip": 16.621
+      },
+      "kinematic_steps_60_penetration_pct": 100.0,
+      "max_kinematic_penetration_mm": 36.519,
+      "passed_all_transfer_criteria": false
+    },
+    "treatment": {
+      "label": "treatment",
+      "part_count": 34,
+      "sharp_12tri_box_pct": 0.0,
+      "train_full_iou": 0.9822,
+      "heldout_full_iou": 0.9721,
+      "max_keypoint_error_mm": 2.985,
+      "mean_keypoint_error_mm": 0.94,
+      "keypoint_errors_mm": {
+        "pocket_0": 0.531,
+        "pocket_90": 0.531,
+        "pocket_180": 0.531,
+        "pocket_270": 0.531,
+        "cam_center": 2.985,
+        "clamp_pad_tip": 0.531
+      },
+      "kinematic_steps_60_penetration_pct": 0.0,
+      "max_kinematic_penetration_mm": 0.0,
+      "passed_all_transfer_criteria": false,
+      "reconstructed_params": {
+        "base_flange_d_mm": 180.0,
+        "base_h_mm": 20.39,
+        "pedestal_r_mm": 51.96,
+        "pedestal_h_mm": 45.31,
+        "dial_r_mm": 113.27,
+        "dial_thick_mm": 18.12,
+        "pocket_ring_r_mm": 72.5,
+        "pocket_r_mm": 20.9,
+        "cam_pillar_x_mm": 137.41,
+        "cam_pillar_y_mm": 11.55,
+        "cam_pillar_h_mm": 118.57,
+        "cam_base_r_mm": 19.26,
+        "cam_ecc_mm": 8.19,
+        "clamp_arm_len_mm": 67.97
+      },
+      "elapsed_s": 510.21
+    }
+  },
+  "holdout_h2_packaging_rework_des": {
+    "topology": "4-Station Packaging & Checkweigher Line with NG Rework Loop (240 parts)",
+    "control_static_spreadsheet": {
+      "predicted_nominal_pass_ppm": 15.0,
+      "predicted_shock35_pass_ppm": 15.0,
+      "rework_congestion_modeled": false,
+      "conservation_verified": false,
+      "shock35_throughput_error_pct_vs_des": 27.18
+    },
+    "treatment_simpy_des": {
+      "nominal_14pct_reject": {
+        "pass_throughput_ppm": 14.476,
+        "pass_count": 239,
+        "scrap_count": 1,
+        "rework_loops": 37,
+        "checkweigher_avg_queue": 4.3521,
+        "checkweigher_util_pct": 97.54,
+        "max_conservation_error": 0
+      },
+      "rework_shock_35pct_reject": {
+        "pass_throughput_ppm": 11.795,
+        "pass_count": 237,
+        "scrap_count": 3,
+        "rework_loops": 100,
+        "checkweigher_avg_queue": 23.873,
+        "checkweigher_util_pct": 98.96,
+        "max_conservation_error": 0
+      },
+      "passed_all_transfer_criteria": true
+    }
+  }
+}

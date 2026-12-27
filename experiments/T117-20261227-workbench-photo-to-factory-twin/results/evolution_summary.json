@@ -1,0 +1,1454 @@
+{
+  "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+  "generations": {
+    "Gen0_Naive_LEGO": {
+      "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+      "all_evaluated_gates_passed": false,
+      "gate1_multiview_photo": {
+        "gate1_passed": false,
+        "gate1_veto": true,
+        "heldout_full_silhouette_iou": 0.8279,
+        "heldout_subgroup_mean_iou": 0.6004,
+        "heldout_subgroup_ious": {
+          "frame_cylinder": 0.717,
+          "press_head_feet": 0.5361,
+          "baffle_table_pins": 0.7231,
+          "workpiece": 0.4254
+        },
+        "train_full_silhouette_iou": 0.7916,
+        "max_keypoint_error_mm": 14.4655,
+        "mean_keypoint_error_mm": 10.1817,
+        "stroke_error_mm": 6.0,
+        "keypoint_errors_mm": {
+          "pin_top_P1": 8.6168,
+          "pin_top_P2": 14.4655,
+          "pin_top_P3": 10.6771,
+          "pin_top_P4": 9.5131,
+          "pom_seat_P1": 8.6168,
+          "pom_seat_P2": 14.4655,
+          "pom_seat_P3": 10.6771,
+          "pom_seat_P4": 9.5131,
+          "pu_foot_closed_P1": 8.6168,
+          "pu_foot_closed_P2": 14.4655,
+          "pu_foot_closed_P3": 10.6771,
+          "pu_foot_closed_P4": 9.5131,
+          "bore_center": 6.7268,
+          "press_stroke_mm": 6.0
+        },
+        "per_view": {
+          "view_01_iso_overview": {
+            "split": "train",
+            "full_iou": 0.7442,
+            "subgroup_iou": {
+              "frame_cylinder": 0.6245,
+              "press_head_feet": 0.5484,
+              "baffle_table_pins": 0.6593,
+              "workpiece": 0.5027
+            }
+          },
+          "view_02_table_closeup_empty": {
+            "split": "train",
+            "full_iou": 0.9431,
+            "subgroup_iou": {
+              "frame_cylinder": 0.4815,
+              "press_head_feet": 0.8706,
+              "baffle_table_pins": 0.8035
+            }
+          },
+          "view_03_cylinder_head_closeup": {
+            "split": "train",
+            "full_iou": 0.6526,
+            "subgroup_iou": {
+              "frame_cylinder": 0.5645,
+              "press_head_feet": 0.5595,
+              "baffle_table_pins": 0.133,
+              "workpiece": 0.5046
+            }
+          },
+          "view_04_feet_pin_contact": {
+            "split": "train",
+            "full_iou": 0.8266,
+            "subgroup_iou": {
+              "frame_cylinder": 0.6783,
+              "press_head_feet": 0.4776,
+              "baffle_table_pins": 0.7065,
+              "workpiece": 0.3029
+            }
+          },
+          "view_05_heldout_rear_iso": {
+            "split": "heldout",
+            "full_iou": 0.7426,
+            "subgroup_iou": {
+              "frame_cylinder": 0.6448,
+              "press_head_feet": 0.5011,
+              "baffle_table_pins": 0.7695,
+              "workpiece": 0.56
+            }
+          },
+          "view_06_heldout_low_side": {
+            "split": "heldout",
+            "full_iou": 0.9132,
+            "subgroup_iou": {
+              "frame_cylinder": 0.7891,
+              "press_head_feet": 0.5711,
+              "baffle_table_pins": 0.6767,
+              "workpiece": 0.2908
+            }
+          }
+        },
+        "overlay_sheet_png": "/home/sandbox/workspace/twin_t117_photo_to_factory/renders/gen0_photo_vs_3d_overlay.png"
+      },
+      "gate2_cad_pbr_assembly": {
+        "gate2_passed": false,
+        "gate2_veto": true,
+        "part_count": 21,
+        "watertight_parts": 21,
+        "total_triangles": 576,
+        "glb_bytes": 31172,
+        "sharp_12tri_box_pct": 57.14,
+        "sharp_12tri_parts": [
+          "base_plate",
+          "col_left",
+          "col_right",
+          "top_beam",
+          "cyl_box",
+          "table_plate",
+          "pom_P1",
+          "pom_P2",
+          "pom_P3",
+          "pom_P4",
+          "carrier_plate",
+          "workpiece_box"
+        ],
+        "has_real_tslot_slots": false,
+        "tslot_fill_ratios": {
+          "col_left": 1.0,
+          "col_right": 1.0,
+          "top_beam": 1.0
+        },
+        "floating_parts_count": 1,
+        "max_child_parent_gap_mm": 34.0,
+        "floating_parts": [
+          {
+            "part": "table_plate",
+            "parent": "base_plate",
+            "gap_mm": 34.0
+          }
+        ],
+        "bad_pbr_metalness": [],
+        "has_translucent_pu_material": true,
+        "gltf_min_y_mm": 0.0
+      },
+      "gate3_kinematics_mjcf": {
+        "gate3_passed": false,
+        "gate3_veto": true,
+        "mjcf_valid": true,
+        "mjcf_stats": {
+          "nbody": 4,
+          "njnt": 2,
+          "ngeom": 22,
+          "nu": 2,
+          "nsite": 17
+        },
+        "steps_checked": 100,
+        "penetration_steps_pct": 55.0,
+        "max_solid_penetration_mm": 19.798,
+        "worst_collision": {
+          "step": 62,
+          "part_a": "piston_rod",
+          "part_b": "top_beam",
+          "penetration_mm": 19.798,
+          "q_press_mm": 20.2,
+          "q_wp_mm": 0.0
+        },
+        "pin_radial_clearance_mm": {
+          "P1": -3.0,
+          "P2": -3.0,
+          "P3": -3.0,
+          "P4": -3.0
+        },
+        "min_pin_radial_clearance_mm": -3.0,
+        "ear_seating_dz_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_ear_seating_dz_mm": 0.0,
+        "pu_contact_closure_err_mm": {
+          "P1": 10.0,
+          "P2": 10.0,
+          "P3": 10.0,
+          "P4": 10.0
+        },
+        "max_pu_contact_err_mm": 10.0
+      },
+      "gate4_factory_des": {
+        "gate4_passed": null,
+        "note": "Not evaluated"
+      },
+      "label": "Gen0_Naive_LEGO",
+      "mode": "naive_lego",
+      "perturb_contact": false,
+      "wall_s": 4.25
+    },
+    "Gen1_OpenCV_Homography_PnP": {
+      "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+      "all_evaluated_gates_passed": false,
+      "gate1_multiview_photo": {
+        "gate1_passed": false,
+        "gate1_veto": true,
+        "heldout_full_silhouette_iou": 0.8623,
+        "heldout_subgroup_mean_iou": 0.68,
+        "heldout_subgroup_ious": {
+          "frame_cylinder": 0.7612,
+          "press_head_feet": 0.5306,
+          "baffle_table_pins": 0.7456,
+          "workpiece": 0.6826
+        },
+        "train_full_silhouette_iou": 0.8422,
+        "max_keypoint_error_mm": 17.3068,
+        "mean_keypoint_error_mm": 8.3238,
+        "stroke_error_mm": 1.0,
+        "keypoint_errors_mm": {
+          "pin_top_P1": 8.6284,
+          "pin_top_P2": 9.3771,
+          "pin_top_P3": 7.2312,
+          "pin_top_P4": 7.5053,
+          "pom_seat_P1": 8.6284,
+          "pom_seat_P2": 9.3771,
+          "pom_seat_P3": 7.2312,
+          "pom_seat_P4": 7.5053,
+          "pu_foot_closed_P1": 8.6284,
+          "pu_foot_closed_P2": 9.3771,
+          "pu_foot_closed_P3": 7.2312,
+          "pu_foot_closed_P4": 7.5053,
+          "bore_center": 17.3068,
+          "press_stroke_mm": 1.0
+        },
+        "per_view": {
+          "view_01_iso_overview": {
+            "split": "train",
+            "full_iou": 0.8289,
+            "subgroup_iou": {
+              "frame_cylinder": 0.7184,
+              "press_head_feet": 0.6019,
+              "baffle_table_pins": 0.7531,
+              "workpiece": 0.7145
+            }
+          },
+          "view_02_table_closeup_empty": {
+            "split": "train",
+            "full_iou": 0.9526,
+            "subgroup_iou": {
+              "frame_cylinder": 0.534,
+              "press_head_feet": 0.7151,
+              "baffle_table_pins": 0.7486
+            }
+          },
+          "view_03_cylinder_head_closeup": {
+            "split": "train",
+            "full_iou": 0.7486,
+            "subgroup_iou": {
+              "frame_cylinder": 0.6603,
+              "press_head_feet": 0.6167,
+              "baffle_table_pins": 0.3905,
+              "workpiece": 0.7361
+            }
+          },
+          "view_04_feet_pin_contact": {
+            "split": "train",
+            "full_iou": 0.8388,
+            "subgroup_iou": {
+              "frame_cylinder": 0.6801,
+              "press_head_feet": 0.4582,
+              "baffle_table_pins": 0.7886,
+              "workpiece": 0.7151
+            }
+          },
+          "view_05_heldout_rear_iso": {
+            "split": "heldout",
+            "full_iou": 0.8302,
+            "subgroup_iou": {
+              "frame_cylinder": 0.721,
+              "press_head_feet": 0.5898,
+              "baffle_table_pins": 0.7363,
+              "workpiece": 0.6924
+            }
+          },
+          "view_06_heldout_low_side": {
+            "split": "heldout",
+            "full_iou": 0.8943,
+            "subgroup_iou": {
+              "frame_cylinder": 0.8015,
+              "press_head_feet": 0.4713,
+              "baffle_table_pins": 0.755,
+              "workpiece": 0.6727
+            }
+          }
+        },
+        "overlay_sheet_png": null
+      },
+      "gate2_cad_pbr_assembly": {
+        "gate2_passed": true,
+        "gate2_veto": false,
+        "part_count": 55,
+        "watertight_parts": 55,
+        "total_triangles": 25788,
+        "glb_bytes": 666496,
+        "sharp_12tri_box_pct": 0.0,
+        "sharp_12tri_parts": [],
+        "has_real_tslot_slots": true,
+        "tslot_fill_ratios": {
+          "tslot_col_left": 0.6122,
+          "tslot_col_right": 0.6122,
+          "tslot_top_beam": 0.6526,
+          "tslot_rear_brace": 0.6122
+        },
+        "floating_parts_count": 0,
+        "max_child_parent_gap_mm": 0.0333,
+        "floating_parts": [],
+        "bad_pbr_metalness": [],
+        "has_translucent_pu_material": true,
+        "gltf_min_y_mm": 0.0
+      },
+      "gate3_kinematics_mjcf": {
+        "gate3_passed": false,
+        "gate3_veto": true,
+        "mjcf_valid": true,
+        "mjcf_stats": {
+          "nbody": 4,
+          "njnt": 2,
+          "ngeom": 56,
+          "nu": 2,
+          "nsite": 17
+        },
+        "steps_checked": 100,
+        "penetration_steps_pct": 15.0,
+        "max_solid_penetration_mm": 0.88,
+        "worst_collision": {
+          "step": 65,
+          "part_a": "stroke_stop_right",
+          "part_b": "air_collar_1",
+          "penetration_mm": 0.88,
+          "q_press_mm": 28.18,
+          "q_wp_mm": 0.0
+        },
+        "pin_radial_clearance_mm": {
+          "P1": 0.2916,
+          "P2": 0.2916,
+          "P3": 0.2916,
+          "P4": 0.2916
+        },
+        "min_pin_radial_clearance_mm": 0.2916,
+        "ear_seating_dz_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_ear_seating_dz_mm": 0.0,
+        "pu_contact_closure_err_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_pu_contact_err_mm": 0.0
+      },
+      "gate4_factory_des": {
+        "gate4_passed": null,
+        "note": "Not evaluated"
+      },
+      "label": "Gen1_OpenCV_Homography_PnP",
+      "mode": "cad_cots",
+      "perturb_contact": false,
+      "wall_s": 46.5
+    },
+    "Gen2_Coarse_Proxy_InverseCAD": {
+      "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+      "all_evaluated_gates_passed": false,
+      "gate1_multiview_photo": {
+        "gate1_passed": false,
+        "gate1_veto": true,
+        "heldout_full_silhouette_iou": 0.9204,
+        "heldout_subgroup_mean_iou": 0.7988,
+        "heldout_subgroup_ious": {
+          "frame_cylinder": 0.8496,
+          "press_head_feet": 0.7682,
+          "baffle_table_pins": 0.8382,
+          "workpiece": 0.7393
+        },
+        "train_full_silhouette_iou": 0.9024,
+        "max_keypoint_error_mm": 5.6482,
+        "mean_keypoint_error_mm": 5.133,
+        "stroke_error_mm": 1.25,
+        "keypoint_errors_mm": {
+          "pin_top_P1": 5.6482,
+          "pin_top_P2": 5.1956,
+          "pin_top_P3": 5.403,
+          "pin_top_P4": 5.4848,
+          "pom_seat_P1": 5.6482,
+          "pom_seat_P2": 5.1956,
+          "pom_seat_P3": 5.403,
+          "pom_seat_P4": 5.4848,
+          "pu_foot_closed_P1": 5.6482,
+          "pu_foot_closed_P2": 5.1956,
+          "pu_foot_closed_P3": 5.403,
+          "pu_foot_closed_P4": 5.4848,
+          "bore_center": 5.4168,
+          "press_stroke_mm": 1.25
+        },
+        "per_view": {
+          "view_01_iso_overview": {
+            "split": "train",
+            "full_iou": 0.8807,
+            "subgroup_iou": {
+              "frame_cylinder": 0.7876,
+              "press_head_feet": 0.757,
+              "baffle_table_pins": 0.8204,
+              "workpiece": 0.7377
+            }
+          },
+          "view_02_table_closeup_empty": {
+            "split": "train",
+            "full_iou": 0.9835,
+            "subgroup_iou": {
+              "frame_cylinder": 0.7552,
+              "press_head_feet": 0.8885,
+              "baffle_table_pins": 0.8755
+            }
+          },
+          "view_03_cylinder_head_closeup": {
+            "split": "train",
+            "full_iou": 0.8049,
+            "subgroup_iou": {
+              "frame_cylinder": 0.6996,
+              "press_head_feet": 0.7747,
+              "baffle_table_pins": 0.5093,
+              "workpiece": 0.7345
+            }
+          },
+          "view_04_feet_pin_contact": {
+            "split": "train",
+            "full_iou": 0.9406,
+            "subgroup_iou": {
+              "frame_cylinder": 0.8279,
+              "press_head_feet": 0.817,
+              "baffle_table_pins": 0.837,
+              "workpiece": 0.6597
+            }
+          },
+          "view_05_heldout_rear_iso": {
+            "split": "heldout",
+            "full_iou": 0.8835,
+            "subgroup_iou": {
+              "frame_cylinder": 0.7953,
+              "press_head_feet": 0.7745,
+              "baffle_table_pins": 0.8315,
+              "workpiece": 0.7894
+            }
+          },
+          "view_06_heldout_low_side": {
+            "split": "heldout",
+            "full_iou": 0.9573,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9039,
+              "press_head_feet": 0.7619,
+              "baffle_table_pins": 0.8449,
+              "workpiece": 0.6892
+            }
+          }
+        },
+        "overlay_sheet_png": null
+      },
+      "gate2_cad_pbr_assembly": {
+        "gate2_passed": true,
+        "gate2_veto": false,
+        "part_count": 55,
+        "watertight_parts": 55,
+        "total_triangles": 25788,
+        "glb_bytes": 667808,
+        "sharp_12tri_box_pct": 0.0,
+        "sharp_12tri_parts": [],
+        "has_real_tslot_slots": true,
+        "tslot_fill_ratios": {
+          "tslot_col_left": 0.6122,
+          "tslot_col_right": 0.6122,
+          "tslot_top_beam": 0.6511,
+          "tslot_rear_brace": 0.6122
+        },
+        "floating_parts_count": 0,
+        "max_child_parent_gap_mm": 0.0333,
+        "floating_parts": [],
+        "bad_pbr_metalness": [],
+        "has_translucent_pu_material": true,
+        "gltf_min_y_mm": 0.0
+      },
+      "gate3_kinematics_mjcf": {
+        "gate3_passed": true,
+        "gate3_veto": false,
+        "mjcf_valid": true,
+        "mjcf_stats": {
+          "nbody": 4,
+          "njnt": 2,
+          "ngeom": 56,
+          "nu": 2,
+          "nsite": 17
+        },
+        "steps_checked": 100,
+        "penetration_steps_pct": 0.0,
+        "max_solid_penetration_mm": 0.0,
+        "worst_collision": {
+          "step": 50,
+          "part_a": "workpiece_frame",
+          "part_b": "pom_pillar_P1",
+          "penetration_mm": 0.0,
+          "q_press_mm": 0.95,
+          "q_wp_mm": 0.0
+        },
+        "pin_radial_clearance_mm": {
+          "P1": 0.2916,
+          "P2": 0.2916,
+          "P3": 0.2916,
+          "P4": 0.2916
+        },
+        "min_pin_radial_clearance_mm": 0.2916,
+        "ear_seating_dz_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_ear_seating_dz_mm": 0.0,
+        "pu_contact_closure_err_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_pu_contact_err_mm": 0.0
+      },
+      "gate4_factory_des": {
+        "gate4_passed": null,
+        "note": "Not evaluated"
+      },
+      "label": "Gen2_Coarse_Proxy_InverseCAD",
+      "mode": "cad_cots",
+      "perturb_contact": false,
+      "wall_s": 46.74
+    },
+    "Gen3_Exact_BRep_4040_Gauge": {
+      "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+      "all_evaluated_gates_passed": false,
+      "gate1_multiview_photo": {
+        "gate1_passed": false,
+        "gate1_veto": true,
+        "heldout_full_silhouette_iou": 0.986,
+        "heldout_subgroup_mean_iou": 0.9461,
+        "heldout_subgroup_ious": {
+          "frame_cylinder": 0.9832,
+          "press_head_feet": 0.9294,
+          "baffle_table_pins": 0.9683,
+          "workpiece": 0.9036
+        },
+        "train_full_silhouette_iou": 0.9817,
+        "max_keypoint_error_mm": 1.6399,
+        "mean_keypoint_error_mm": 1.3789,
+        "stroke_error_mm": 0.02,
+        "keypoint_errors_mm": {
+          "pin_top_P1": 1.4503,
+          "pin_top_P2": 1.4526,
+          "pin_top_P3": 1.6399,
+          "pin_top_P4": 1.4101,
+          "pom_seat_P1": 1.4503,
+          "pom_seat_P2": 1.4526,
+          "pom_seat_P3": 1.6399,
+          "pom_seat_P4": 1.4101,
+          "pu_foot_closed_P1": 1.4503,
+          "pu_foot_closed_P2": 1.4526,
+          "pu_foot_closed_P3": 1.6399,
+          "pu_foot_closed_P4": 1.4101,
+          "bore_center": 1.4262,
+          "press_stroke_mm": 0.02
+        },
+        "per_view": {
+          "view_01_iso_overview": {
+            "split": "train",
+            "full_iou": 0.9848,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9804,
+              "press_head_feet": 0.9411,
+              "baffle_table_pins": 0.9682,
+              "workpiece": 0.9339
+            }
+          },
+          "view_02_table_closeup_empty": {
+            "split": "train",
+            "full_iou": 0.9962,
+            "subgroup_iou": {
+              "frame_cylinder": 0.97,
+              "press_head_feet": 0.9788,
+              "baffle_table_pins": 0.9833
+            }
+          },
+          "view_03_cylinder_head_closeup": {
+            "split": "train",
+            "full_iou": 0.9732,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9716,
+              "press_head_feet": 0.9419,
+              "baffle_table_pins": 0.821,
+              "workpiece": 0.9275
+            }
+          },
+          "view_04_feet_pin_contact": {
+            "split": "train",
+            "full_iou": 0.9726,
+            "subgroup_iou": {
+              "frame_cylinder": 0.976,
+              "press_head_feet": 0.8956,
+              "baffle_table_pins": 0.9731,
+              "workpiece": 0.8964
+            }
+          },
+          "view_05_heldout_rear_iso": {
+            "split": "heldout",
+            "full_iou": 0.9835,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9814,
+              "press_head_feet": 0.9375,
+              "baffle_table_pins": 0.968,
+              "workpiece": 0.9091
+            }
+          },
+          "view_06_heldout_low_side": {
+            "split": "heldout",
+            "full_iou": 0.9885,
+            "subgroup_iou": {
+              "frame_cylinder": 0.985,
+              "press_head_feet": 0.9213,
+              "baffle_table_pins": 0.9686,
+              "workpiece": 0.8981
+            }
+          }
+        },
+        "overlay_sheet_png": "/home/sandbox/workspace/twin_t117_photo_to_factory/renders/gen3_photo_vs_3d_overlay.png"
+      },
+      "gate2_cad_pbr_assembly": {
+        "gate2_passed": true,
+        "gate2_veto": false,
+        "part_count": 55,
+        "watertight_parts": 55,
+        "total_triangles": 25796,
+        "glb_bytes": 668032,
+        "sharp_12tri_box_pct": 0.0,
+        "sharp_12tri_parts": [],
+        "has_real_tslot_slots": true,
+        "tslot_fill_ratios": {
+          "tslot_col_left": 0.6122,
+          "tslot_col_right": 0.6122,
+          "tslot_top_beam": 0.6501,
+          "tslot_rear_brace": 0.6122
+        },
+        "floating_parts_count": 0,
+        "max_child_parent_gap_mm": 0.0333,
+        "floating_parts": [],
+        "bad_pbr_metalness": [],
+        "has_translucent_pu_material": true,
+        "gltf_min_y_mm": 0.0
+      },
+      "gate3_kinematics_mjcf": {
+        "gate3_passed": true,
+        "gate3_veto": false,
+        "mjcf_valid": true,
+        "mjcf_stats": {
+          "nbody": 4,
+          "njnt": 2,
+          "ngeom": 56,
+          "nu": 2,
+          "nsite": 17
+        },
+        "steps_checked": 100,
+        "penetration_steps_pct": 0.0,
+        "max_solid_penetration_mm": 0.0,
+        "worst_collision": {
+          "step": 50,
+          "part_a": "workpiece_frame",
+          "part_b": "pom_pillar_P4",
+          "penetration_mm": 0.0,
+          "q_press_mm": 0.93,
+          "q_wp_mm": 0.0
+        },
+        "pin_radial_clearance_mm": {
+          "P1": 0.2916,
+          "P2": 0.2916,
+          "P3": 0.2916,
+          "P4": 0.2916
+        },
+        "min_pin_radial_clearance_mm": 0.2916,
+        "ear_seating_dz_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_ear_seating_dz_mm": 0.0,
+        "pu_contact_closure_err_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_pu_contact_err_mm": 0.0
+      },
+      "gate4_factory_des": {
+        "gate4_passed": null,
+        "note": "Not evaluated"
+      },
+      "label": "Gen3_Exact_BRep_4040_Gauge",
+      "mode": "cad_cots",
+      "perturb_contact": false,
+      "wall_s": 49.07
+    },
+    "Gen4_Full_Submm_Twin_DES": {
+      "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+      "all_evaluated_gates_passed": true,
+      "gate1_multiview_photo": {
+        "gate1_passed": true,
+        "gate1_veto": false,
+        "heldout_full_silhouette_iou": 0.9877,
+        "heldout_subgroup_mean_iou": 0.9575,
+        "heldout_subgroup_ious": {
+          "frame_cylinder": 0.985,
+          "press_head_feet": 0.9436,
+          "baffle_table_pins": 0.9752,
+          "workpiece": 0.9262
+        },
+        "train_full_silhouette_iou": 0.9839,
+        "max_keypoint_error_mm": 1.3991,
+        "mean_keypoint_error_mm": 1.1098,
+        "stroke_error_mm": 0.02,
+        "keypoint_errors_mm": {
+          "pin_top_P1": 1.1838,
+          "pin_top_P2": 1.0911,
+          "pin_top_P3": 1.3991,
+          "pin_top_P4": 1.1208,
+          "pom_seat_P1": 1.1838,
+          "pom_seat_P2": 1.0911,
+          "pom_seat_P3": 1.3991,
+          "pom_seat_P4": 1.1208,
+          "pu_foot_closed_P1": 1.1838,
+          "pu_foot_closed_P2": 1.0911,
+          "pu_foot_closed_P3": 1.3991,
+          "pu_foot_closed_P4": 1.1208,
+          "bore_center": 1.1331,
+          "press_stroke_mm": 0.02
+        },
+        "per_view": {
+          "view_01_iso_overview": {
+            "split": "train",
+            "full_iou": 0.986,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9816,
+              "press_head_feet": 0.9478,
+              "baffle_table_pins": 0.9758,
+              "workpiece": 0.9484
+            }
+          },
+          "view_02_table_closeup_empty": {
+            "split": "train",
+            "full_iou": 0.9967,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9832,
+              "press_head_feet": 0.9835,
+              "baffle_table_pins": 0.9901
+            }
+          },
+          "view_03_cylinder_head_closeup": {
+            "split": "train",
+            "full_iou": 0.9753,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9726,
+              "press_head_feet": 0.9487,
+              "baffle_table_pins": 0.8545,
+              "workpiece": 0.9397
+            }
+          },
+          "view_04_feet_pin_contact": {
+            "split": "train",
+            "full_iou": 0.9775,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9795,
+              "press_head_feet": 0.9129,
+              "baffle_table_pins": 0.9788,
+              "workpiece": 0.916
+            }
+          },
+          "view_05_heldout_rear_iso": {
+            "split": "heldout",
+            "full_iou": 0.9851,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9828,
+              "press_head_feet": 0.9473,
+              "baffle_table_pins": 0.9746,
+              "workpiece": 0.9279
+            }
+          },
+          "view_06_heldout_low_side": {
+            "split": "heldout",
+            "full_iou": 0.9903,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9871,
+              "press_head_feet": 0.9399,
+              "baffle_table_pins": 0.9757,
+              "workpiece": 0.9246
+            }
+          }
+        },
+        "overlay_sheet_png": "/home/sandbox/workspace/twin_t117_photo_to_factory/renders/gen4_photo_vs_3d_overlay.png"
+      },
+      "gate2_cad_pbr_assembly": {
+        "gate2_passed": true,
+        "gate2_veto": false,
+        "part_count": 55,
+        "watertight_parts": 55,
+        "total_triangles": 25796,
+        "glb_bytes": 667952,
+        "sharp_12tri_box_pct": 0.0,
+        "sharp_12tri_parts": [],
+        "has_real_tslot_slots": true,
+        "tslot_fill_ratios": {
+          "tslot_col_left": 0.6122,
+          "tslot_col_right": 0.6122,
+          "tslot_top_beam": 0.6501,
+          "tslot_rear_brace": 0.6122
+        },
+        "floating_parts_count": 0,
+        "max_child_parent_gap_mm": 0.0333,
+        "floating_parts": [],
+        "bad_pbr_metalness": [],
+        "has_translucent_pu_material": true,
+        "gltf_min_y_mm": 0.0
+      },
+      "gate3_kinematics_mjcf": {
+        "gate3_passed": true,
+        "gate3_veto": false,
+        "mjcf_valid": true,
+        "mjcf_stats": {
+          "nbody": 4,
+          "njnt": 2,
+          "ngeom": 56,
+          "nu": 2,
+          "nsite": 17
+        },
+        "steps_checked": 100,
+        "penetration_steps_pct": 0.0,
+        "max_solid_penetration_mm": 0.0,
+        "worst_collision": {
+          "step": 50,
+          "part_a": "workpiece_frame",
+          "part_b": "pom_pillar_P4",
+          "penetration_mm": 0.0,
+          "q_press_mm": 0.93,
+          "q_wp_mm": 0.0
+        },
+        "pin_radial_clearance_mm": {
+          "P1": 0.2916,
+          "P2": 0.2916,
+          "P3": 0.2916,
+          "P4": 0.2916
+        },
+        "min_pin_radial_clearance_mm": 0.2916,
+        "ear_seating_dz_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_ear_seating_dz_mm": 0.0,
+        "pu_contact_closure_err_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_pu_contact_err_mm": 0.0
+      },
+      "gate4_factory_des": {
+        "gate4_passed": true,
+        "gate4_veto": false,
+        "max_conservation_error": 0,
+        "trace_samples": {
+          "nominal": 480,
+          "bottleneck": 480,
+          "quality_shock": 480
+        },
+        "nominal": {
+          "throughput_ppm": 13.794,
+          "pass_throughput_ppm": 13.162,
+          "st3_avg_queue_wip": 0.026,
+          "st3_util_pct": 92.2,
+          "ng_pct": 4.58
+        },
+        "bottleneck_shift_8_5s": {
+          "throughput_ppm": 7.027,
+          "theoretical_bottleneck_ppm": 7.059,
+          "st3_avg_queue_wip": 58.769,
+          "st3_wip_multiplier_vs_nominal": 1175.38,
+          "st3_util_pct": 99.4
+        },
+        "quality_shock_22pct": {
+          "throughput_ppm": 13.796,
+          "pass_throughput_ppm": 10.232,
+          "measured_ng_pct": 25.83,
+          "st3_avg_queue_wip": 0.03
+        }
+      },
+      "label": "Gen4_Full_Submm_Twin_DES",
+      "mode": "cad_cots",
+      "perturb_contact": false,
+      "wall_s": 62.42
+    }
+  },
+  "ablations": {
+    "Ablation_No_Homography_PnP": {
+      "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+      "all_evaluated_gates_passed": false,
+      "gate1_multiview_photo": {
+        "gate1_passed": false,
+        "gate1_veto": true,
+        "heldout_full_silhouette_iou": 0.8638,
+        "heldout_subgroup_mean_iou": 0.672,
+        "heldout_subgroup_ious": {
+          "frame_cylinder": 0.7425,
+          "press_head_feet": 0.6373,
+          "baffle_table_pins": 0.7116,
+          "workpiece": 0.5966
+        },
+        "train_full_silhouette_iou": 0.8502,
+        "max_keypoint_error_mm": 14.4655,
+        "mean_keypoint_error_mm": 10.1817,
+        "stroke_error_mm": 6.0,
+        "keypoint_errors_mm": {
+          "pin_top_P1": 8.6168,
+          "pin_top_P2": 14.4655,
+          "pin_top_P3": 10.6771,
+          "pin_top_P4": 9.5131,
+          "pom_seat_P1": 8.6168,
+          "pom_seat_P2": 14.4655,
+          "pom_seat_P3": 10.6771,
+          "pom_seat_P4": 9.5131,
+          "pu_foot_closed_P1": 8.6168,
+          "pu_foot_closed_P2": 14.4655,
+          "pu_foot_closed_P3": 10.6771,
+          "pu_foot_closed_P4": 9.5131,
+          "bore_center": 6.7268,
+          "press_stroke_mm": 6.0
+        },
+        "per_view": {
+          "view_01_iso_overview": {
+            "split": "train",
+            "full_iou": 0.8158,
+            "subgroup_iou": {
+              "frame_cylinder": 0.6824,
+              "press_head_feet": 0.682,
+              "baffle_table_pins": 0.7053,
+              "workpiece": 0.5522
+            }
+          },
+          "view_02_table_closeup_empty": {
+            "split": "train",
+            "full_iou": 0.9508,
+            "subgroup_iou": {
+              "frame_cylinder": 0.5163,
+              "press_head_feet": 0.8488,
+              "baffle_table_pins": 0.82
+            }
+          },
+          "view_03_cylinder_head_closeup": {
+            "split": "train",
+            "full_iou": 0.739,
+            "subgroup_iou": {
+              "frame_cylinder": 0.6102,
+              "press_head_feet": 0.6851,
+              "baffle_table_pins": 0.2112,
+              "workpiece": 0.6165
+            }
+          },
+          "view_04_feet_pin_contact": {
+            "split": "train",
+            "full_iou": 0.895,
+            "subgroup_iou": {
+              "frame_cylinder": 0.6943,
+              "press_head_feet": 0.7198,
+              "baffle_table_pins": 0.7522,
+              "workpiece": 0.4663
+            }
+          },
+          "view_05_heldout_rear_iso": {
+            "split": "heldout",
+            "full_iou": 0.8198,
+            "subgroup_iou": {
+              "frame_cylinder": 0.6771,
+              "press_head_feet": 0.6407,
+              "baffle_table_pins": 0.7205,
+              "workpiece": 0.6713
+            }
+          },
+          "view_06_heldout_low_side": {
+            "split": "heldout",
+            "full_iou": 0.9079,
+            "subgroup_iou": {
+              "frame_cylinder": 0.8079,
+              "press_head_feet": 0.6338,
+              "baffle_table_pins": 0.7026,
+              "workpiece": 0.5218
+            }
+          }
+        },
+        "overlay_sheet_png": null
+      },
+      "gate2_cad_pbr_assembly": {
+        "gate2_passed": true,
+        "gate2_veto": false,
+        "part_count": 55,
+        "watertight_parts": 55,
+        "total_triangles": 25788,
+        "glb_bytes": 665680,
+        "sharp_12tri_box_pct": 0.0,
+        "sharp_12tri_parts": [],
+        "has_real_tslot_slots": true,
+        "tslot_fill_ratios": {
+          "tslot_col_left": 0.6122,
+          "tslot_col_right": 0.6122,
+          "tslot_top_beam": 0.6531,
+          "tslot_rear_brace": 0.6122
+        },
+        "floating_parts_count": 0,
+        "max_child_parent_gap_mm": 0.0333,
+        "floating_parts": [],
+        "bad_pbr_metalness": [],
+        "has_translucent_pu_material": true,
+        "gltf_min_y_mm": 0.0
+      },
+      "gate3_kinematics_mjcf": {
+        "gate3_passed": true,
+        "gate3_veto": false,
+        "mjcf_valid": true,
+        "mjcf_stats": {
+          "nbody": 4,
+          "njnt": 2,
+          "ngeom": 56,
+          "nu": 2,
+          "nsite": 17
+        },
+        "steps_checked": 100,
+        "penetration_steps_pct": 0.0,
+        "max_solid_penetration_mm": 0.0,
+        "worst_collision": {
+          "step": 50,
+          "part_a": "workpiece_frame",
+          "part_b": "pom_pillar_P1",
+          "penetration_mm": 0.0,
+          "q_press_mm": 0.81,
+          "q_wp_mm": 0.0
+        },
+        "pin_radial_clearance_mm": {
+          "P1": 0.2916,
+          "P2": 0.2916,
+          "P3": 0.2916,
+          "P4": 0.2916
+        },
+        "min_pin_radial_clearance_mm": 0.2916,
+        "ear_seating_dz_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_ear_seating_dz_mm": 0.0,
+        "pu_contact_closure_err_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_pu_contact_err_mm": 0.0
+      },
+      "gate4_factory_des": {
+        "gate4_passed": null,
+        "note": "Not evaluated"
+      },
+      "label": "Ablation_No_Homography_PnP",
+      "mode": "cad_cots",
+      "perturb_contact": false,
+      "wall_s": 36.85
+    },
+    "Ablation_No_COTS_Chamfer": {
+      "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+      "all_evaluated_gates_passed": false,
+      "gate1_multiview_photo": {
+        "gate1_passed": false,
+        "gate1_veto": true,
+        "heldout_full_silhouette_iou": 0.9249,
+        "heldout_subgroup_mean_iou": 0.7737,
+        "heldout_subgroup_ious": {
+          "frame_cylinder": 0.9079,
+          "press_head_feet": 0.7111,
+          "baffle_table_pins": 0.8791,
+          "workpiece": 0.5969
+        },
+        "train_full_silhouette_iou": 0.8956,
+        "max_keypoint_error_mm": 1.3991,
+        "mean_keypoint_error_mm": 1.1098,
+        "stroke_error_mm": 0.02,
+        "keypoint_errors_mm": {
+          "pin_top_P1": 1.1838,
+          "pin_top_P2": 1.0911,
+          "pin_top_P3": 1.3991,
+          "pin_top_P4": 1.1208,
+          "pom_seat_P1": 1.1838,
+          "pom_seat_P2": 1.0911,
+          "pom_seat_P3": 1.3991,
+          "pom_seat_P4": 1.1208,
+          "pu_foot_closed_P1": 1.1838,
+          "pu_foot_closed_P2": 1.0911,
+          "pu_foot_closed_P3": 1.3991,
+          "pu_foot_closed_P4": 1.1208,
+          "bore_center": 1.1331,
+          "press_stroke_mm": 0.02
+        },
+        "per_view": {
+          "view_01_iso_overview": {
+            "split": "train",
+            "full_iou": 0.8842,
+            "subgroup_iou": {
+              "frame_cylinder": 0.868,
+              "press_head_feet": 0.6713,
+              "baffle_table_pins": 0.7703,
+              "workpiece": 0.6326
+            }
+          },
+          "view_02_table_closeup_empty": {
+            "split": "train",
+            "full_iou": 0.971,
+            "subgroup_iou": {
+              "frame_cylinder": 0.8998,
+              "press_head_feet": 0.9447,
+              "baffle_table_pins": 0.9848
+            }
+          },
+          "view_03_cylinder_head_closeup": {
+            "split": "train",
+            "full_iou": 0.8363,
+            "subgroup_iou": {
+              "frame_cylinder": 0.8813,
+              "press_head_feet": 0.6899,
+              "baffle_table_pins": 0.2467,
+              "workpiece": 0.5789
+            }
+          },
+          "view_04_feet_pin_contact": {
+            "split": "train",
+            "full_iou": 0.8908,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9023,
+              "press_head_feet": 0.6107,
+              "baffle_table_pins": 0.8765,
+              "workpiece": 0.5882
+            }
+          },
+          "view_05_heldout_rear_iso": {
+            "split": "heldout",
+            "full_iou": 0.8786,
+            "subgroup_iou": {
+              "frame_cylinder": 0.8917,
+              "press_head_feet": 0.6609,
+              "baffle_table_pins": 0.8606,
+              "workpiece": 0.6159
+            }
+          },
+          "view_06_heldout_low_side": {
+            "split": "heldout",
+            "full_iou": 0.9712,
+            "subgroup_iou": {
+              "frame_cylinder": 0.924,
+              "press_head_feet": 0.7614,
+              "baffle_table_pins": 0.8976,
+              "workpiece": 0.5779
+            }
+          }
+        },
+        "overlay_sheet_png": null
+      },
+      "gate2_cad_pbr_assembly": {
+        "gate2_passed": false,
+        "gate2_veto": true,
+        "part_count": 21,
+        "watertight_parts": 21,
+        "total_triangles": 576,
+        "glb_bytes": 32392,
+        "sharp_12tri_box_pct": 57.14,
+        "sharp_12tri_parts": [
+          "base_plate",
+          "col_left",
+          "col_right",
+          "top_beam",
+          "cyl_box",
+          "table_plate",
+          "pom_P1",
+          "pom_P2",
+          "pom_P3",
+          "pom_P4",
+          "carrier_plate",
+          "workpiece_box"
+        ],
+        "has_real_tslot_slots": false,
+        "tslot_fill_ratios": {
+          "col_left": 1.0,
+          "col_right": 1.0,
+          "top_beam": 1.0
+        },
+        "floating_parts_count": 1,
+        "max_child_parent_gap_mm": 37.08,
+        "floating_parts": [
+          {
+            "part": "table_plate",
+            "parent": "base_plate",
+            "gap_mm": 37.08
+          }
+        ],
+        "bad_pbr_metalness": [],
+        "has_translucent_pu_material": true,
+        "gltf_min_y_mm": 0.0
+      },
+      "gate3_kinematics_mjcf": {
+        "gate3_passed": false,
+        "gate3_veto": true,
+        "mjcf_valid": true,
+        "mjcf_stats": {
+          "nbody": 4,
+          "njnt": 2,
+          "ngeom": 22,
+          "nu": 2,
+          "nsite": 17
+        },
+        "steps_checked": 100,
+        "penetration_steps_pct": 70.0,
+        "max_solid_penetration_mm": 19.5236,
+        "worst_collision": {
+          "step": 60,
+          "part_a": "piston_rod",
+          "part_b": "top_beam",
+          "penetration_mm": 19.5236,
+          "q_press_mm": 19.52,
+          "q_wp_mm": 0.0
+        },
+        "pin_radial_clearance_mm": {
+          "P1": -2.19,
+          "P2": -3.0,
+          "P3": -3.0,
+          "P4": -3.0
+        },
+        "min_pin_radial_clearance_mm": -3.0,
+        "ear_seating_dz_mm": {
+          "P1": 3.95,
+          "P2": 890.09,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_ear_seating_dz_mm": 890.09,
+        "pu_contact_closure_err_mm": {
+          "P1": 2.05,
+          "P2": 999.0,
+          "P3": 10.0,
+          "P4": 10.0
+        },
+        "max_pu_contact_err_mm": 999.0
+      },
+      "gate4_factory_des": {
+        "gate4_passed": null,
+        "note": "Not evaluated"
+      },
+      "label": "Ablation_No_COTS_Chamfer",
+      "mode": "naive_lego",
+      "perturb_contact": false,
+      "wall_s": 2.37
+    },
+    "Ablation_No_Contact_Solver": {
+      "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+      "all_evaluated_gates_passed": false,
+      "gate1_multiview_photo": {
+        "gate1_passed": false,
+        "gate1_veto": true,
+        "heldout_full_silhouette_iou": 0.9698,
+        "heldout_subgroup_mean_iou": 0.8979,
+        "heldout_subgroup_ious": {
+          "frame_cylinder": 0.9697,
+          "press_head_feet": 0.7776,
+          "baffle_table_pins": 0.9729,
+          "workpiece": 0.8713
+        },
+        "train_full_silhouette_iou": 0.9458,
+        "max_keypoint_error_mm": 6.8805,
+        "mean_keypoint_error_mm": 2.6743,
+        "stroke_error_mm": 0.02,
+        "keypoint_errors_mm": {
+          "pin_top_P1": 1.1838,
+          "pin_top_P2": 1.0911,
+          "pin_top_P3": 1.3991,
+          "pin_top_P4": 1.1208,
+          "pom_seat_P1": 1.1838,
+          "pom_seat_P2": 1.0911,
+          "pom_seat_P3": 1.3991,
+          "pom_seat_P4": 1.1208,
+          "pu_foot_closed_P1": 6.6687,
+          "pu_foot_closed_P2": 6.8805,
+          "pu_foot_closed_P3": 6.4488,
+          "pu_foot_closed_P4": 6.699,
+          "bore_center": 1.1331,
+          "press_stroke_mm": 0.02
+        },
+        "per_view": {
+          "view_01_iso_overview": {
+            "split": "train",
+            "full_iou": 0.963,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9707,
+              "press_head_feet": 0.7895,
+              "baffle_table_pins": 0.9758,
+              "workpiece": 0.9264
+            }
+          },
+          "view_02_table_closeup_empty": {
+            "split": "train",
+            "full_iou": 0.975,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9054,
+              "press_head_feet": 0.8464,
+              "baffle_table_pins": 0.9195
+            }
+          },
+          "view_03_cylinder_head_closeup": {
+            "split": "train",
+            "full_iou": 0.9253,
+            "subgroup_iou": {
+              "frame_cylinder": 0.955,
+              "press_head_feet": 0.7633,
+              "baffle_table_pins": 0.8542,
+              "workpiece": 0.8903
+            }
+          },
+          "view_04_feet_pin_contact": {
+            "split": "train",
+            "full_iou": 0.92,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9541,
+              "press_head_feet": 0.6719,
+              "baffle_table_pins": 0.9791,
+              "workpiece": 0.8345
+            }
+          },
+          "view_05_heldout_rear_iso": {
+            "split": "heldout",
+            "full_iou": 0.9659,
+            "subgroup_iou": {
+              "frame_cylinder": 0.9764,
+              "press_head_feet": 0.8243,
+              "baffle_table_pins": 0.9746,
+              "workpiece": 0.922
+            }
+          },
+          "view_06_heldout_low_side": {
+            "split": "heldout",
+            "full_iou": 0.9737,
+            "subgroup_iou": {
+              "frame_cylinder": 0.963,
+              "press_head_feet": 0.7309,
+              "baffle_table_pins": 0.9712,
+              "workpiece": 0.8207
+            }
+          }
+        },
+        "overlay_sheet_png": null
+      },
+      "gate2_cad_pbr_assembly": {
+        "gate2_passed": true,
+        "gate2_veto": false,
+        "part_count": 55,
+        "watertight_parts": 55,
+        "total_triangles": 25796,
+        "glb_bytes": 667952,
+        "sharp_12tri_box_pct": 0.0,
+        "sharp_12tri_parts": [],
+        "has_real_tslot_slots": true,
+        "tslot_fill_ratios": {
+          "tslot_col_left": 0.6122,
+          "tslot_col_right": 0.6122,
+          "tslot_top_beam": 0.6501,
+          "tslot_rear_brace": 0.6122
+        },
+        "floating_parts_count": 0,
+        "max_child_parent_gap_mm": 0.0333,
+        "floating_parts": [],
+        "bad_pbr_metalness": [],
+        "has_translucent_pu_material": true,
+        "gltf_min_y_mm": 0.0
+      },
+      "gate3_kinematics_mjcf": {
+        "gate3_passed": false,
+        "gate3_veto": true,
+        "mjcf_valid": true,
+        "mjcf_stats": {
+          "nbody": 4,
+          "njnt": 2,
+          "ngeom": 56,
+          "nu": 2,
+          "nsite": 17
+        },
+        "steps_checked": 100,
+        "penetration_steps_pct": 100.0,
+        "max_solid_penetration_mm": 3.5998,
+        "worst_collision": {
+          "step": 50,
+          "part_a": "guide_shaft_right",
+          "part_b": "linear_bushing_right",
+          "penetration_mm": 3.5998,
+          "q_press_mm": 0.93,
+          "q_wp_mm": 0.0
+        },
+        "pin_radial_clearance_mm": {
+          "P1": 0.2916,
+          "P2": 0.2916,
+          "P3": 0.2916,
+          "P4": 0.2916
+        },
+        "min_pin_radial_clearance_mm": 0.2916,
+        "ear_seating_dz_mm": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0,
+          "P4": 0.0
+        },
+        "max_ear_seating_dz_mm": 0.0,
+        "pu_contact_closure_err_mm": {
+          "P1": 4.5,
+          "P2": 4.5,
+          "P3": 4.5,
+          "P4": 4.5
+        },
+        "max_pu_contact_err_mm": 4.5
+      },
+      "gate4_factory_des": {
+        "gate4_passed": null,
+        "note": "Not evaluated"
+      },
+      "label": "Ablation_No_Contact_Solver",
+      "mode": "cad_cots",
+      "perturb_contact": true,
+      "wall_s": 52.79
+    }
+  },
+  "total_elapsed_s": 423.22
+}

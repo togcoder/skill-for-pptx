@@ -1,0 +1,175 @@
+<mujoco model="Station3_Press_Twin">
+  <compiler angle="degree" coordinate="local" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <quality shadowsize="4096"/>
+    <headlight ambient="0.22 0.22 0.24" diffuse="0.24 0.24 0.24" specular="0.12 0.12 0.12"/>
+    <map znear="0.01" zfar="8.0"/>
+  </visual>
+  <asset>
+    <texture name="studio_sky" type="skybox" builtin="gradient" rgb1="0.94 0.96 0.98" rgb2="0.80 0.84 0.89" width="256" height="256"/>
+    <texture name="studio_grid" type="2d" builtin="checker" rgb1="0.91 0.93 0.95" rgb2="0.86 0.88 0.91" width="256" height="256"/>
+    <material name="mat_studio_floor" texture="studio_grid" texrepeat="14 14" reflectance="0.06" specular="0.10" shininess="0.18"/>
+    <material name="mat_acoustic_foam_dark" rgba="0.080 0.090 0.110 1.000" specular="0.05" shininess="0.05" reflectance="0.00"/>
+    <material name="mat_anodized_alu_tslot" rgba="0.760 0.790 0.830 1.000" specular="0.65" shininess="0.55" reflectance="0.18"/>
+    <material name="mat_black_oxide_steel" rgba="0.140 0.150 0.180 1.000" specular="0.45" shininess="0.40" reflectance="0.08"/>
+    <material name="mat_brass_fitting" rgba="0.820 0.660 0.280 1.000" specular="0.78" shininess="0.70" reflectance="0.22"/>
+    <material name="mat_cast_gusset_gray" rgba="0.560 0.590 0.630 1.000" specular="0.45" shininess="0.35" reflectance="0.10"/>
+    <material name="mat_chrome_steel" rgba="0.880 0.900 0.930 1.000" specular="0.90" shininess="0.85" reflectance="0.32"/>
+    <material name="mat_cnc_alu_plate" rgba="0.830 0.850 0.880 1.000" specular="0.72" shininess="0.65" reflectance="0.22"/>
+    <material name="mat_dark_anodized_alu" rgba="0.200 0.240 0.300 1.000" specular="0.55" shininess="0.50" reflectance="0.12"/>
+    <material name="mat_pneumatic_blue_collar" rgba="0.090 0.380 0.780 1.000" specular="0.35" shininess="0.40" reflectance="0.00"/>
+    <material name="mat_pom_white" rgba="0.930 0.920 0.890 1.000" specular="0.35" shininess="0.35" reflectance="0.00"/>
+    <material name="mat_pu_yellow_translucent" rgba="0.960 0.740 0.080 0.720" specular="0.55" shininess="0.60" reflectance="0.05"/>
+    <material name="mat_stainless_pin" rgba="0.840 0.860 0.890 1.000" specular="0.85" shininess="0.80" reflectance="0.25"/>
+    <material name="mat_workpiece_polymer_slate" rgba="0.160 0.360 0.480 1.000" specular="0.32" shininess="0.35" reflectance="0.00"/>
+    <mesh name="m_base_plate" file="base_plate.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_tslot_col_left" file="tslot_col_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_tslot_col_right" file="tslot_col_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_tslot_top_beam" file="tslot_top_beam.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_tslot_rear_brace" file="tslot_rear_brace.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_gusset_bl" file="gusset_bl.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_bolt_gusset_bl_h" file="bolt_gusset_bl_h.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_bolt_gusset_bl_v" file="bolt_gusset_bl_v.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_gusset_br" file="gusset_br.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_bolt_gusset_br_h" file="bolt_gusset_br_h.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_bolt_gusset_br_v" file="bolt_gusset_br_v.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_gusset_tl" file="gusset_tl.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_bolt_gusset_tl_h" file="bolt_gusset_tl_h.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_bolt_gusset_tl_v" file="bolt_gusset_tl_v.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_gusset_tr" file="gusset_tr.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_bolt_gusset_tr_h" file="bolt_gusset_tr_h.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_bolt_gusset_tr_v" file="bolt_gusset_tr_v.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_cyl_alu_body" file="cyl_alu_body.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_cyl_dark_caps" file="cyl_dark_caps.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_cyl_brass_fittings" file="cyl_brass_fittings.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_air_collar_1" file="air_collar_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_air_collar_2" file="air_collar_2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_linear_bushing_left" file="linear_bushing_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_linear_bushing_right" file="linear_bushing_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_table_riser_left" file="table_riser_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_table_riser_right" file="table_riser_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_baffle_table_plate" file="baffle_table_plate.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_acoustic_foam_retainer" file="acoustic_foam_retainer.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_acoustic_foam_pad" file="acoustic_foam_pad.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_pom_pillar_P1" file="pom_pillar_P1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_loc_pin_P1" file="loc_pin_P1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_pom_pillar_P2" file="pom_pillar_P2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_loc_pin_P2" file="loc_pin_P2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_pom_pillar_P3" file="pom_pillar_P3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_loc_pin_P3" file="loc_pin_P3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_pom_pillar_P4" file="pom_pillar_P4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_loc_pin_P4" file="loc_pin_P4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_press_crossbar" file="press_crossbar.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_piston_rod" file="piston_rod.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_guide_shaft_left" file="guide_shaft_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_stroke_stop_left" file="stroke_stop_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_guide_shaft_right" file="guide_shaft_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_stroke_stop_right" file="stroke_stop_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_spring_lock_collar" file="spring_lock_collar.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_press_carrier_plate" file="press_carrier_plate.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_press_stem_P1" file="press_stem_P1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_pu_pad_P1" file="pu_pad_P1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_press_stem_P2" file="press_stem_P2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_pu_pad_P2" file="pu_pad_P2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_press_stem_P3" file="press_stem_P3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_pu_pad_P3" file="pu_pad_P3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_press_stem_P4" file="press_stem_P4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_pu_pad_P4" file="pu_pad_P4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_workpiece_frame" file="workpiece_frame.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="m_workpiece_magnet_pot" file="workpiece_magnet_pot.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+    <!-- Calibrated 3-Point Studio Lighting (domains/3d/DOMAIN.md: Key 1.0, Fill 0.50, Rim 0.55) -->
+    <light name="key_light" pos="0.55 -0.65 0.95" dir="-0.55 0.65 -0.85" diffuse="0.62 0.61 0.59" specular="0.45 0.45 0.45" castshadow="true"/>
+    <light name="fill_light" pos="-0.70 -0.45 0.60" dir="0.70 0.45 -0.55" diffuse="0.31 0.33 0.36" specular="0.14 0.14 0.14" castshadow="false"/>
+    <light name="rim_light" pos="-0.15 0.85 0.75" dir="0.15 -0.85 -0.55" diffuse="0.36 0.38 0.42" specular="0.28 0.28 0.28" castshadow="false"/>
+    <geom name="studio_floor" type="plane" pos="0 0 0" size="1.4 1.4 0.01" material="mat_studio_floor" contype="0" conaffinity="0"/>
+
+    <body name="world_static" pos="0 0 0">
+      <geom name="g_base_plate" type="mesh" mesh="m_base_plate" material="mat_dark_anodized_alu" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_tslot_col_left" type="mesh" mesh="m_tslot_col_left" material="mat_anodized_alu_tslot" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_tslot_col_right" type="mesh" mesh="m_tslot_col_right" material="mat_anodized_alu_tslot" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_tslot_top_beam" type="mesh" mesh="m_tslot_top_beam" material="mat_anodized_alu_tslot" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_tslot_rear_brace" type="mesh" mesh="m_tslot_rear_brace" material="mat_anodized_alu_tslot" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_gusset_bl" type="mesh" mesh="m_gusset_bl" material="mat_cast_gusset_gray" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_bolt_gusset_bl_h" type="mesh" mesh="m_bolt_gusset_bl_h" material="mat_black_oxide_steel" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_bolt_gusset_bl_v" type="mesh" mesh="m_bolt_gusset_bl_v" material="mat_black_oxide_steel" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_gusset_br" type="mesh" mesh="m_gusset_br" material="mat_cast_gusset_gray" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_bolt_gusset_br_h" type="mesh" mesh="m_bolt_gusset_br_h" material="mat_black_oxide_steel" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_bolt_gusset_br_v" type="mesh" mesh="m_bolt_gusset_br_v" material="mat_black_oxide_steel" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_gusset_tl" type="mesh" mesh="m_gusset_tl" material="mat_cast_gusset_gray" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_bolt_gusset_tl_h" type="mesh" mesh="m_bolt_gusset_tl_h" material="mat_black_oxide_steel" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_bolt_gusset_tl_v" type="mesh" mesh="m_bolt_gusset_tl_v" material="mat_black_oxide_steel" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_gusset_tr" type="mesh" mesh="m_gusset_tr" material="mat_cast_gusset_gray" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_bolt_gusset_tr_h" type="mesh" mesh="m_bolt_gusset_tr_h" material="mat_black_oxide_steel" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_bolt_gusset_tr_v" type="mesh" mesh="m_bolt_gusset_tr_v" material="mat_black_oxide_steel" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_cyl_alu_body" type="mesh" mesh="m_cyl_alu_body" material="mat_cnc_alu_plate" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_cyl_dark_caps" type="mesh" mesh="m_cyl_dark_caps" material="mat_dark_anodized_alu" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_cyl_brass_fittings" type="mesh" mesh="m_cyl_brass_fittings" material="mat_brass_fitting" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_air_collar_1" type="mesh" mesh="m_air_collar_1" material="mat_pneumatic_blue_collar" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_air_collar_2" type="mesh" mesh="m_air_collar_2" material="mat_pneumatic_blue_collar" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_linear_bushing_left" type="mesh" mesh="m_linear_bushing_left" material="mat_dark_anodized_alu" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_linear_bushing_right" type="mesh" mesh="m_linear_bushing_right" material="mat_dark_anodized_alu" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_table_riser_left" type="mesh" mesh="m_table_riser_left" material="mat_dark_anodized_alu" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_table_riser_right" type="mesh" mesh="m_table_riser_right" material="mat_dark_anodized_alu" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_baffle_table_plate" type="mesh" mesh="m_baffle_table_plate" material="mat_cnc_alu_plate" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_acoustic_foam_retainer" type="mesh" mesh="m_acoustic_foam_retainer" material="mat_dark_anodized_alu" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_acoustic_foam_pad" type="mesh" mesh="m_acoustic_foam_pad" material="mat_acoustic_foam_dark" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_pom_pillar_P1" type="mesh" mesh="m_pom_pillar_P1" material="mat_pom_white" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_loc_pin_P1" type="mesh" mesh="m_loc_pin_P1" material="mat_stainless_pin" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_pom_pillar_P2" type="mesh" mesh="m_pom_pillar_P2" material="mat_pom_white" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_loc_pin_P2" type="mesh" mesh="m_loc_pin_P2" material="mat_stainless_pin" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_pom_pillar_P3" type="mesh" mesh="m_pom_pillar_P3" material="mat_pom_white" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_loc_pin_P3" type="mesh" mesh="m_loc_pin_P3" material="mat_stainless_pin" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_pom_pillar_P4" type="mesh" mesh="m_pom_pillar_P4" material="mat_pom_white" contype="1" conaffinity="6" group="0"/>
+      <geom name="g_loc_pin_P4" type="mesh" mesh="m_loc_pin_P4" material="mat_stainless_pin" contype="1" conaffinity="6" group="0"/>
+      <site name="bore_center" pos="0.004280 -0.002840 0.066900" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pin_top_P1" pos="-0.076530 0.054600 0.123980" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pom_seat_P1" pos="-0.076530 0.054600 0.108980" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pu_foot_open_P1" pos="-0.076530 0.054600 0.161000" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pu_foot_closed_P1" pos="-0.076530 0.054600 0.114980" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pin_top_P2" pos="0.080960 0.058470 0.123910" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pom_seat_P2" pos="0.080960 0.058470 0.108910" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pu_foot_open_P2" pos="0.080960 0.058470 0.160930" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pu_foot_closed_P2" pos="0.080960 0.058470 0.114910" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pin_top_P3" pos="-0.069500 -0.056250 0.111930" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pom_seat_P3" pos="-0.069500 -0.056250 0.096930" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pu_foot_open_P3" pos="-0.069500 -0.056250 0.148950" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pu_foot_closed_P3" pos="-0.069500 -0.056250 0.102930" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pin_top_P4" pos="0.074170 -0.052450 0.111930" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pom_seat_P4" pos="0.074170 -0.052450 0.096930" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pu_foot_open_P4" pos="0.074170 -0.052450 0.148950" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+      <site name="pu_foot_closed_P4" pos="0.074170 -0.052450 0.102930" size="0.002" rgba="0.95 0.25 0.15 0.0"/>
+    </body>
+    <body name="press_head" pos="0 0 0">
+      <joint name="press_slide" type="slide" axis="0 0 -1" range="0 0.046020" damping="8.0"/>
+      <geom name="g_press_crossbar" type="mesh" mesh="m_press_crossbar" material="mat_cnc_alu_plate" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_piston_rod" type="mesh" mesh="m_piston_rod" material="mat_chrome_steel" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_guide_shaft_left" type="mesh" mesh="m_guide_shaft_left" material="mat_chrome_steel" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_stroke_stop_left" type="mesh" mesh="m_stroke_stop_left" material="mat_black_oxide_steel" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_guide_shaft_right" type="mesh" mesh="m_guide_shaft_right" material="mat_chrome_steel" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_stroke_stop_right" type="mesh" mesh="m_stroke_stop_right" material="mat_black_oxide_steel" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_spring_lock_collar" type="mesh" mesh="m_spring_lock_collar" material="mat_black_oxide_steel" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_press_carrier_plate" type="mesh" mesh="m_press_carrier_plate" material="mat_cnc_alu_plate" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_press_stem_P1" type="mesh" mesh="m_press_stem_P1" material="mat_stainless_pin" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_pu_pad_P1" type="mesh" mesh="m_pu_pad_P1" material="mat_pu_yellow_translucent" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_press_stem_P2" type="mesh" mesh="m_press_stem_P2" material="mat_stainless_pin" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_pu_pad_P2" type="mesh" mesh="m_pu_pad_P2" material="mat_pu_yellow_translucent" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_press_stem_P3" type="mesh" mesh="m_press_stem_P3" material="mat_stainless_pin" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_pu_pad_P3" type="mesh" mesh="m_pu_pad_P3" material="mat_pu_yellow_translucent" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_press_stem_P4" type="mesh" mesh="m_press_stem_P4" material="mat_stainless_pin" contype="2" conaffinity="5" group="1"/>
+        <geom name="g_pu_pad_P4" type="mesh" mesh="m_pu_pad_P4" material="mat_pu_yellow_translucent" contype="2" conaffinity="5" group="1"/>
+    </body>
+    <body name="workpiece" pos="0 0 0">
+      <joint name="workpiece_lift" type="slide" axis="0 0 1" range="0 0.030000" damping="5.0"/>
+      <geom name="g_workpiece_frame" type="mesh" mesh="m_workpiece_frame" material="mat_workpiece_polymer_slate" contype="4" conaffinity="3" group="1"/>
+        <geom name="g_workpiece_magnet_pot" type="mesh" mesh="m_workpiece_magnet_pot" material="mat_black_oxide_steel" contype="4" conaffinity="3" group="1"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="act_press_cylinder" joint="press_slide" kp="1200" kv="80" ctrlrange="0 0.046020"/>
+    <position name="act_workpiece_loader" joint="workpiece_lift" kp="800" kv="50" ctrlrange="0 0.030000"/>
+  </actuator>
+</mujoco>
