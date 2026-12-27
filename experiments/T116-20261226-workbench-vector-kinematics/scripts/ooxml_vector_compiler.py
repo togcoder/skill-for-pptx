@@ -680,6 +680,95 @@ def add_rounded_panel_custgeom(
 # ---------------------------------------------------------------------------
 # VIETNAMESE +18% OVERFLOW-SAFE EDITORIAL TYPOGRAPHY
 # ---------------------------------------------------------------------------
+
+
+def add_custgeom_labeled_box(
+    slide,
+    x_pt: float, y_pt: float, w_pt: float, h_pt: float,
+    paragraphs: List[Dict[str, Any]],
+    name: str,
+    fill_hex: str,
+    fill_hex_end: Optional[str] = None,
+    grad_angle_deg: float = 90.0,
+    line_hex: Optional[str] = None,
+    line_w_pt: float = 0.0,
+    radius_pt: float = 4.0,
+    pad_x_in: float = 0.175,
+    pad_y_in: float = 0.08,
+    v_anchor: str = "ctr",
+    shadow: bool = False,
+) -> int:
+    """Emit a single <a:custGeom> rounded bar/badge carrying its own <p:txBody> text directly (Bug 4 fix:
+    no floating transparent textbox over colored graphics, ensuring true WCAG >= 4.5:1 & low background spread)."""
+    grad_stops = [(0, fill_hex, 100.0), (100, fill_hex_end, 100.0)] if fill_hex_end else None
+    shd_cfg = {"blur_pt": 6.0, "dist_pt": 2.0, "dir_deg": 90.0, "alpha_pct": 14.0, "hex": "0F172A"} if shadow is True else (shadow if isinstance(shadow, dict) else None)
+    spid = add_rounded_panel_custgeom(
+        slide, x_pt, y_pt, w_pt, h_pt,
+        r_pt=radius_pt, name=name,
+        fill_hex=None if grad_stops else fill_hex,
+        grad_stops=grad_stops, grad_angle_deg=grad_angle_deg,
+        line_hex=line_hex, line_w_pt=line_w_pt, shadow=shd_cfg,
+    )
+    # Find the just-added <p:sp> and replace its empty <p:txBody> with formatted paragraphs
+    spTree = slide._element.find(f"{{{P_NS}}}cSld/{{{P_NS}}}spTree")
+    sp = spTree[-1]
+    old_tx = sp.find(f"{{{P_NS}}}txBody")
+    if old_tx is not None:
+        sp.remove(old_tx)
+    is_large = (w_pt >= 129.6 and h_pt >= 50.4)
+    if is_large:
+        pad_x_in = max(pad_x_in, 0.175)
+        pad_y_in = max(pad_y_in, 0.10)
+    txBody = p_el("txBody")
+    txBody.append(a_el("bodyPr", {
+        "wrap": "square", "rtlCol": "0",
+        "lIns": str(int(round(pad_x_in * EMU_PER_INCH))),
+        "rIns": str(int(round(pad_x_in * EMU_PER_INCH))),
+        "tIns": str(int(round(pad_y_in * EMU_PER_INCH))),
+        "bIns": str(int(round(pad_y_in * EMU_PER_INCH))),
+        "anchor": v_anchor,
+    }))
+    txBody.append(a_el("lstStyle"))
+    align_map = {"left": "l", "center": "ctr", "right": "r", "l": "l", "ctr": "ctr", "r": "r"}
+    for para in paragraphs:
+        p_el_node = a_el("p")
+        pPr = a_el("pPr", {"algn": align_map.get(para.get("align", "center"), "ctr")})
+        lnSpc = a_el("lnSpc")
+        lnSpc.append(a_el("spcPct", {"val": str(int(round(para.get("line_spacing_pct", 115) * 1000)))}))
+        pPr.append(lnSpc)
+        sp_after = float(para.get("space_after", 0.0))
+        if sp_after > 0:
+            spcAft = a_el("spcAft")
+            spcAft.append(a_el("spcPts", {"val": str(int(round(sp_after * 100)))}))
+            pPr.append(spcAft)
+        p_el_node.append(pPr)
+        for rspec in para.get("runs", []):
+            r = a_el("r")
+            fs = float(rspec.get("size", 13.0))
+            rPr = a_el("rPr", {
+                "lang": rspec.get("lang", "vi-VN"),
+                "sz": str(int(round(fs * 100))),
+                "b": "1" if rspec.get("bold", False) else "0",
+                "i": "1" if rspec.get("italic", False) else "0",
+                "dirty": "0",
+            })
+            sf = a_el("solidFill")
+            sf.append(a_el("srgbClr", {"val": str(rspec.get("color", "FFFFFF")).lstrip("#").upper()}))
+            rPr.append(sf)
+            font_name = rspec.get("font", "Segoe UI")
+            rPr.append(a_el("latin", {"typeface": font_name}))
+            rPr.append(a_el("ea", {"typeface": font_name}))
+            rPr.append(a_el("cs", {"typeface": font_name}))
+            r.append(rPr)
+            t = a_el("t")
+            t.text = str(rspec.get("text", ""))
+            r.append(t)
+            p_el_node.append(r)
+        txBody.append(p_el_node)
+    sp.append(txBody)
+    return spid
+
+
 def estimate_vn_windows_height_pt(
     paragraphs: List[Dict[str, Any]],
     box_w_pt: float,
@@ -951,19 +1040,24 @@ def add_noncrossing_callouts(
                 slide, ax, ay, 2.8, name=f"{name_prefix}_dot_{idx}",
                 fill_hex=accent, line_hex="0F172A" if dark_mode else "FAF8F4", line_w_pt=0.9,
             )
+            t_sz = float(item.get("title_size", 13.0))
+            d_sz = float(item.get("detail_size", 13.0))
             paras = [
                 {"align": align, "space_after": 1.5, "line_spacing_pct": 112,
-                 "runs": [{"text": item["title"], "font": "Segoe UI", "size": 10.5, "bold": True, "color": accent}]},
+                 "runs": [{"text": item["title"], "font": "Segoe UI", "size": t_sz, "bold": True, "color": accent}]},
             ]
             if item.get("detail"):
                 paras.append(
                     {"align": align, "space_after": 0.0, "line_spacing_pct": 114,
-                     "runs": [{"text": item["detail"], "font": "Segoe UI", "size": 9.2, "color": sub_ink}]}
+                     "runs": [{"text": item["detail"], "font": "Segoe UI", "size": d_sz, "color": sub_ink}]}
                 )
+            bg_fill = item.get("fill_hex", None)
             add_editorial_text(
                 slide, tx_x, ly, box_w, slot_h, paras,
                 name=f"{name_prefix}_txt_{idx}",
-                pad_x_in=0.03, pad_y_in=0.02, auto_expand_h=True,
+                fill_hex=bg_fill,
+                pad_x_in=0.03 if not bg_fill else 0.175, pad_y_in=0.02 if not bg_fill else 0.10,
+                auto_expand_h=True,
             )
 
     crossings = 0
@@ -1002,201 +1096,93 @@ def add_morph_transition(slide, duration_ms: int = 850):
         sld_el.append(mc_ac)
 
 
+def add_fade_transition(slide, duration_ms: int = 450):
+    """Add clean non-Morph <p:transition><p:fade/></p:transition> for metaphor cuts (avoids T074 M-01 monster morphs)."""
+    sld_el = slide._element
+    for child in list(sld_el):
+        ln = etree.QName(child).localname
+        if ln == "transition" or (ln == "AlternateContent" and child.find(f".//{{{P159_NS}}}morph") is not None):
+            sld_el.remove(child)
+    tr = etree.Element(f"{{{P_NS}}}transition", {"spd": "med", f"{{{P14_NS}}}dur": str(duration_ms)}, nsmap={"p14": P14_NS})
+    etree.SubElement(tr, f"{{{P_NS}}}fade")
+    timing = sld_el.find(f"{{{P_NS}}}timing")
+    if timing is not None:
+        sld_el.insert(list(sld_el).index(timing), tr)
+    else:
+        sld_el.append(tr)
+
+
+def _import_repo_pptx_animator():
+    """Import canonical repo scripts/pptx_animator.py (D002 compliance)."""
+    import sys
+    candidates = [
+        Path(__file__).resolve().parents[3] / "scripts",
+        Path("/tmp/repo_main/workspace/T116/scripts"),
+        Path("/tmp/repo_main/scripts"),
+    ]
+    for c in candidates:
+        if (c / "pptx_animator.py").exists():
+            if str(c) not in sys.path:
+                sys.path.insert(0, str(c))
+            import pptx_animator  # type: ignore
+            return pptx_animator
+    raise ImportError("Could not locate canonical repo scripts/pptx_animator.py (D002)")
+
+
+def apply_native_timeline(slide, clicks: List[Dict[str, Any]], mode: str = "replace") -> Dict[str, Any]:
+    """Delegate <p:timing> emission directly to canonical scripts/pptx_animator.apply_timeline (D002).
+
+    Guarantees ECMA-376 <p:tgtEl><p:sldTgt/></p:tgtEl> on mainSeq prev/nextCondLst,
+    <p:attrNameLst><p:attrName>r</p:attrName></p:attrNameLst> on every <p:animRot>,
+    unique grpId per shape, and synchronized <p:bldLst> recognized by PowerPoint 16.0 COM.
+    """
+    pa = _import_repo_pptx_animator()
+    return pa.apply_timeline(slide._element, clicks, mode=mode)
+
+
 def add_native_rotation_timing(
     slide,
     rotations: List[Dict[str, Any]],
     appear_clicks: Optional[List[int]] = None,
 ):
-    """Emit QCC-2026 compliant <p:timing> with native <p:animRot> (and optional click-reveal beats).
+    """Backward-compatible wrapper that emits canonical PowerPoint 16.0 <p:animRot> via pptx_animator.apply_timeline.
 
-    Each item in `rotations`:
-      {"spid": int, "by_deg": float, "dur_ms": int, "delay_ms": int, "repeat": "indefinite"|"1", "on_click": bool}
-    Enforces:
-      - Unique grpId per effect on the same spid (QCC-2026 rule)
-      - Exact (spid, grpId) parity in <p:bldLst>
-      - Valid <p:tnLst> mainSeq structure
+    Groups all simultaneous rotations into ONE click ('click' for first effect, 'with' for co-rotating parts)
+    with linear angular velocity (accel=0, decel=0) unless explicit click groups are passed via apply_native_timeline.
     """
-    sld_el = slide._element
-    old = sld_el.find(f"{{{P_NS}}}timing")
-    if old is not None:
-        sld_el.remove(old)
+    effects: List[Dict[str, Any]] = []
+    for idx, rot in enumerate(rotations):
+        eff: Dict[str, Any] = {
+            "spid": str(rot["spid"]),
+            "preset": "spin",
+            "trigger": "click" if idx == 0 else "with",
+            "duration_ms": int(rot.get("dur_ms", 2400)),
+            "delay_ms": int(rot.get("delay_ms", 0)),
+            "by_deg": float(rot.get("by_deg", 360.0)),
+            "accel": float(rot.get("accel", 0.0)),
+            "decel": float(rot.get("decel", 0.0)),
+        }
+        rep = rot.get("repeat")
+        if rep in ("indefinite", "until-next-click"):
+            eff["loop"] = {"repeat": rep}
+        elif isinstance(rep, int) and rep > 1:
+            eff["loop"] = {"repeat": rep}
+        effects.append(eff)
 
-    nid = [1]
-
-    def next_id() -> str:
-        nid[0] += 1
-        return str(nid[0])
-
-    timing = p_el("timing")
-    tnLst = p_el("tnLst")
-    root_par = p_el("par")
-    root_cTn = p_el("cTn", {"id": "1", "dur": "indefinite", "restart": "never", "nodeType": "tmRoot"})
-    root_child = p_el("childTnLst")
-
-    seq = p_el("seq", {"concurrent": "1", "nextAc": "seek"})
-    seq_cTn = p_el("cTn", {"id": next_id(), "dur": "indefinite", "nodeType": "mainSeq"})
-    seq_child = p_el("childTnLst")
-
-    bld_entries: List[Tuple[int, int]] = []
-    grp_counter = 10
-
-    def add_effect_par(node_type: str, delay_ms: int, build_fn):
-        outer = p_el("par")
-        oc = p_el("cTn", {"id": next_id(), "fill": "hold"})
-        st = p_el("stCondLst")
-        st.append(p_el("cond", {"delay": "indefinite" if node_type == "clickEffect" else str(delay_ms)}))
-        oc.append(st)
-        och = p_el("childTnLst")
-
-        mid = p_el("par")
-        mc = p_el("cTn", {"id": next_id(), "fill": "hold"})
-        mst = p_el("stCondLst")
-        mst.append(p_el("cond", {"delay": str(delay_ms if node_type == "clickEffect" else 0)}))
-        mc.append(mst)
-        mch = p_el("childTnLst")
-
-        build_fn(mch)
-
-        mc.append(mch)
-        mid.append(mc)
-        och.append(mid)
-        oc.append(och)
-        outer.append(oc)
-        seq_child.append(outer)
-
-    # Group simultaneous auto rotations into one beat (or separate click beats)
-    auto_rots = [r for r in rotations if not r.get("on_click", False)]
-    click_rots = [r for r in rotations if r.get("on_click", False)]
-
-    if auto_rots:
-        def _build_auto(mch):
-            nonlocal grp_counter
-            for idx_r, r in enumerate(auto_rots):
-                grp_counter += 1
-                spid = int(r["spid"])
-                bld_entries.append((spid, grp_counter))
-                nt = "withEffect" if idx_r > 0 else "afterEffect"
-                ep = p_el("par")
-                ec = p_el("cTn", {
-                    "id": next_id(),
-                    "presetID": "8",
-                    "presetClass": "emph",
-                    "presetSubtype": "0",
-                    "fill": "hold",
-                    "grpId": str(grp_counter),
-                    "nodeType": nt,
-                })
-                est = p_el("stCondLst")
-                est.append(p_el("cond", {"delay": str(int(r.get("delay_ms", 0)))}))
-                ec.append(est)
-                ech = p_el("childTnLst")
-
-                animRot = p_el("animRot", {"by": str(int(round(float(r["by_deg"]) * 60000)))})
-                cBhvr = p_el("cBhvr")
-                cBhvr_cTn_attr = {"id": next_id(), "dur": str(int(r.get("dur_ms", 6000))), "fill": "hold"}
-                if r.get("repeat") == "indefinite":
-                    cBhvr_cTn_attr["repeatCount"] = "indefinite"
-                cBhvr.append(p_el("cTn", cBhvr_cTn_attr))
-                tgt = p_el("tgtEl")
-                tgt.append(p_el("spTgt", {"spid": str(spid)}))
-                cBhvr.append(tgt)
-                animRot.append(cBhvr)
-                ech.append(animRot)
-                ec.append(ech)
-                ep.append(ec)
-                mch.append(ep)
-        add_effect_par("afterEffect", 200, _build_auto)
-
-    for r in click_rots:
-        def _build_click(mch, r=r):
-            nonlocal grp_counter
-            grp_counter += 1
-            spid = int(r["spid"])
-            bld_entries.append((spid, grp_counter))
-            ep = p_el("par")
-            ec = p_el("cTn", {
-                "id": next_id(),
-                "presetID": "8",
-                "presetClass": "emph",
-                "presetSubtype": "0",
-                "fill": "hold",
-                "grpId": str(grp_counter),
-                "nodeType": "clickEffect",
-            })
-            est = p_el("stCondLst")
-            est.append(p_el("cond", {"delay": "0"}))
-            ec.append(est)
-            ech = p_el("childTnLst")
-            animRot = p_el("animRot", {"by": str(int(round(float(r["by_deg"]) * 60000)))})
-            cBhvr = p_el("cBhvr")
-            cBhvr.append(p_el("cTn", {"id": next_id(), "dur": str(int(r.get("dur_ms", 2000))), "fill": "hold"}))
-            tgt = p_el("tgtEl")
-            tgt.append(p_el("spTgt", {"spid": str(spid)}))
-            cBhvr.append(tgt)
-            animRot.append(cBhvr)
-            ech.append(animRot)
-            ec.append(ech)
-            ep.append(ec)
-            mch.append(ep)
-        add_effect_par("clickEffect", 0, _build_click)
-
-    if appear_clicks:
-        for spid in appear_clicks:
-            def _build_app(mch, spid=int(spid)):
-                nonlocal grp_counter
-                grp_counter += 1
-                bld_entries.append((spid, grp_counter))
-                ep = p_el("par")
-                ec = p_el("cTn", {
-                    "id": next_id(),
-                    "presetID": "1",
-                    "presetClass": "entr",
-                    "presetSubtype": "0",
-                    "fill": "hold",
-                    "grpId": str(grp_counter),
-                    "nodeType": "clickEffect",
-                })
-                est = p_el("stCondLst"); est.append(p_el("cond", {"delay": "0"}))
-                ec.append(est)
-                ech = p_el("childTnLst")
-                st_el = p_el("set")
-                cb = p_el("cBhvr")
-                cb.append(p_el("cTn", {"id": next_id(), "dur": "1", "fill": "hold"}))
-                tgt = p_el("tgtEl"); tgt.append(p_el("spTgt", {"spid": str(spid)}))
-                cb.append(tgt)
-                anl = p_el("attrNameLst"); an = p_el("attrName"); an.text = "style.visibility"; anl.append(an)
-                cb.append(anl)
-                st_el.append(cb)
-                to = p_el("to"); to.append(p_el("strVal", {"val": "visible"}))
-                st_el.append(to)
-                ech.append(st_el)
-                ec.append(ech)
-                ep.append(ec)
-                mch.append(ep)
-            add_effect_par("clickEffect", 0, _build_app)
-
-    seq_cTn.append(seq_child)
-    seq.append(seq_cTn)
-    prev = p_el("prevCondLst"); prev.append(p_el("cond", {"evt": "onPrev", "delay": "0"}))
-    nxt = p_el("nextCondLst"); nxt.append(p_el("cond", {"evt": "onNext", "delay": "0"}))
-    seq.append(prev)
-    seq.append(nxt)
-    root_child.append(seq)
-    root_cTn.append(root_child)
-    root_par.append(root_cTn)
-    tnLst.append(root_par)
-    timing.append(tnLst)
-
-    bldLst = p_el("bldLst")
-    for spid, gid in bld_entries:
-        bldLst.append(p_el("bldP", {"spid": str(spid), "grpId": str(gid)}))
-    timing.append(bldLst)
-    sld_el.append(timing)
+    clicks: List[Dict[str, Any]] = []
+    if effects:
+        clicks.append({"id": "rot_group_1", "start": "click", "effects": effects})
+    for ai, spid in enumerate(appear_clicks or [], 1):
+        clicks.append({
+            "id": f"appear_{ai}",
+            "start": "click",
+            "effects": [{"spid": str(spid), "preset": "fade", "trigger": "click", "duration_ms": 350}],
+        })
+    if clicks:
+        return apply_native_timeline(slide, clicks, mode="replace")
+    return {}
 
 
-# ---------------------------------------------------------------------------
-# EXACT ANALYTICAL MECHANISM GEOMETRY GENERATORS (SHAPELY CSG)
-# ---------------------------------------------------------------------------
 def build_geneva_geometry(
     n_slots: int,
     wheel_center: Tuple[float, float],

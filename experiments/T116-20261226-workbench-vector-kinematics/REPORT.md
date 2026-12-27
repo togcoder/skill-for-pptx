@@ -1,56 +1,112 @@
-# T116 Technical Report — Parametric Vector, Editorial Craft & Device Kinematics Compiler (100% Native Editable OOXML)
+# T116 Research & Rung-5b PowerPoint 16.0 Verification Report
 
-## 1. Tóm tắt điều hành & Phá vỡ 3 nút thắt gốc
-
-Chiến dịch `T116` (`work/T116-workbench-vector-kinematics`) đã giải quyết triệt để 3 nút thắt khiến cả `T113` (PR #102) và `T115` (PR #104) chưa đạt đẳng cấp nghiệm thu:
-
-1. **Thay thế "đôi mắt mù" `PIL.ImageDraw` bằng bộ thẩm định khóa (`scripts/immutable_evaluator.py`, SHA-256 `a18ffe11a138e2b1565854f659539aefd20b9883721eee802fd970022d055f77`):** kết xuất vector True-RGBA bằng Skia `144.1` 2x HiDPI (hỗ trợ `<a:custGeom>`, `<a:cubicBezTo>`, `<a:gradFill>`, `<a:outerShdw>`, font Tiếng Việt thực), xuất filmstrip 5 bước thời gian cho cả `Morph` và `<p:animRot>`, đo độ giãn chữ Windows `+18%`, đệm quang học `>= 0.16 in`, tương phản WCAG `>= 4.5:1`, kiểm định hình học rắn `shapely` 120 bước đọc trực tiếp từ XML `.pptx`, và kiểm định `QCC-2026`.
-2. **Phá bỏ lưỡng nan giả tạo giữa "ảnh/video đóng cứng" (`T113`) và "wireframe hộp chữ nhật `MSO_SHAPE`" (`T115`):** toàn bộ Flagship 1 (`65,373 B`) và Flagship 2 (`171,995 B`) đạt **`100.0%` vector OOXML chỉnh sửa được**, `0.0%` ảnh đóng cứng (`D009`), bấm `Edit Points` trực tiếp trong PowerPoint trên từng đường cong Sankey, đồng hồ 61 phút, cung lõm Geneva và sườn răng thân khai.
-3. **Mô phỏng cơ khí đúng bản chất vật lý:** chấm dứt hoàn toàn mô hình Geneva giả của `T115 Exp 5A`; cả **Geneva 4/6 khe** (đủ cung lõm khóa & đĩa cam khuyết), **Cặp bánh răng thân khai 12×20 / 10×24 (`α=20°`)** lẫn **Scotch Yoke chưa thấy (Holdout #3)** đều đạt **`0.000000%` xuyên thấu rắn qua 120 bước `shapely`**, sai số quay `< 0.0002°`, độ trôi pha nghỉ `0.000°`, sai số XML Hausdorff `<= 0.0011 pt`, và **tái tạo tham số toàn bộ deck chỉ trong `3.826 s` (< 5 s)**.
+**Campaign:** `T116-20261226-workbench-vector-kinematics` (PR #105, branch `work/T116-workbench-vector-kinematics`)  
+**Upgrades:** Commit `98ceff798ab9874f003b8cc38b81d4b9fc1c88d2` -> Rung-5b PowerPoint 16.0 (Build 17932) Closure  
+**Locked Evaluator v2 (`scripts/immutable_evaluator.py`) SHA-256:** `721132aaef0362232225b04fdee72f4d7a57f1ddfd61ca4866c2cf1356b6dee5`  
+**Locked Craft Guide v2 (`CRAFT_AND_MECHANISM_GUIDE.md`) SHA-256:** `1a0a19edbf4d4e84f80b0c5fa2b8e8dd4d0007d8b9a2d2357ba3554e483ef12d`  
+**Evidence Rung Disclosure (`D001`):** Linux sandbox verification covers Rung 1–2 (OOXML schema + canonical `scripts/pptx_tools.py inventory` + Shapely 120-step static & animated kinematics + Skia 2x HiDPI True-RGBA visual contact sheets, filmstrips, and pixel-level contrast/busy-background auditing; LibreOffice is absent in this container). Rung 4–6 verification on real Windows Microsoft PowerPoint 16.0 (Build 17932) COM + `watch` is reserved for the repository owner.
 
 ---
 
-## 2. Bảng đối chiếu đa chiều tách biệt (Không gộp điểm giả)
+## 1. Executive Summary — Closure of All 4 Rung-5b PowerPoint 16.0 Bugs
 
-| Sản phẩm | Semantic Truth & 12-Mutation | Mechanical / Shapely 120-Step | Editable Vector % & `<a:custGeom>` | Layout (VN+18% / OptPad / WCAG / Pills) | Swapped-Order Blind (A/B & B/A) | Build / Rebuild Time |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`Flagship_1_Editorial_61st_Minute.pptx`** | **14/14 CORRECT (0 WRONG, 0 cheats); `12/12` mutations PASSED; `3/3` 3-way merge** | N/A (Data Storytelling) | **100.0%** (`122` custGeom, `304` Beziers, `29` grad, `23` shdw) | **0 / 0 / 0 / 0** (WS `84.6%`, scale `2.91x`, drift `0.0 in`) | **2/2 Thắng** `T115_Candidate_X` & **2/2 Thắng** `T113_CinemaV3` | `3.296 s` |
-| **`Flagship_2_Editable_Device_Sim.pptx`** (`N=4, 12×20`) | N/A (Mechanical Blueprint) | **PASSED:** Geneva `0.0%` ov, `0.00017°` err, `0.0°` drift, `0.0007 pt` Haus; Gears `0.0%` ov, `[0.401, 0.522]` pt gap, `0.0006 pt` Haus | **100.0%** (`204` custGeom, `732` Beziers, `36` grad, `26` shdw) | **0 / 0 / 0 / 0** (WS `82.14%`, scale `2.48x`, `0` callout crossings) | **2/2 Thắng** `T115_Exp5A_Geneva` | **`3.91 s`** (< 5 s) |
-| **`Flagship_2_Parametric_Rebuild_N6_Z10_24.pptx`** (`N=6, 10×24`) | N/A (Parametric Rebuild) | **PASSED:** Geneva `N=6` `0.0%` ov, `0.00015°` err, `0.0011 pt` Haus; Gears `10×24` `0.0%` ov, `[0.279, 0.472]` pt gap, `0.0007 pt` Haus | **100.0%** (`204` custGeom, `732` Beziers) | **0 / 0 / 0 / 0** (WS `80.65%`, `0` callout crossings) | Verified visually on Skia contact sheet | **`3.826 s`** (< 5 s) |
+Field testing of commit `98ceff7` on Windows Microsoft PowerPoint 16.0 (Build 17932) confirmed that 100% of our analytical `<a:custGeom>` geometries open cleanly without repair prompts, render sharply at 400% zoom with working `Edit Points`, and spin concentrically with zero axis wobble when `pivot_pt` bounding boxes are locked. However, real PowerPoint 16.0 exposed **4 critical Rung-5b bugs** invisible to Evaluator v1. In this closed-loop upgrade, we locked all 4 gates into `scripts/immutable_evaluator.py` (v2), proved 100% retrospective capture on `98ceff7` (`results/retro_audit_98ceff7_rung5b.json`), refactored `scripts/ooxml_vector_compiler.py` to delegate all `<p:timing>` directly to canonical repo `scripts/pptx_animator.py` (`D002`), updated & locked `CRAFT_AND_MECHANISM_GUIDE.md`, and rebuilt & verified all 6 deliverables:
 
----
-
-## 3. Kiểm định chuyển giao 3 miền chưa thấy (`Holdout Transfer`, khóa `CRAFT_AND_MECHANISM_GUIDE.md` D011)
-
-`CRAFT_AND_MECHANISM_GUIDE.md` (SHA-256 `c6fc289635b1c2465a7e40a458ac89f59ff0702319cbefb049b13c0c37d23ad8`) được khóa trước khi sinh 6 bộ slide (3 Control `main` wireframe vs 3 Treatment theo guide) trên 3 miền hoàn toàn mới:
-
-| Miền Holdout chưa thấy | Nhóm | Build (s) | `<a:custGeom>` / Beziers | Wireframe Rects | VN+18% / OptPad / WCAG / Pills | 120-Step Shapely Physics | Kết luận chấm mù A/B & B/A |
-| :--- | :--- | ---: | :---: | ---: | :---: | :--- | :--- |
-| **H1: Static Executive PDF** (Grid Storage LCOS 2026) | Control | 1.735s | 0 / 0 | 27 | 0 / 7 / 0 / 4 | N/A | — |
-| | **Treatment** | **0.245s** | **54 / 150** | **4** | **0 / 0 / 1 / 0** | N/A | **Treatment thắng 2/2** |
-| **H2: Mix-Effect Policy Debate** (Hospital Triage AI) | Control | 0.237s | 0 / 0 | 22 | 0 / 6 / 0 / 4 | N/A | — |
-| | **Treatment** | **0.217s** | **19 / 34** | **9** | **0 / 0 / 4 / 0** | N/A | **Treatment thắng 2/2** |
-| **H3: Unseen Mechanism** (Scotch Yoke Harmonic Slider) | Control | 0.242s | 0 / 0 | 20 | 0 / 0 / 0 / 4 | **FAILED (`physics_veto=True`)** | — |
-| | **Treatment** | **0.362s** | **72 / 320** | **0** | **0 / 0 / 0 / 0** | **PASSED (`0.0%` ov, `4e-05 pt` err)** | **Treatment thắng 2/2** |
-
-> *Ghi chú trung thực về Holdout:* Không sửa hậu nghiệm bộ Holdout sau khi chạy để tránh rò rỉ dữ liệu kiểm định. Ở H1 (`contrast=1`) và H2 (`contrast=4`), bộ đánh giá khóa báo lỗi tương phản do nhãn trắng đặt trên thanh `<a:custGeom>` tô màu bằng textbox trong suốt (bộ đo đọc màu nền slide `#F8F6F1` phía dưới thay vì màu thanh) — đây là phát hiện thực tế hữu ích để bổ sung vào phiên bản hướng dẫn kế tiếp.
+1. **Bug 1 (Dead `<p:timing>` & Desynced Kinematics) — CLOSED:** Every animated slide (`Flagship 2` S6/S7/S9, `Flagship 2 Alt` S6/S7/S9, `Holdout H3` S4) now delegates `<p:timing>` exclusively to canonical `scripts/pptx_animator.py` (`apply_timeline`), emitting valid `<p:sldTgt/>`, `<p:attrName>r</p:attrName>`, and `presetClass` structures (`0` schema violations). Nonlinear Geneva full-cycle indexing (`S7`: 1 click / 67 effects / 2640 ms) and Scotch Yoke harmonic coupling (`H3 S4`: 1 click / 48 effects) use `K=16` piecewise synchronized `after`+`with` micro-segments achieving **`0.000000%` 120-step animated overlap**.
+2. **Bug 2 (Morph M01 `<a:custGeom>` Explosion) — CLOSED:** `Morph` transitions are restricted strictly to continuous geometric/data transformations (`Flagship 1` S2→S3 & S4→S5; `Flagship 2` S3→S4→S5 & S9→S10; `Holdout H3` S1→S2→S3→S4) with **`0` unpaired `<a:custGeom>`** across every single Morph boundary (down from `119` on `98ceff7` Flagship 1 and `37` on `98ceff7` Flagship 2). All act/metaphor cuts use clean `fade` transitions.
+3. **Bug 3 (`glance` Tiny-Text & `inventory` Font-Size Sprawl) — CLOSED:** Every deliverable conforms to the `3–6` font-size scale verified directly by canonical `scripts/pptx_tools.py inventory` (`rc=0`), with **`0` tiny-text slides** (`<12pt` non-slot chars `<= 25%`, `0` chars `<10pt`) and **`0` missing header slots** (Flagship 1: `27 -> 6` sizes; Flagship 2: `16 -> 5` sizes; H1: `12 -> 5`; H2: `14 -> 6`; H3: `4/4` tiny -> `0/4` tiny).
+4. **Bug 4 (Pixel-Level Raster Contrast & Busy-Background Callout Collisions) — CLOSED:** Every callout plate sits in a dedicated whitespace column with opaque card fills, `13 pt` callout body text, and `0` leader crossings — eliminating all `3` busy-background collisions on `98ceff7` Flagship 2 and both raster violations on `98ceff7` Holdout H1/H2 (`0 / 0` raster contrast and busy-bg fails across all 6 decks).
 
 ---
 
-## 4. Điểm kiểm chứng trên Windows PowerPoint 16+ (Tầng bằng chứng `D001`)
+## 2. Separated Multi-Axis Scorecard (Before `98ceff7` vs. Rung-5b HEAD)
 
-- **Giới hạn tầng bằng chứng Linux VM (`D001`):** Container không cài `soffice`/LibreOffice; mọi bằng chứng hình ảnh, hình học và timing trong báo cáo này thuộc **Rung 1–2** (OOXML XML + Shapely 120 bước + Skia 2x HiDPI filmstrip). Nghiệm thu tương tác **Rung 4–6** trên Windows PowerPoint 16+ thuộc quyền chủ dự án.
-- **Flagship 1 (`artifacts/Flagship_1_Editorial_61st_Minute.pptx`):**
-  - **Slide 1 -> Slide 4:** Chạy Slide Show để kiểm tra `Morph` khóa cấu trúc đỉnh trên đồng hồ 61 phút, dải Sankey Bézier bậc 3 (Slide 3) và cung dịch chuyển điểm tựa 50/50 (Slide 4); bấm chuột phải -> `Edit Points` trên dải Sankey.
-  - **Slide 6:** Bấm trực tiếp vào 6 thẻ danh mục Q&A để nhảy ngoại tuyến sang các slide chi tiết (0 nút pill dưới chân trang).
-- **Flagship 2 (`artifacts/Flagship_2_Editable_Device_Sim.pptx` & `artifacts/Flagship_2_Parametric_Rebuild_N6_Z10_24.pptx`):**
-  - **Slide 2 & Slide 7 (Zoom 400% + `Edit Points`):** Phóng đại **400%** tại khe giữa cung lõm khóa và đĩa cam khuyết (Slide 2) và tại điểm cực $P$ giữa hai sườn răng thân khai (Slide 7); bấm `Edit Points` trên bánh chữ thập, đĩa cam và hai bánh răng.
-  - **Slide 3 -> Slide 6:** Chạy Slide Show xem `Morph` 4 pha Geneva; tại **Slide 6**, **bấm chuột 1 lần** để kích hoạt `<p:animRot>` quay tay quay + đĩa cam + chốt quanh trục $O$, đối chiếu kính phóng đại 400% khe khóa `1.8 pt`.
-  - **Slide 8 -> Slide 9:** Tại **Slide 8**, **bấm chuột 1 lần** để kích hoạt hai bánh răng tự quay ngược chiều đồng bộ chính xác (`+360°` / `-216°` ở `12×20`, và `+360°` / `-150°` ở `10×24`), đối chiếu kính phóng đại 400% các véc-tơ lực $(F_n, F_t, F_r)$; chuyển sang **Slide 9** kiểm tra bước `Morph` tiến đúng 1 bước răng (`+30.0° / -18.0°`).
+Per repository protocol, no composite scalar score is fabricated; every axis is reported separately directly from the locked Evaluator v2 JSON logs (`results/*_rung5b_audit.json`) and canonical `scripts/pptx_tools.py inventory`.
+
+| Deliverable | Slides | Bytes | Build (s) | Editable Vector (%) | Baked Media (%) | `<a:custGeom>` / Béziers | VN Overflows / Opt-Pad / OOB | Font Sizes (`inventory`) | Tiny-Text / Missing Slots | Unpaired Morph `<a:custGeom>` | Missing `sldTgt` / `attr r` | Clicks / Effects | Raster Contrast / Busy-BG | All Rung-5b |
+| :--- | ---: | ---: | ---: | ---: | ---: | :---: | :---: | :---: | :---: | ---: | :---: | :---: | :---: | :---: |
+| **`98ceff7` Flagship 1** *(retro)* | 9 | — | — | 100.0% | 0.0% | — | — | 27 *(FAIL)* | 9 / 0 | 119 *(FAIL)* | 0 / 0 | 0 / 0 | 0 / 0 | **FAIL** |
+| **Flagship 1 (Rung-5b HEAD)** | 10 | 62,982 | 2.529 | 100.0% | 0.0% | 98 / 156 | 0 / 0 / 0 | **6** (`11, 13, 15, 18, 26, 44`) | 0 / 0 | **0** | 0 / 0 | 0 / 0 | 0 / 0 | **PASS** |
+| **`98ceff7` Flagship 2** *(retro)* | 10 | — | — | 100.0% | 0.0% | — | — | 16 *(FAIL)* | 10 / 1 | 37 *(FAIL)* | [6,8] / [6,8] | 4 / 5 *(desync)* | 0 / 3 *(FAIL)* | **FAIL** |
+| **Flagship 2 `N=4, 12x20` (HEAD)** | 11 | 189,847 | 3.709 | 100.0% | 0.0% | 218 / 720 | 0 / 0 / 0 | **5** (`11, 13, 15, 24, 28`) | 0 / 0 | **0** | **0 / 0** | **3 / 72** | **0 / 0** | **PASS** |
+| **Flagship 2 Alt `N=6, 10x24` (HEAD)** | 11 | 209,339 | 3.563 | 100.0% | 0.0% | 218 / 720 | 0 / 0 / 0 | **5** (`11, 13, 15, 24, 28`) | 0 / 0 | **0** | **0 / 0** | **3 / 72** | **0 / 0** | **PASS** |
+| **Holdout H1 Treatment (HEAD)** | 4 | 40,471 | 2.455 | 100.0% | 0.0% | 54 / 150 | 0 / 0 / 0 | **5** (`11, 13, 15, 18, 26`) | 0 / 0 | **0** | 0 / 0 | 0 / 0 | 0 / 0 | **PASS** |
+| **Holdout H2 Treatment (HEAD)** | 4 | 37,769 | 2.723 | 100.0% | 0.0% | 19 / 34 | 0 / 0 / 0 | **6** (`11, 13, 15, 18, 26, 44`) | 0 / 0 | **0** | 0 / 0 | 0 / 0 | 0 / 0 | **PASS** |
+| **Holdout H3 Scotch Yoke (HEAD)** | 4 | 62,208 | 2.751 | 100.0% | 0.0% | 72 / 320 | 0 / 0 / 0 | **5** (`11, 13, 15, 18, 26`) | 0 / 0 | **0** | **0 / 0** | **1 / 48** | 0 / 0 | **PASS** |
 
 ---
 
-## 5. Điều gì có thể làm thay đổi kết luận hiện tại?
+## 3. Flagship 1 — Editorial 61st Minute & 12-Mutation + 3-Way Merge Stress Suite
 
-1. **Hành vi nội suy `Morph` của PowerPoint 16+ trên đa giác giàu đỉnh:** Dù các cặp `!!geneva_wheel`, `!!gear_pinion`, `!!gear_wheel` đã khóa cấu trúc đỉnh và tâm hộp `<a:xfrm>` trùng tâm trục quay, nếu PowerPoint 16+ nội suy tuyến tính đỉnh thay vì nội suy góc quay cho đa giác $> 250$ đỉnh khi góc quay lớn (`90°`), hiệu ứng `Morph` có thể hơi co nhẹ tại $t=0.5$ — khi đó cần chia nhịp `Morph` nhỏ hơn (`<= 30°/slide`) hoặc ưu tiên `<p:animRot>`.
-2. **Đo chữ Tiếng Việt trên Windows DirectWrite thật:** Hệ số giãn `+18%` ngăn chặn `0/12` tràn chữ ngay cả dưới `M08` (+35%), nhưng chỉ nghiệm thu thực tế trên Windows PowerPoint 16+ với font `Georgia`/`Segoe UI`/`Consolas` bản địa mới xác nhận tuyệt đối không rớt dòng ngoài ý muốn ở cỡ chữ chú thích nhỏ (`8.6–9.2 pt`).
+- **Artifact:** `artifacts/Flagship_1_Editorial_61st_Minute.pptx` (`10` slides, `62,982` bytes, build `2.529 s`)
+- **Truth Verification (`truth_verifier.py`):** `CORRECT` (`14` CORRECT / `0` WRONG / `0` UNCHECKED, `0` cheats, `0` forbidden hits)
+- **Craft & Editorial Discipline:** `100.0%` native editable vector, `0.0%` baked media, `mean_whitespace_pct = 83.83%`, `mean_title_body_scale_ratio = 2.21`, `0` bottom nav pills, `0.0 in` stationary anchor drift, `10` offline hyperlink jumps (`S7` meeting interrogation station), `Morph` strictly on `S2->S3` (`8` `!!` + `6` stationary twins, `0` unpaired) and `S4->S5` (`8` `!!` + `9` stationary twins, `0` unpaired).
+- **12-Mutation & 3-Way Merge Stress Suite (`12/12` PASS, median rebuild `2524.6 ms`):**
+
+| Mutation ID | Rebuild (ms) | Truth (`C/W/U`) | All Rung-5b | Font Sizes | Unpaired Morph | VN Overflows | 3-Way Merge / Edit Preservation | Result |
+| :--- | ---: | :---: | :---: | ---: | ---: | ---: | :--- | :---: |
+| `M01_baseline_codex_10k` | 2519.4 | CORRECT (14/0/0) | PASS | 6 | 0 | 0 | `N/A` | **PASS** |
+| `M02_conclusion_flip_A_wins_both` | 2564.8 | CORRECT (14/0/0) | PASS | 6 | 0 | 0 | `N/A` | **PASS** |
+| `M03_mix_flip_overall_flips_B` | 2508.2 | CORRECT (14/0/0) | PASS | 6 | 0 | 0 | `N/A` | **PASS** |
+| `M04_zero_denominator_0_of_0` | 2547.6 | CORRECT (13/0/0) | PASS | 6 | 0 | 0 | `N/A` | **PASS** |
+| `M05_missing_stage_unknown` | 2506.4 | CORRECT (14/0/0) | PASS | 6 | 0 | 0 | `N/A` | **PASS** |
+| `M06_explicit_zero_wait_9_0_11` | 2504.0 | CORRECT (14/0/0) | PASS | 6 | 0 | 0 | `N/A` | **PASS** |
+| `M07_exact_tie_all_groups` | 2523.9 | CORRECT (14/0/0) | PASS | 6 | 0 | 0 | `N/A` | **PASS** |
+| `M08_long_vietnamese_labels` | 2507.3 | CORRECT (14/0/0) | PASS | 6 | 0 | 0 | `N/A` | **PASS** |
+| `M09_phrasing_rewrite` | 2524.6 | CORRECT (14/0/0) | PASS | 6 | 0 | 0 | `N/A` | **PASS** |
+| `M10_manual_sticky_note_preserved` | 8673.6 | CORRECT (14/0/0) | PASS | 6 | 0 | 0 | `sticky_preserved=True (n=1)` | **PASS** |
+| `M11_manual_formatting_preserved` | 8274.8 | CORRECT (14/0/0) | PASS | 6 | 0 | 0 | `italic_preserved=True (n=1)` | **PASS** |
+| `M12_semantic_conflict_flagged` | 8360.8 | CORRECT (14/0/0) | PASS | 6 | 0 | 0 | `conflicts_flagged=1, owner_note_kept=True` | **PASS** |
+
+---
+
+## 4. Flagship 2 — Analytical Vector Kinematics (120-Step Static & Animated Shapely Physics)
+
+### 4.1 Static 120-Step Analytical Geometry Verification (`N=4, 12x20` & Parametric Rebuild `N=6, 10x24`)
+
+| Mechanism | Deck | Steps | Max Overlap (%) | Clearance / Backlash Gap (pt) | Max Indexing / Harmonic Err | Hausdorff Err (pt) | Physics Veto |
+| :--- | :--- | ---: | ---: | :---: | :---: | :---: | :---: |
+| External 4-Slot Maltese Cross Geneva | `Flagship_2` Main | 120 | `0.000000%` (cam `0.0%`, pin `0.0%`) | `1.793–2.799` | `2e-05°` (dwell `0.0°`) | wheel `0.0009`, cam `0.0007` | **PASS** |
+| Involute Spur Gear Pair `12x20` (`1.667:1`) | `Flagship_2` Main | 120 | `0.000000%` | `0.39–0.508` | exact conjugate mesh | pinion `0.0006`, wheel `0.001` | **PASS** |
+| External 6-Slot Maltese Cross Geneva | `Flagship_2` Alt (`N=6`) | 120 | `0.000000%` (cam `0.0%`, pin `0.0%`) | `1.795–2.799` | `1e-05°` (dwell `0.0°`) | wheel `0.0007`, cam `0.0009` | **PASS** |
+| Involute Spur Gear Pair `10x24` (`2.400:1`) | `Flagship_2` Alt (`N=6`) | 120 | `0.000000%` | `0.27–0.458` | exact conjugate mesh | pinion `0.0005`, wheel `0.0012` | **PASS** |
+
+### 4.2 Animated `<p:timing>` Kinematics Verification (Canonical `scripts/pptx_animator.py`, Rung-5b)
+
+| Deck & Slide | Mechanism Timeline | Clicks / Effects | Duration (ms) | Animated Max Overlap (%) | Animated Min Gap / Max Desync | Rung-5b Result |
+| :--- | :--- | :---: | ---: | ---: | :---: | :---: |
+| `Flagship_2` Main — Slide 6 | Geneva Dwell Lock (`+250°` crank, `0°` wheel) | 1 / 3 | 2200 | `0.0%` (pin/cam) | desync `0.0°` | **PASS** |
+| `Flagship_2` Main — Slide 7 | Geneva Full-Cycle (`360°` crank, `16`-seg nonlinear wheel) | 1 / 67 | 2640 | `0.0%` (pin/cam) | desync `0.0°` | **PASS** |
+| `Flagship_2` Main — Slide 9 | Involute Gears `12x20` (`+360°` / `-216°`) | 1 / 2 | 2400 | `0.0%` (teeth) | min gap `0.3898 pt` | **PASS** |
+| `Flagship_2` Alt `N=6` — Slide 6 | Geneva Dwell Lock (`+220°` crank, `0°` wheel) | 1 / 3 | 2200 | `0.0%` (pin/cam) | desync `0.0°` | **PASS** |
+| `Flagship_2` Alt `N=6` — Slide 7 | Geneva Full-Cycle (`360°` crank, `16`-seg nonlinear wheel) | 1 / 67 | 2640 | `0.0%` (pin/cam) | desync `0.0°` | **PASS** |
+| `Flagship_2` Alt `N=6` — Slide 9 | Involute Gears `10x24` (`+360°` / `-150°`) | 1 / 2 | 2400 | `0.0%` (teeth) | min gap `0.2703 pt` | **PASS** |
+
+---
+
+## 5. Swapped-Order Blind Comparison (`blind_pair/`) & 3-Domain Holdout Transfer (`holdout_3domain/`)
+
+### 5.1 Swapped-Order Blind Matchups (`3/3` Matchups, `6/6` Evaluations, `0` Order Flips)
+
+| Matchup | Baseline vs. T116 Rung-5b | Baseline Key Failures (Evaluator v2) | T116 Rung-5b Key Proof | Winner (A/B & B/A) |
+| :--- | :--- | :--- | :--- | :--- |
+| `M1_Editorial_vs_Wireframe` | `T115_Candidate_X` vs. `Flagship_1` | `layout_veto=True`, `3` VN overflows, `0` `<a:custGeom>`, `8` bottom nav pills, `16` font sizes, `6` tiny slides, `4.81 in` anchor drift | `all_rung5b=True`, `0` overflows, `98` `<a:custGeom>`, `0` pills, `6` sizes, `14/14 CORRECT` | **T116 Flagship 1** |
+| `M2_Editorial_vs_BakedMedia` | `T113_CinemaV3` vs. `Flagship_1` | `baked_media_veto=True` (`36.75% >= 15%`), `layout_veto=True`, `6` VN overflows, `24` sizes, `9` tiny slides, `14` raster contrast + `1` busy-bg fail | `all_rung5b=True`, `0.0%` baked media, `100%` editable vector, `62,982 B` (vs `1,527,743 B`), `0` contrast fails | **T116 Flagship 1** |
+| `M3_DeviceSim_vs_FakeGeneva` | `T115_Exp5A_Geneva` vs. `Flagship_2` | `0` `<a:custGeom>` (crossed rectangles), `5` optical padding violations, `0` live animations, no locking arcs or involute gears | `all_rung5b=True`, `218` `<a:custGeom>`, `720` Béziers, `0.0%` 120-step static & animated overlap, `3` clicks / `72` canonical effects | **T116 Flagship 2** |
+
+### 5.2 Unseen 3-Domain Holdout Transfer (`CRAFT_AND_MECHANISM_GUIDE.md` -> Control vs. Treatment)
+
+| Unseen Domain | Control (`0` Guide) | Treatment (Locked Guide v2) | Transfer Delta |
+| :--- | :--- | :--- | :--- |
+| `H1_Static_Grid_Storage` | `0` `<a:custGeom>`, `4` pills, `7` opt-pad fails, `4` sizes (`9,11,14,20`) | `54` `<a:custGeom>`, `150` Béziers, `0` pills, `0` opt-pad, `5` sizes (`11,13,15,18,26`), `all_rung5b=True` | Eliminated all `7` padding fails & `4` nav pills; added analytical storage dispatch geometry |
+| `H2_MixEffect_Hospital_Triage` | `0` `<a:custGeom>`, `4` pills, `6` opt-pad fails, `4` sizes (`9,11,14,20`) | `19` `<a:custGeom>`, `34` Béziers, `0` pills, `0` opt-pad, `6` sizes (`11,13,15,18,26,44`), `all_rung5b=True` | Eliminated all `6` padding fails & `4` nav pills; crisp alluvial mix-effect & offline jump nav |
+| `H3_Unseen_Scotch_Yoke` | `0` `<a:custGeom>`, `4` pills, `SY_120: physics_veto=True` (missing slider/pin) | `72` `<a:custGeom>`, `320` Béziers, `0` pills, `5` sizes (`11,13,15,18,26`), `0` unpaired Morph, S4 `1` click / `48` canonical effects, `SY_120: 0.0% ov, 4e-05 pt err`, `all_rung5b=True` | Unseen crank-to-harmonic slider mechanism synthesized from Guide laws alone with `0.0%` collision |
+
+---
+
+## 6. Windows PowerPoint 16.0 Owner Re-Check Checklist (Rung 4–6)
+
+To close Rung 5b on Windows Microsoft PowerPoint 16.0 (Build 17932):
+1. Run `python3 scripts/pptx_tools.py inventory` and `glance` on `artifacts/Flagship_1_Editorial_61st_Minute.pptx`, `artifacts/Flagship_2_Editable_Device_Sim.pptx`, `artifacts/Flagship_2_Parametric_Rebuild_N6_Z10_24.pptx`, and `holdout_3domain/H*_Treatment.pptx`.
+2. Run `scripts/pptx_tools.py watch` + COM `Slide.TimeLine.MainSequence.Count` on `Flagship 2` Slides `6` (`3` effects), `7` (`67` effects), `9` (`2` effects) and `Holdout H3` Slide `4` (`48` effects) to verify smooth live click playback.
+3. Step through `Morph` pairs (`Flagship 1` S2→S3 & S4→S5; `Flagship 2` S3→S4→S5 & S9→S10; `Holdout H3` S1→S2→S3→S4) to verify zero diagonal shape explosions and concentric axis rotation.

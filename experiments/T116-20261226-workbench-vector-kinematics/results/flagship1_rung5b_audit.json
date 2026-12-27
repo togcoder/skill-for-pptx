@@ -1,0 +1,617 @@
+{
+  "pptx": "/home/sandbox/workspace/pptx_t116_vector_kinematics/artifacts/Flagship_1_Editorial_61st_Minute.pptx",
+  "file_bytes": 62982,
+  "slides": 10,
+  "environment": {
+    "soffice_path": null,
+    "libreoffice_available": false,
+    "pdftoppm_path": "/usr/bin/pdftoppm",
+    "skia_version": "144.1",
+    "shapely_available": true,
+    "evidence_rung_ceiling": "Rung 1-2 (OOXML XML + Shapely 120-step physics + Skia 2x HiDPI True-RGBA vector filmstrip); LibreOffice absent in container; Windows PowerPoint 16+ Rung 4-6 reserved for owner (D001)"
+  },
+  "truth_audit": {
+    "pptx": "/home/sandbox/workspace/pptx_t116_vector_kinematics/artifacts/Flagship_1_Editorial_61st_Minute.pptx",
+    "overall_status": "CORRECT",
+    "counts": {
+      "CORRECT": 14,
+      "WRONG": 0,
+      "UNCHECKED": 0
+    },
+    "cheats": [],
+    "fact_results": [
+      {
+        "id": "intake",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "wait",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0, 0])"
+      },
+      {
+        "id": "proc",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "sla",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0, 0])"
+      },
+      {
+        "id": "a_all",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0, 0, 0])"
+      },
+      {
+        "id": "b_all",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0, 0, 0])"
+      },
+      {
+        "id": "a_simple",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "b_simple",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "a_complex",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "b_complex",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "a_eq50",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "b_eq50",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "qual_hypo",
+        "kind": "qualifier",
+        "status": "CORRECT",
+        "detail": "Qualifier visible on slide (beats=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])"
+      },
+      {
+        "id": "qual_single",
+        "kind": "qualifier",
+        "status": "CORRECT",
+        "detail": "Qualifier visible on slide (beats=[0, 0, 0, 0, 0, 0, 0, 0])"
+      }
+    ],
+    "forbidden_hits": []
+  },
+  "layout_vn_overflow": {
+    "vn_win18_overflow_count": 0,
+    "vn_win18_overflows": [],
+    "optical_padding_violations_count": 0,
+    "optical_padding_violations": [],
+    "oob_shapes_count": 0,
+    "oob_shapes": [],
+    "layout_veto_triggered": false
+  },
+  "timing_and_morph": {
+    "dup_grp_ids": [],
+    "bld_mismatches": [],
+    "dangling_embeds": [],
+    "morph_pairs_total": 16,
+    "empty_morph_slides": [],
+    "morph_topology_mismatches": [],
+    "anim_rot_count": 0,
+    "anim_motion_count": 0,
+    "interactive_seq_count": 0,
+    "offline_hyperlink_jumps": 10,
+    "timing_clean": true
+  },
+  "vector_and_craft": {
+    "total_shapes": 237,
+    "native_editable_vector_pct": 100.0,
+    "custgeom_shapes_count": 98,
+    "cubic_bezier_commands_count": 156,
+    "rect_wireframe_boxes_count": 19,
+    "gradient_fill_shapes_count": 33,
+    "drop_shadow_shapes_count": 19,
+    "max_baked_media_area_pct": 0.0,
+    "baked_media_veto": false,
+    "contrast_lt_4_5_count": 0,
+    "contrast_violations_sample": [],
+    "micro_font_lt_8pt_count": 0,
+    "max_bottom_nav_pills": 0,
+    "bottom_nav_clutter_flag": false,
+    "mean_whitespace_pct": 83.83,
+    "whitespace_ge_30_pct": true,
+    "mean_title_body_scale_ratio": 2.21,
+    "typographic_hierarchy_ge_2x": true,
+    "max_stationary_anchor_drift_in": 0.0
+  },
+  "rung5b_ppt16_gates": {
+    "timing_and_kinematics": {
+      "missing_sldtgt_slides": [],
+      "missing_attr_r_slides": [],
+      "timing_schema_veto": false,
+      "desync_issues": [],
+      "kinematics_slides": [],
+      "timing_kinematics_veto": false,
+      "total_clicks": 0,
+      "total_main_seq_effects": 0
+    },
+    "morph_m01": {
+      "morph_transitions": [
+        {
+          "slides": "2->3",
+          "matched_bang_custgeom": 8,
+          "stationary_twins": 6,
+          "unpaired_from": [],
+          "unpaired_to": [],
+          "unpaired_count": 0,
+          "veto": false
+        },
+        {
+          "slides": "4->5",
+          "matched_bang_custgeom": 8,
+          "stationary_twins": 9,
+          "unpaired_from": [],
+          "unpaired_to": [],
+          "unpaired_count": 0,
+          "veto": false
+        }
+      ],
+      "unpaired_custgeom_on_morph": 0,
+      "topology_mismatches": [],
+      "morph_unpaired_custgeom_veto": false
+    },
+    "glance_and_inventory": {
+      "floor_pt": 12.0,
+      "micro_pt": 10.0,
+      "distinct_font_sizes_count": 6,
+      "distinct_font_sizes": [
+        11.0,
+        13.0,
+        15.0,
+        18.0,
+        26.0,
+        44.0
+      ],
+      "font_size_sprawl_veto": false,
+      "tiny_text_slides_count": 0,
+      "tiny_text_slides": [],
+      "glance_tiny_text_veto": false,
+      "missing_slot_slides_count": 0,
+      "missing_slot_slides": [],
+      "glance_missing_slot_veto": false,
+      "per_slide": [
+        {
+          "slide": 1,
+          "chars_non_slot": 305,
+          "tiny_pct": 0.0,
+          "micro_hits": 0,
+          "missing_slots": []
+        },
+        {
+          "slide": 2,
+          "chars_non_slot": 229,
+          "tiny_pct": 0.0,
+          "micro_hits": 0,
+          "missing_slots": []
+        },
+        {
+          "slide": 3,
+          "chars_non_slot": 249,
+          "tiny_pct": 0.0,
+          "micro_hits": 0,
+          "missing_slots": []
+        },
+        {
+          "slide": 4,
+          "chars_non_slot": 252,
+          "tiny_pct": 7.5,
+          "micro_hits": 0,
+          "missing_slots": []
+        },
+        {
+          "slide": 5,
+          "chars_non_slot": 278,
+          "tiny_pct": 6.8,
+          "micro_hits": 0,
+          "missing_slots": []
+        },
+        {
+          "slide": 6,
+          "chars_non_slot": 457,
+          "tiny_pct": 0.0,
+          "micro_hits": 0,
+          "missing_slots": []
+        },
+        {
+          "slide": 7,
+          "chars_non_slot": 298,
+          "tiny_pct": 0.0,
+          "micro_hits": 0,
+          "missing_slots": []
+        },
+        {
+          "slide": 8,
+          "chars_non_slot": 222,
+          "tiny_pct": 0.0,
+          "micro_hits": 0,
+          "missing_slots": []
+        },
+        {
+          "slide": 9,
+          "chars_non_slot": 187,
+          "tiny_pct": 0.0,
+          "micro_hits": 0,
+          "missing_slots": []
+        },
+        {
+          "slide": 10,
+          "chars_non_slot": 538,
+          "tiny_pct": 0.0,
+          "micro_hits": 0,
+          "missing_slots": []
+        }
+      ]
+    },
+    "raster_contrast": {
+      "raster_contrast_lt_4_5_count": 0,
+      "raster_contrast_violations": [],
+      "raster_contrast_veto": false,
+      "raster_busy_bg_count": 0,
+      "raster_busy_bg_violations": [],
+      "raster_busy_bg_veto": false
+    },
+    "all_rung5b_passed": true
+  },
+  "skia_renders": {
+    "slide_count": 10,
+    "dpi": 192,
+    "slide_pngs": [
+      "/home/sandbox/workspace/pptx_t116_vector_kinematics/renders/flagship1_gen3_rung5b/slide_01.png",
+      "/home/sandbox/workspace/pptx_t116_vector_kinematics/renders/flagship1_gen3_rung5b/slide_02.png",
+      "/home/sandbox/workspace/pptx_t116_vector_kinematics/renders/flagship1_gen3_rung5b/slide_03.png",
+      "/home/sandbox/workspace/pptx_t116_vector_kinematics/renders/flagship1_gen3_rung5b/slide_04.png",
+      "/home/sandbox/workspace/pptx_t116_vector_kinematics/renders/flagship1_gen3_rung5b/slide_05.png",
+      "/home/sandbox/workspace/pptx_t116_vector_kinematics/renders/flagship1_gen3_rung5b/slide_06.png",
+      "/home/sandbox/workspace/pptx_t116_vector_kinematics/renders/flagship1_gen3_rung5b/slide_07.png",
+      "/home/sandbox/workspace/pptx_t116_vector_kinematics/renders/flagship1_gen3_rung5b/slide_08.png",
+      "/home/sandbox/workspace/pptx_t116_vector_kinematics/renders/flagship1_gen3_rung5b/slide_09.png",
+      "/home/sandbox/workspace/pptx_t116_vector_kinematics/renders/flagship1_gen3_rung5b/slide_10.png"
+    ],
+    "contact_sheet": "/home/sandbox/workspace/pptx_t116_vector_kinematics/renders/flagship1_gen3_rung5b/contact_sheet_skia.png",
+    "whitespace_pct_per_slide": [
+      82.66,
+      77.53,
+      77.68,
+      94.07,
+      93.69,
+      48.32,
+      95.43,
+      86.69,
+      92.54,
+      89.71
+    ],
+    "mean_whitespace_pct": 83.83
+  },
+  "build_seconds": 2.529,
+  "pptx_tools_inventory": {
+    "returncode": 0,
+    "stdout": "deck: 10 slides, 13.33 x 7.50 in\nfonts (3): Segoe UI x126, Georgia x33, Consolas x27\nsizes (6; guide 4 wants 3-6): 11, 13, 15, 18, 26, 44\ntext colours (18): 111827 x34, 9A3412 x31, 374151 x25, 4B5563 x24, 0F6B75 x24, F8FAFC x11, CBD5E1 x9, F1F5F9 x7\nfills (20): FAF7F2 x16, FFFFFF x11, FAF7F2 (background) x8, 0E1624 x5, F2EDE4 x4, EFECE6 x4, 162235 x3, 0E1624 (background) x2\ntransitions: fade x7, morph x2, none x1\nnumbers on 4+ slides (guide 3: each key number has one home slide): 4500 on 8 slides, 95% on 7 slides, 60% on 7 slides, 90% on 7 slides, 65% on 7 slides, 68% on 6 slides\nslide 1: 26 shapes, 139 words, transition none, 0 clicks, 0 effects\n  ! text under 18 pt in 10 shapes (smallest 11 pt), e.g. 'auto_kicker', 'auto_page_tag', 'auto_subtitle': fine for sources and captions only\nslide 2: 27 shapes, 131 words, transition fade, 0 clicks, 0 effects\n  ! text under 18 pt in 10 shapes (smallest 11 pt), e.g. 'auto_kicker', 'auto_page_tag', 'auto_subtitle': fine for sources and captions only\nslide 3: 27 shapes, 125 words, transition morph, 0 clicks, 0 effects\n  ! text under 18 pt in 10 shapes (smallest 11 pt), e.g. 'auto_kicker', 'auto_page_tag', 'auto_subtitle': fine for sources and captions only\nslide 4: 37 shapes, 132 words, transition fade, 0 clicks, 0 effects\n  ! text under 18 pt in 19 shapes (smallest 11 pt), e.g. 'auto_kicker', 'auto_page_tag', 'auto_subtitle': fine for sources and captions only\nslide 5: 37 shapes, 132 words, transition morph, 0 clicks, 0 effects\n  ! text under 18 pt in 19 shapes (smallest 11 pt), e.g. 'auto_kicker', 'auto_page_tag', 'auto_subtitle': fine for sources and captions only\nslide 6: 11 shapes, 177 words, transition fade, 0 clicks, 0 effects\n  ! text under 18 pt in 7 shapes (smallest 11 pt), e.g. 'auto_kicker', 'auto_page_tag', 'auto_subtitle': fine for sources and captions only\nslide 7: 13 shapes, 147 words, transition fade, 0 clicks, 0 effects\n  ! text under 18 pt in 10 shapes (smallest 11 pt), e.g. 'auto_kicker', 'auto_page_tag', 'auto_subtitle': fine for sources and captions only\nslide 8: 17 shapes, 107 words, transition fade, 0 clicks, 0 effects\n  ! text under 18 pt in 8 shapes (smallest 11 pt), e.g. 'auto_kicker', 'auto_page_tag', 'auto_subtitle': fine for sources and captions only\nslide 9: 16 shapes, 100 words, transition fade, 0 clicks, 0 effects\n  ! text under 18 pt in 7 shapes (smallest 11 pt), e.g. 'auto_kicker', 'auto_page_tag', 'auto_subtitle': fine for sources and captions only\nslide 10: 26 shapes, 171 words, transition fade, 0 clicks, 0 effects\n  ! text under 18 pt in 20 shapes (smallest 11 pt), e.g. 'auto_kicker', 'auto_page_tag', 'auto_subtitle': fine for sources and captions only\n"
+  },
+  "morph_filmstrips": {
+    "s2_s3": {
+      "filmstrip_png": "/home/sandbox/workspace/pptx_t116_vector_kinematics/filmstrips/f1_simpson_alluvial_morph_s2_s3.png",
+      "matched_tokens": [
+        "!!col2_AC",
+        "!!col2_AS",
+        "!!col2_BC",
+        "!!col2_BS",
+        "!!rib_AC",
+        "!!rib_AS",
+        "!!rib_BC",
+        "!!rib_BS"
+      ],
+      "topology_ok": true,
+      "topology_mismatches": []
+    },
+    "s4_s5": {
+      "filmstrip_png": "/home/sandbox/workspace/pptx_t116_vector_kinematics/filmstrips/f1_fulcrum_morph_s4_s5.png",
+      "matched_tokens": [
+        "!!beam_0",
+        "!!beam_1",
+        "!!fulcrum_0",
+        "!!fulcrum_1",
+        "!!mass_c_0",
+        "!!mass_c_1",
+        "!!mass_s_0",
+        "!!mass_s_1"
+      ],
+      "topology_ok": true,
+      "topology_mismatches": []
+    }
+  },
+  "mutations_12": {
+    "passed_count": 12,
+    "total_count": 12,
+    "median_rebuild_ms": 2524.6,
+    "rows": [
+      {
+        "id": "M01_baseline_codex_10k",
+        "rebuild_ms": 2519.4,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 14,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true
+      },
+      {
+        "id": "M02_conclusion_flip_A_wins_both",
+        "rebuild_ms": 2564.8,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 14,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true
+      },
+      {
+        "id": "M03_mix_flip_overall_flips_B",
+        "rebuild_ms": 2508.2,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 14,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true
+      },
+      {
+        "id": "M04_zero_denominator_0_of_0",
+        "rebuild_ms": 2547.6,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 13,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true
+      },
+      {
+        "id": "M05_missing_stage_unknown",
+        "rebuild_ms": 2506.4,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 14,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true
+      },
+      {
+        "id": "M06_explicit_zero_wait_9_0_11",
+        "rebuild_ms": 2504.0,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 14,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true
+      },
+      {
+        "id": "M07_exact_tie_all_groups",
+        "rebuild_ms": 2523.9,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 14,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true
+      },
+      {
+        "id": "M08_long_vietnamese_labels",
+        "rebuild_ms": 2507.3,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 14,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true
+      },
+      {
+        "id": "M09_phrasing_rewrite",
+        "rebuild_ms": 2524.6,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 14,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "N/A",
+        "passed": true
+      },
+      {
+        "id": "M10_manual_sticky_note_preserved",
+        "rebuild_ms": 8673.6,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 14,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "sticky_preserved=True (n=1)",
+        "passed": true
+      },
+      {
+        "id": "M11_manual_formatting_preserved",
+        "rebuild_ms": 8274.8,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 14,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "italic_preserved=True (n=1)",
+        "passed": true
+      },
+      {
+        "id": "M12_semantic_conflict_flagged",
+        "rebuild_ms": 8360.8,
+        "truth_status": "CORRECT",
+        "truth_counts": {
+          "CORRECT": 14,
+          "WRONG": 0,
+          "UNCHECKED": 0
+        },
+        "all_rung5b_passed": true,
+        "distinct_font_sizes": 6,
+        "tiny_text_slides": 0,
+        "unpaired_morph_custgeom": 0,
+        "raster_contrast_fails": 0,
+        "raster_busy_bg_fails": 0,
+        "vn_overflows": 0,
+        "oob": 0,
+        "edit_ok": true,
+        "edit_detail": "conflicts_flagged=1, owner_note_kept=True",
+        "passed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,1664 @@
+{
+  "98ceff7_Flagship1": {
+    "timing_and_kinematics": {
+      "missing_sldtgt_slides": [],
+      "missing_attr_r_slides": [],
+      "timing_schema_veto": false,
+      "desync_issues": [],
+      "kinematics_slides": [],
+      "timing_kinematics_veto": false,
+      "total_clicks": 0,
+      "total_main_seq_effects": 0
+    },
+    "morph_m01": {
+      "morph_transitions": [
+        {
+          "slides": "1->2",
+          "matched_bang_custgeom": 3,
+          "stationary_twins": 2,
+          "unpaired_from": [
+            "!!chrono_bezel",
+            "!!chrono_face",
+            "chrono_ticks_minor",
+            "chrono_ticks_major",
+            "!!stage_intake",
+            "!!stage_wait",
+            "!!stage_process",
+            "!!stage_overrun"
+          ],
+          "unpaired_to": [
+            "s2_card_0",
+            "s2_stripe_0",
+            "s2_gbg_0",
+            "!!s2_ring_0",
+            "s2_gin_0",
+            "s2_barbg_0",
+            "!!s2_bar_0",
+            "s2_card_1"
+          ],
+          "unpaired_count": 26,
+          "veto": true
+        },
+        {
+          "slides": "2->3",
+          "matched_bang_custgeom": 3,
+          "stationary_twins": 2,
+          "unpaired_from": [
+            "s2_card_0",
+            "s2_stripe_0",
+            "s2_gbg_0",
+            "!!s2_ring_0",
+            "s2_gin_0",
+            "s2_barbg_0",
+            "!!s2_bar_0",
+            "s2_card_1"
+          ],
+          "unpaired_to": [
+            "!!rib_AS",
+            "!!rib_AC",
+            "!!rib_BS",
+            "!!rib_BC",
+            "col1_teamA",
+            "col1_teamB",
+            "col2_AS",
+            "col2_BS"
+          ],
+          "unpaired_count": 36,
+          "veto": true
+        },
+        {
+          "slides": "3->4",
+          "matched_bang_custgeom": 3,
+          "stationary_twins": 2,
+          "unpaired_from": [
+            "!!rib_AS",
+            "!!rib_AC",
+            "!!rib_BS",
+            "!!rib_BC",
+            "col1_teamA",
+            "col1_teamB",
+            "col2_AS",
+            "col2_BS"
+          ],
+          "unpaired_to": [
+            "scale_axis_line",
+            "grid_t_50",
+            "grid_t_60",
+            "grid_t_70",
+            "grid_t_80",
+            "grid_t_90",
+            "grid_t_100",
+            "!!beam_0"
+          ],
+          "unpaired_count": 39,
+          "veto": true
+        },
+        {
+          "slides": "4->5",
+          "matched_bang_custgeom": 3,
+          "stationary_twins": 2,
+          "unpaired_from": [
+            "scale_axis_line",
+            "grid_t_50",
+            "grid_t_60",
+            "grid_t_70",
+            "grid_t_80",
+            "grid_t_90",
+            "grid_t_100",
+            "!!beam_0"
+          ],
+          "unpaired_to": [
+            "s5_boundary_line"
+          ],
+          "unpaired_count": 18,
+          "veto": true
+        }
+      ],
+      "unpaired_custgeom_on_morph": 119,
+      "topology_mismatches": [],
+      "morph_unpaired_custgeom_veto": true
+    },
+    "glance_and_inventory": {
+      "floor_pt": 12.0,
+      "micro_pt": 10.0,
+      "distinct_font_sizes_count": 27,
+      "distinct_font_sizes": [
+        8.6,
+        8.8,
+        9.2,
+        9.5,
+        9.6,
+        9.8,
+        10.0,
+        10.2,
+        10.4,
+        10.5,
+        10.8,
+        11.0,
+        11.2,
+        12.0,
+        13.0,
+        13.5,
+        15.0,
+        16.5,
+        22.0,
+        23.5,
+        24.0,
+        24.5,
+        25.0,
+        26.0,
+        26.5,
+        44.0,
+        52.0
+      ],
+      "font_size_sprawl_veto": true,
+      "tiny_text_slides_count": 9,
+      "tiny_text_slides": [
+        {
+          "slide": 1,
+          "tiny_pct": 94.5,
+          "micro_hits_count": 3,
+          "micro_hits_sample": [
+            {
+              "name": "auto_kicker",
+              "min_pt": 9.2,
+              "chars": 35,
+              "sample": "HỒ SƠ HIỆN TRƯỜNG · NHỊP MỞ 90 G"
+            },
+            {
+              "name": "chrono_center_delta",
+              "min_pt": 9.2,
+              "chars": 29,
+              "sample": "Trễ 1 phút so với hạn 60 phút"
+            },
+            {
+              "name": "s1_epistemic_card",
+              "min_pt": 9.2,
+              "chars": 170,
+              "sample": "CÂU HỎI MỞ TRƯỚC KHI PHÓNG RỘNG "
+            }
+          ],
+          "smallest_pt": 9.2
+        },
+        {
+          "slide": 2,
+          "tiny_pct": 98.5,
+          "micro_hits_count": 1,
+          "micro_hits_sample": [
+            {
+              "name": "auto_kicker",
+              "min_pt": 9.2,
+              "chars": 36,
+              "sample": "BỨC TRANH TỔNG HỢP · BẪY SỐ LIỆU"
+            }
+          ],
+          "smallest_pt": 9.2
+        },
+        {
+          "slide": 3,
+          "tiny_pct": 96.1,
+          "micro_hits_count": 11,
+          "micro_hits_sample": [
+            {
+              "name": "auto_kicker",
+              "min_pt": 9.2,
+              "chars": 33,
+              "sample": "GIẢI MÃ CƠ CHẾ · PHÂN TẦNG ĐỘ KH"
+            },
+            {
+              "name": "strata_hdr_0",
+              "min_pt": 9.8,
+              "chars": 13,
+              "sample": "NHÓM ĐƠN GIẢN"
+            },
+            {
+              "name": "strata_cnt_0_0",
+              "min_pt": 8.6,
+              "chars": 28,
+              "sample": "4.050 / 4.500 hồ sơ đúng hạn"
+            },
+            {
+              "name": "strata_cnt_0_1",
+              "min_pt": 8.6,
+              "chars": 24,
+              "sample": "475 / 500 hồ sơ đúng hạn"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 4,
+          "tiny_pct": 96.7,
+          "micro_hits_count": 8,
+          "micro_hits_sample": [
+            {
+              "name": "auto_kicker",
+              "min_pt": 9.2,
+              "chars": 40,
+              "sample": "PHÉP THỬ CHUẨN HÓA · TÌNH HUỐNG "
+            },
+            {
+              "name": "mass_c_lbl_0",
+              "min_pt": 9.2,
+              "chars": 19,
+              "sample": "Phức tạp: 60% (50%)"
+            },
+            {
+              "name": "mass_s_lbl_0",
+              "min_pt": 9.2,
+              "chars": 19,
+              "sample": "Đơn giản: 90% (50%)"
+            },
+            {
+              "name": "ghost_lbl_0",
+              "min_pt": 8.6,
+              "chars": 12,
+              "sample": "Thực tế: 87%"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 5,
+          "tiny_pct": 91.7,
+          "micro_hits_count": 2,
+          "micro_hits_sample": [
+            {
+              "name": "auto_kicker",
+              "min_pt": 9.2,
+              "chars": 40,
+              "sample": "KẾT LUẬN ĐIỀU HÀNH · RANH GIỚI N"
+            },
+            {
+              "name": "s5_vach_lbl",
+              "min_pt": 9.5,
+              "chars": 12,
+              "sample": "VẠCH 60 PHÚT"
+            }
+          ],
+          "smallest_pt": 9.2
+        },
+        {
+          "slide": 6,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 1,
+          "micro_hits_sample": [
+            {
+              "name": "auto_kicker",
+              "min_pt": 9.2,
+              "chars": 45,
+              "sample": "TRẠM CHẤT VẤN TRỰC TIẾP · ĐIỀU H"
+            }
+          ],
+          "smallest_pt": 9.2
+        },
+        {
+          "slide": 7,
+          "tiny_pct": 94.4,
+          "micro_hits_count": 2,
+          "micro_hits_sample": [
+            {
+              "name": "auto_kicker",
+              "min_pt": 9.2,
+              "chars": 35,
+              "sample": "NHÁNH CHẤT VẤN · PHÂN TẦNG ĐƠN G"
+            },
+            {
+              "name": "auto_nav_top",
+              "min_pt": 9.5,
+              "chars": 19,
+              "sample": "↑ Mục lục · 07 / 09"
+            }
+          ],
+          "smallest_pt": 9.2
+        },
+        {
+          "slide": 8,
+          "tiny_pct": 93.4,
+          "micro_hits_count": 2,
+          "micro_hits_sample": [
+            {
+              "name": "auto_kicker",
+              "min_pt": 9.2,
+              "chars": 35,
+              "sample": "NHÁNH CHẤT VẤN · PHÂN TẦNG PHỨC "
+            },
+            {
+              "name": "auto_nav_top",
+              "min_pt": 9.5,
+              "chars": 19,
+              "sample": "↑ Mục lục · 08 / 09"
+            }
+          ],
+          "smallest_pt": 9.2
+        },
+        {
+          "slide": 9,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 6,
+          "micro_hits_sample": [
+            {
+              "name": "auto_kicker",
+              "min_pt": 9.2,
+              "chars": 49,
+              "sample": "PHỤ LỤC SONG NGỮ · BILINGUAL DAT"
+            },
+            {
+              "name": "auto_nav_top",
+              "min_pt": 9.5,
+              "chars": 19,
+              "sample": "↑ Mục lục · 09 / 09"
+            },
+            {
+              "name": "tbl_h_1",
+              "min_pt": 9.5,
+              "chars": 17,
+              "sample": "Đơn giản / Simple"
+            },
+            {
+              "name": "tbl_h_2",
+              "min_pt": 9.5,
+              "chars": 18,
+              "sample": "Phức tạp / Complex"
+            }
+          ],
+          "smallest_pt": 9.2
+        }
+      ],
+      "glance_tiny_text_veto": true,
+      "missing_slot_slides_count": 0,
+      "missing_slot_slides": [],
+      "glance_missing_slot_veto": false,
+      "per_slide": [
+        {
+          "slide": 1,
+          "chars_non_slot": 400,
+          "tiny_pct": 94.5,
+          "micro_hits": 3,
+          "missing_slots": []
+        },
+        {
+          "slide": 2,
+          "chars_non_slot": 406,
+          "tiny_pct": 98.5,
+          "micro_hits": 1,
+          "missing_slots": []
+        },
+        {
+          "slide": 3,
+          "chars_non_slot": 280,
+          "tiny_pct": 96.1,
+          "micro_hits": 11,
+          "missing_slots": []
+        },
+        {
+          "slide": 4,
+          "chars_non_slot": 302,
+          "tiny_pct": 96.7,
+          "micro_hits": 8,
+          "missing_slots": []
+        },
+        {
+          "slide": 5,
+          "chars_non_slot": 588,
+          "tiny_pct": 91.7,
+          "micro_hits": 2,
+          "missing_slots": []
+        },
+        {
+          "slide": 6,
+          "chars_non_slot": 455,
+          "tiny_pct": 100.0,
+          "micro_hits": 1,
+          "missing_slots": []
+        },
+        {
+          "slide": 7,
+          "chars_non_slot": 234,
+          "tiny_pct": 94.4,
+          "micro_hits": 2,
+          "missing_slots": []
+        },
+        {
+          "slide": 8,
+          "chars_non_slot": 196,
+          "tiny_pct": 93.4,
+          "micro_hits": 2,
+          "missing_slots": []
+        },
+        {
+          "slide": 9,
+          "chars_non_slot": 777,
+          "tiny_pct": 100.0,
+          "micro_hits": 6,
+          "missing_slots": []
+        }
+      ]
+    },
+    "raster_contrast": {
+      "raster_contrast_lt_4_5_count": 0,
+      "raster_contrast_violations": [],
+      "raster_contrast_veto": false,
+      "raster_busy_bg_count": 0,
+      "raster_busy_bg_violations": [],
+      "raster_busy_bg_veto": false
+    },
+    "all_rung5b_passed": false
+  },
+  "98ceff7_Flagship2": {
+    "timing_and_kinematics": {
+      "missing_sldtgt_slides": [
+        6,
+        8
+      ],
+      "missing_attr_r_slides": [
+        6,
+        8
+      ],
+      "timing_schema_veto": true,
+      "desync_issues": [
+        "Slide 6 Geneva crank/cam/pin desync 360.00 deg",
+        "Slide 8 Gears pinion/wheel trigger desync (not same click + with)"
+      ],
+      "kinematics_slides": [
+        {
+          "slide": 6,
+          "mechanism": "Geneva_Timing",
+          "clicks": 2,
+          "effects": 3,
+          "total_dur_ms": 8000.0,
+          "max_pin_overlap_pct": 100.0,
+          "max_cam_overlap_pct": 0.0,
+          "max_crank_desync_deg": 360.0,
+          "passed": false
+        },
+        {
+          "slide": 8,
+          "mechanism": "Involute_Gears_Timing",
+          "clicks": 2,
+          "effects": 2,
+          "total_dur_ms": 12000.0,
+          "max_tooth_overlap_pct": 2.968333,
+          "min_gap_pt": 0.0,
+          "passed": false
+        }
+      ],
+      "timing_kinematics_veto": true,
+      "total_clicks": 4,
+      "total_main_seq_effects": 5
+    },
+    "morph_m01": {
+      "morph_transitions": [
+        {
+          "slides": "3->4",
+          "matched_bang_custgeom": 6,
+          "stationary_twins": 14,
+          "unpaired_from": [],
+          "unpaired_to": [
+            "vec_v_peak_shaft",
+            "vec_v_peak_head"
+          ],
+          "unpaired_count": 2,
+          "veto": true
+        },
+        {
+          "slides": "4->5",
+          "matched_bang_custgeom": 6,
+          "stationary_twins": 14,
+          "unpaired_from": [
+            "vec_v_peak_shaft",
+            "vec_v_peak_head"
+          ],
+          "unpaired_to": [],
+          "unpaired_count": 2,
+          "veto": true
+        },
+        {
+          "slides": "5->6",
+          "matched_bang_custgeom": 4,
+          "stationary_twins": 7,
+          "unpaired_from": [
+            "kin_panel_bg",
+            "kin_idx_band_1",
+            "kin_ax1",
+            "kin_curve_beta",
+            "!!phase_dot_beta",
+            "kin_idx_band_2",
+            "kin_ax2",
+            "kin_curve_omega"
+          ],
+          "unpaired_to": [
+            "zoom_inset_bg",
+            "zoom_wheel_sec",
+            "zoom_cam_sec",
+            "zoom_inset_rim"
+          ],
+          "unpaired_count": 13,
+          "veto": true
+        },
+        {
+          "slides": "8->9",
+          "matched_bang_custgeom": 2,
+          "stationary_twins": 11,
+          "unpaired_from": [
+            "gear_zoom_bg",
+            "gear_zoom_pinion",
+            "gear_zoom_wheel",
+            "vec_Fn_shaft",
+            "vec_Fn_head",
+            "vec_Ft_shaft",
+            "vec_Ft_head",
+            "vec_Fr_shaft"
+          ],
+          "unpaired_to": [
+            "s9_telem_card",
+            "s9_mtrk_0",
+            "s9_mbar_0",
+            "s9_mtrk_1",
+            "s9_mbar_1",
+            "s9_mtrk_2",
+            "s9_mbar_2",
+            "s9_mtrk_3"
+          ],
+          "unpaired_count": 20,
+          "veto": true
+        }
+      ],
+      "unpaired_custgeom_on_morph": 37,
+      "topology_mismatches": [],
+      "morph_unpaired_custgeom_veto": true
+    },
+    "glance_and_inventory": {
+      "floor_pt": 12.0,
+      "micro_pt": 10.0,
+      "distinct_font_sizes_count": 16,
+      "distinct_font_sizes": [
+        8.2,
+        8.4,
+        8.6,
+        8.8,
+        9.0,
+        9.2,
+        9.5,
+        9.8,
+        10.2,
+        10.5,
+        19.5,
+        21.18,
+        22.3,
+        22.5,
+        23.5,
+        26.0
+      ],
+      "font_size_sprawl_veto": true,
+      "tiny_text_slides_count": 10,
+      "tiny_text_slides": [
+        {
+          "slide": 1,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 6,
+          "micro_hits_sample": [
+            {
+              "name": "cad_kicker",
+              "min_pt": 9.0,
+              "chars": 73,
+              "sample": "MÔ PHỎNG THIẾT BỊ CƠ KHÍ · 100% "
+            },
+            {
+              "name": "s1_lbl_geneva",
+              "min_pt": 9.2,
+              "chars": 46,
+              "sample": "CƠ CẤU A · GENEVA 4 KHE (bước 90"
+            },
+            {
+              "name": "s1_lbl_gears",
+              "min_pt": 9.2,
+              "chars": 54,
+              "sample": "CƠ CẤU B · BÁNH RĂNG THÂN KHAI Z"
+            },
+            {
+              "name": "s1_pillar_0",
+              "min_pt": 9.2,
+              "chars": 97,
+              "sample": "100% NATIVE <a:custGeom>\nChọn từ"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 2,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 7,
+          "micro_hits_sample": [
+            {
+              "name": "cad_kicker",
+              "min_pt": 9.0,
+              "chars": 49,
+              "sample": "CƠ CẤU A · BẢN VẼ CẮT LỚP KỸ THU"
+            },
+            {
+              "name": "gen_call_txt_1",
+              "min_pt": 9.2,
+              "chars": 81,
+              "sample": "1. Bánh chữ thập 4 khe\nBước quay"
+            },
+            {
+              "name": "gen_call_txt_2",
+              "min_pt": 9.2,
+              "chars": 90,
+              "sample": "2. Vỏ cắt lớp ISO 45°\nĐường gạch"
+            },
+            {
+              "name": "gen_call_txt_3",
+              "min_pt": 9.2,
+              "chars": 82,
+              "sample": "3. Cung lõm khóa (Locking Arc)\nB"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 3,
+          "tiny_pct": 0.0,
+          "micro_hits_count": 5,
+          "micro_hits_sample": [
+            {
+              "name": "cad_kicker",
+              "min_pt": 9.0,
+              "chars": 64,
+              "sample": "CƠ CẤU A · CHU TRÌNH ĐỘNG HỌC (P"
+            },
+            {
+              "name": "kin_panel_hdr",
+              "min_pt": 9.0,
+              "chars": 32,
+              "sample": "ĐỒ THỊ ĐỘNG HỌC ĐỒNG BỘ · θ=-45°"
+            },
+            {
+              "name": "kin_lbl_beta",
+              "min_pt": 9.0,
+              "chars": 22,
+              "sample": "Góc bánh β(θ) = +45.0°"
+            },
+            {
+              "name": "kin_lbl_omega",
+              "min_pt": 9.0,
+              "chars": 41,
+              "sample": "Tỷ số vận tốc |ω/ω₀| = 0.01× (đỉ"
+            }
+          ],
+          "smallest_pt": 8.2
+        },
+        {
+          "slide": 4,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 6,
+          "micro_hits_sample": [
+            {
+              "name": "cad_kicker",
+              "min_pt": 9.0,
+              "chars": 72,
+              "sample": "CƠ CẤU A · CHU TRÌNH ĐỘNG HỌC (P"
+            },
+            {
+              "name": "lbl_v_peak",
+              "min_pt": 8.8,
+              "chars": 16,
+              "sample": "v_pin · ω=2.41ω₀"
+            },
+            {
+              "name": "kin_panel_hdr",
+              "min_pt": 9.0,
+              "chars": 31,
+              "sample": "ĐỒ THỊ ĐỘNG HỌC ĐỒNG BỘ · θ=+0°"
+            },
+            {
+              "name": "kin_lbl_beta",
+              "min_pt": 9.0,
+              "chars": 21,
+              "sample": "Góc bánh β(θ) = -0.0°"
+            }
+          ],
+          "smallest_pt": 8.2
+        },
+        {
+          "slide": 5,
+          "tiny_pct": 0.0,
+          "micro_hits_count": 5,
+          "micro_hits_sample": [
+            {
+              "name": "cad_kicker",
+              "min_pt": 9.0,
+              "chars": 69,
+              "sample": "CƠ CẤU A · CHU TRÌNH ĐỘNG HỌC (P"
+            },
+            {
+              "name": "kin_panel_hdr",
+              "min_pt": 9.0,
+              "chars": 32,
+              "sample": "ĐỒ THỊ ĐỘNG HỌC ĐỒNG BỘ · θ=+45°"
+            },
+            {
+              "name": "kin_lbl_beta",
+              "min_pt": 9.0,
+              "chars": 22,
+              "sample": "Góc bánh β(θ) = -45.0°"
+            },
+            {
+              "name": "kin_lbl_omega",
+              "min_pt": 9.0,
+              "chars": 41,
+              "sample": "Tỷ số vận tốc |ω/ω₀| = 0.01× (đỉ"
+            }
+          ],
+          "smallest_pt": 8.2
+        },
+        {
+          "slide": 6,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 3,
+          "micro_hits_sample": [
+            {
+              "name": "cad_kicker",
+              "min_pt": 9.0,
+              "chars": 81,
+              "sample": "CƠ CẤU A · CHU TRÌNH ĐỘNG HỌC (P"
+            },
+            {
+              "name": "zoom_inset_lbl",
+              "min_pt": 8.4,
+              "chars": 40,
+              "sample": "ZOOM 400% · KHE KHÓA 1.8 PT (0% "
+            },
+            {
+              "name": "s6_lock_card",
+              "min_pt": 9.2,
+              "chars": 223,
+              "sample": "KIỂM CHỨNG PHA KHÓA\n• Góc nghỉ: "
+            }
+          ],
+          "smallest_pt": 8.4
+        },
+        {
+          "slide": 7,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 7,
+          "micro_hits_sample": [
+            {
+              "name": "cad_kicker",
+              "min_pt": 9.0,
+              "chars": 67,
+              "sample": "CƠ CẤU B · BẢN VẼ CẮT LỚP BÁNH R"
+            },
+            {
+              "name": "gear_call_txt_1",
+              "min_pt": 9.2,
+              "chars": 72,
+              "sample": "1. Bánh dẫn Z1 = 12 răng\nVòng ch"
+            },
+            {
+              "name": "gear_call_txt_2",
+              "min_pt": 9.2,
+              "chars": 91,
+              "sample": "2. Vỏ hộp giảm tốc ISO 45°\nMặt c"
+            },
+            {
+              "name": "gear_call_txt_3",
+              "min_pt": 9.2,
+              "chars": 80,
+              "sample": "3. Đường ăn khớp α = 20°\nHệ số t"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 8,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 2,
+          "micro_hits_sample": [
+            {
+              "name": "cad_kicker",
+              "min_pt": 9.0,
+              "chars": 71,
+              "sample": "CƠ CẤU B · CHUYỂN ĐỘNG QUAY NGƯỢ"
+            },
+            {
+              "name": "gear_zoom_caption",
+              "min_pt": 8.6,
+              "chars": 106,
+              "sample": "ZOOM 400% · PHÂN TÍCH LỰC TẠI ĐI"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 9,
+          "tiny_pct": 81.4,
+          "micro_hits_count": 6,
+          "micro_hits_sample": [
+            {
+              "name": "cad_kicker",
+              "min_pt": 9.0,
+              "chars": 60,
+              "sample": "CƠ CẤU B · NHỊP MORPH TIẾN ĐÚNG "
+            },
+            {
+              "name": "s9_telem_hdr",
+              "min_pt": 9.0,
+              "chars": 40,
+              "sample": "THÔNG SỐ TRUYỀN ĐỘNG & KHUẾCH ĐẠ"
+            },
+            {
+              "name": "s9_mlbl_0",
+              "min_pt": 9.5,
+              "chars": 27,
+              "sample": "Tốc độ góc trục dẫn (Z1=12)"
+            },
+            {
+              "name": "s9_mlbl_1",
+              "min_pt": 9.5,
+              "chars": 30,
+              "sample": "Tốc độ góc trục bị dẫn (Z2=20)"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 10,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 19,
+          "micro_hits_sample": [
+            {
+              "name": "cad_kicker",
+              "min_pt": 9.0,
+              "chars": 66,
+              "sample": "SỔ KIỂM ĐỊNH VẬT LÝ 120 BƯỚC & H"
+            },
+            {
+              "name": "s10_h_0",
+              "min_pt": 9.0,
+              "chars": 16,
+              "sample": "Cơ cấu (Tham số)"
+            },
+            {
+              "name": "s10_h_1",
+              "min_pt": 9.0,
+              "chars": 19,
+              "sample": "Xuyên thấu 120 bước"
+            },
+            {
+              "name": "s10_h_2",
+              "min_pt": 9.0,
+              "chars": 17,
+              "sample": "Sai số / Trôi pha"
+            }
+          ],
+          "smallest_pt": 8.6
+        }
+      ],
+      "glance_tiny_text_veto": true,
+      "missing_slot_slides_count": 1,
+      "missing_slot_slides": [
+        {
+          "slide": 9,
+          "missing": [
+            "cad_title",
+            "cad_subtitle"
+          ]
+        }
+      ],
+      "glance_missing_slot_veto": true,
+      "per_slide": [
+        {
+          "slide": 1,
+          "chars_non_slot": 394,
+          "tiny_pct": 100.0,
+          "micro_hits": 6,
+          "missing_slots": []
+        },
+        {
+          "slide": 2,
+          "chars_non_slot": 497,
+          "tiny_pct": 100.0,
+          "micro_hits": 7,
+          "missing_slots": []
+        },
+        {
+          "slide": 3,
+          "chars_non_slot": 0,
+          "tiny_pct": 0.0,
+          "micro_hits": 5,
+          "missing_slots": []
+        },
+        {
+          "slide": 4,
+          "chars_non_slot": 16,
+          "tiny_pct": 100.0,
+          "micro_hits": 6,
+          "missing_slots": []
+        },
+        {
+          "slide": 5,
+          "chars_non_slot": 0,
+          "tiny_pct": 0.0,
+          "micro_hits": 5,
+          "missing_slots": []
+        },
+        {
+          "slide": 6,
+          "chars_non_slot": 263,
+          "tiny_pct": 100.0,
+          "micro_hits": 3,
+          "missing_slots": []
+        },
+        {
+          "slide": 7,
+          "chars_non_slot": 489,
+          "tiny_pct": 100.0,
+          "micro_hits": 7,
+          "missing_slots": []
+        },
+        {
+          "slide": 8,
+          "chars_non_slot": 106,
+          "tiny_pct": 100.0,
+          "micro_hits": 2,
+          "missing_slots": []
+        },
+        {
+          "slide": 9,
+          "chars_non_slot": 311,
+          "tiny_pct": 81.4,
+          "micro_hits": 6,
+          "missing_slots": [
+            "cad_title",
+            "cad_subtitle"
+          ]
+        },
+        {
+          "slide": 10,
+          "chars_non_slot": 949,
+          "tiny_pct": 100.0,
+          "micro_hits": 19,
+          "missing_slots": []
+        }
+      ]
+    },
+    "raster_contrast": {
+      "raster_contrast_lt_4_5_count": 0,
+      "raster_contrast_violations": [],
+      "raster_contrast_veto": false,
+      "raster_busy_bg_count": 3,
+      "raster_busy_bg_violations": [
+        {
+          "slide": 3,
+          "name": "kin_lbl_beta",
+          "text": "Góc bánh β(θ) = +45.0°",
+          "spread": 88.6
+        },
+        {
+          "slide": 4,
+          "name": "kin_lbl_beta",
+          "text": "Góc bánh β(θ) = -0.0°",
+          "spread": 88.6
+        },
+        {
+          "slide": 5,
+          "name": "kin_lbl_beta",
+          "text": "Góc bánh β(θ) = -45.0°",
+          "spread": 88.6
+        }
+      ],
+      "raster_busy_bg_veto": true
+    },
+    "all_rung5b_passed": false
+  },
+  "98ceff7_Holdout_H1": {
+    "timing_and_kinematics": {
+      "missing_sldtgt_slides": [],
+      "missing_attr_r_slides": [],
+      "timing_schema_veto": false,
+      "desync_issues": [],
+      "kinematics_slides": [],
+      "timing_kinematics_veto": false,
+      "total_clicks": 0,
+      "total_main_seq_effects": 0
+    },
+    "morph_m01": {
+      "morph_transitions": [],
+      "unpaired_custgeom_on_morph": 0,
+      "topology_mismatches": [],
+      "morph_unpaired_custgeom_veto": false
+    },
+    "glance_and_inventory": {
+      "floor_pt": 12.0,
+      "micro_pt": 10.0,
+      "distinct_font_sizes_count": 12,
+      "distinct_font_sizes": [
+        8.6,
+        8.8,
+        9.0,
+        9.2,
+        9.4,
+        9.8,
+        10.0,
+        10.2,
+        10.8,
+        11.0,
+        17.5,
+        24.0
+      ],
+      "font_size_sprawl_veto": true,
+      "tiny_text_slides_count": 4,
+      "tiny_text_slides": [
+        {
+          "slide": 1,
+          "tiny_pct": 94.9,
+          "micro_hits_count": 4,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 51,
+              "sample": "BÁO CÁO IN ẤN TĨNH · KINH TẾ LƯU"
+            },
+            {
+              "name": "h1_cap_0",
+              "min_pt": 9.4,
+              "chars": 68,
+              "sample": "Thủy điện tích năng (8–12h)\nUSD/"
+            },
+            {
+              "name": "h1_cap_1",
+              "min_pt": 9.4,
+              "chars": 60,
+              "sample": "Pin LFP lưới điện (4h)\nUSD/MWh ·"
+            },
+            {
+              "name": "h1_cap_2",
+              "min_pt": 9.4,
+              "chars": 77,
+              "sample": "Pin Natri-ion thế hệ 2 (4h)\nUSD/"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 2,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 2,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 33,
+              "sample": "QUỸ ĐẠO CHI PHÍ LƯU TRỮ 2022–202"
+            },
+            {
+              "name": "h1_s2_note",
+              "min_pt": 9.2,
+              "chars": 281,
+              "sample": "ĐIỂM UỐN KINH TẾ 2027–2028\n• LFP"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 3,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 6,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 41,
+              "sample": "CẤU TRÚC CHI PHÍ QUY DẪN LFP 4 G"
+            },
+            {
+              "name": "wf_l_0",
+              "min_pt": 9.4,
+              "chars": 13,
+              "sample": "Cell & Module"
+            },
+            {
+              "name": "wf_l_1",
+              "min_pt": 9.4,
+              "chars": 14,
+              "sample": "Inverter & BOS"
+            },
+            {
+              "name": "wf_l_2",
+              "min_pt": 9.4,
+              "chars": 18,
+              "sample": "Điện sạc (RTE 88%)"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 4,
+          "tiny_pct": 85.8,
+          "micro_hits_count": 4,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 38,
+              "sample": "KHUYẾN NGHỊ PHÂN BỔ DANH MỤC 202"
+            },
+            {
+              "name": "h1_s4_c_0",
+              "min_pt": 9.0,
+              "chars": 171,
+              "sample": "LỚP 1 · ĐIỀU TẦN & ĐỈNH NGẮN (2–"
+            },
+            {
+              "name": "h1_s4_c_1",
+              "min_pt": 9.0,
+              "chars": 176,
+              "sample": "LỚP 2 · BẢO HIỂM CHUỖI CUNG ỨNG "
+            },
+            {
+              "name": "h1_s4_c_2",
+              "min_pt": 9.0,
+              "chars": 180,
+              "sample": "LỚP 3 · PHỤ TẢI NỀN DÀI HẠN (8–1"
+            }
+          ],
+          "smallest_pt": 8.6
+        }
+      ],
+      "glance_tiny_text_veto": true,
+      "missing_slot_slides_count": 0,
+      "missing_slot_slides": [],
+      "glance_missing_slot_veto": false,
+      "per_slide": [
+        {
+          "slide": 1,
+          "chars_non_slot": 216,
+          "tiny_pct": 94.9,
+          "micro_hits": 4,
+          "missing_slots": []
+        },
+        {
+          "slide": 2,
+          "chars_non_slot": 324,
+          "tiny_pct": 100.0,
+          "micro_hits": 2,
+          "missing_slots": []
+        },
+        {
+          "slide": 3,
+          "chars_non_slot": 88,
+          "tiny_pct": 100.0,
+          "micro_hits": 6,
+          "missing_slots": []
+        },
+        {
+          "slide": 4,
+          "chars_non_slot": 527,
+          "tiny_pct": 85.8,
+          "micro_hits": 4,
+          "missing_slots": []
+        }
+      ]
+    },
+    "raster_contrast": {
+      "raster_contrast_lt_4_5_count": 1,
+      "raster_contrast_violations": [
+        {
+          "slide": 3,
+          "name": "wf_v_1",
+          "text": "$24",
+          "ink_hex": "3B82F6",
+          "bg_hex": "F8F6F1",
+          "contrast": 3.41
+        }
+      ],
+      "raster_contrast_veto": true,
+      "raster_busy_bg_count": 0,
+      "raster_busy_bg_violations": [],
+      "raster_busy_bg_veto": false
+    },
+    "all_rung5b_passed": false
+  },
+  "98ceff7_Holdout_H2": {
+    "timing_and_kinematics": {
+      "missing_sldtgt_slides": [],
+      "missing_attr_r_slides": [],
+      "timing_schema_veto": false,
+      "desync_issues": [],
+      "kinematics_slides": [],
+      "timing_kinematics_veto": false,
+      "total_clicks": 0,
+      "total_main_seq_effects": 0
+    },
+    "morph_m01": {
+      "morph_transitions": [],
+      "unpaired_custgeom_on_morph": 0,
+      "topology_mismatches": [],
+      "morph_unpaired_custgeom_veto": false
+    },
+    "glance_and_inventory": {
+      "floor_pt": 12.0,
+      "micro_pt": 10.0,
+      "distinct_font_sizes_count": 14,
+      "distinct_font_sizes": [
+        8.6,
+        8.8,
+        9.0,
+        9.2,
+        9.4,
+        9.6,
+        9.8,
+        10.2,
+        10.4,
+        10.5,
+        11.2,
+        15.0,
+        24.0,
+        44.0
+      ],
+      "font_size_sprawl_veto": true,
+      "tiny_text_slides_count": 4,
+      "tiny_text_slides": [
+        {
+          "slide": 1,
+          "tiny_pct": 94.8,
+          "micro_hits_count": 3,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 50,
+              "sample": "TRANH LUẬN CHÍNH SÁCH Y TẾ · AI "
+            },
+            {
+              "name": "h2_s1_c_0",
+              "min_pt": 9.4,
+              "chars": 94,
+              "sample": "MÔ HÌNH A (80% CA TUYẾN TỈNH)\n84"
+            },
+            {
+              "name": "h2_s1_c_1",
+              "min_pt": 9.4,
+              "chars": 97,
+              "sample": "MÔ HÌNH B (60% CA TUYẾN HUYỆN)\n8"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 2,
+          "tiny_pct": 74.5,
+          "micro_hits_count": 3,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 40,
+              "sample": "GIẢI MÃ HIỆU ỨNG HỖN HỢP TUYẾN B"
+            },
+            {
+              "name": "h2_st_0",
+              "min_pt": 9.4,
+              "chars": 143,
+              "sample": "TUYẾN TỈNH (ĐỘ KHÓ THẤP)\nMô hình"
+            },
+            {
+              "name": "h2_st_1",
+              "min_pt": 9.4,
+              "chars": 150,
+              "sample": "TUYẾN HUYỆN (CA NẶNG / ĐA BỆNH)\n"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 3,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 3,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 50,
+              "sample": "BIÊN PARETO ĐỘ NHẠY (RECALL) VS "
+            },
+            {
+              "name": "roc_op_lbl",
+              "min_pt": 8.8,
+              "chars": 33,
+              "sample": "Ngưỡng 0.35 · Recall 94%, FPR 14"
+            },
+            {
+              "name": "h2_s3_card",
+              "min_pt": 9.2,
+              "chars": 266,
+              "sample": "QUY TẮC THẨM ĐỊNH CHÍNH SÁCH\n1. "
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 4,
+          "tiny_pct": 100.0,
+          "micro_hits_count": 5,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 49,
+              "sample": "DANH MỤC HỎI ĐÁP PHÒNG HỌP (0 NÚ"
+            },
+            {
+              "name": "h2_q_0",
+              "min_pt": 9.2,
+              "chars": 63,
+              "sample": "01 · ĐIỂM TỔNG HỢP\nVì sao điểm t"
+            },
+            {
+              "name": "h2_q_1",
+              "min_pt": 9.2,
+              "chars": 68,
+              "sample": "02 · PHÂN TẦNG TUYẾN\nXem dòng ch"
+            },
+            {
+              "name": "h2_q_2",
+              "min_pt": 9.2,
+              "chars": 71,
+              "sample": "03 · BIÊN PARETO ROC\nNgưỡng 0.35"
+            }
+          ],
+          "smallest_pt": 8.6
+        }
+      ],
+      "glance_tiny_text_veto": true,
+      "missing_slot_slides_count": 0,
+      "missing_slot_slides": [],
+      "glance_missing_slot_veto": false,
+      "per_slide": [
+        {
+          "slide": 1,
+          "chars_non_slot": 191,
+          "tiny_pct": 94.8,
+          "micro_hits": 3,
+          "missing_slots": []
+        },
+        {
+          "slide": 2,
+          "chars_non_slot": 321,
+          "tiny_pct": 74.5,
+          "micro_hits": 3,
+          "missing_slots": []
+        },
+        {
+          "slide": 3,
+          "chars_non_slot": 299,
+          "tiny_pct": 100.0,
+          "micro_hits": 3,
+          "missing_slots": []
+        },
+        {
+          "slide": 4,
+          "chars_non_slot": 277,
+          "tiny_pct": 100.0,
+          "micro_hits": 5,
+          "missing_slots": []
+        }
+      ]
+    },
+    "raster_contrast": {
+      "raster_contrast_lt_4_5_count": 0,
+      "raster_contrast_violations": [],
+      "raster_contrast_veto": false,
+      "raster_busy_bg_count": 1,
+      "raster_busy_bg_violations": [
+        {
+          "slide": 3,
+          "name": "roc_op_lbl",
+          "text": "Ngưỡng 0.35 · Recall 94%, FPR 14",
+          "spread": 121.4
+        }
+      ],
+      "raster_busy_bg_veto": true
+    },
+    "all_rung5b_passed": false
+  },
+  "98ceff7_Holdout_H3": {
+    "timing_and_kinematics": {
+      "missing_sldtgt_slides": [
+        4
+      ],
+      "missing_attr_r_slides": [
+        4
+      ],
+      "timing_schema_veto": true,
+      "desync_issues": [],
+      "kinematics_slides": [],
+      "timing_kinematics_veto": false,
+      "total_clicks": 2,
+      "total_main_seq_effects": 2
+    },
+    "morph_m01": {
+      "morph_transitions": [
+        {
+          "slides": "1->2",
+          "matched_bang_custgeom": 5,
+          "stationary_twins": 13,
+          "unpaired_from": [],
+          "unpaired_to": [],
+          "unpaired_count": 0,
+          "veto": false
+        },
+        {
+          "slides": "2->3",
+          "matched_bang_custgeom": 5,
+          "stationary_twins": 13,
+          "unpaired_from": [],
+          "unpaired_to": [],
+          "unpaired_count": 0,
+          "veto": false
+        },
+        {
+          "slides": "3->4",
+          "matched_bang_custgeom": 5,
+          "stationary_twins": 13,
+          "unpaired_from": [],
+          "unpaired_to": [],
+          "unpaired_count": 0,
+          "veto": false
+        }
+      ],
+      "unpaired_custgeom_on_morph": 0,
+      "topology_mismatches": [],
+      "morph_unpaired_custgeom_veto": false
+    },
+    "glance_and_inventory": {
+      "floor_pt": 12.0,
+      "micro_pt": 10.0,
+      "distinct_font_sizes_count": 4,
+      "distinct_font_sizes": [
+        8.6,
+        9.0,
+        10.2,
+        24.0
+      ],
+      "font_size_sprawl_veto": false,
+      "tiny_text_slides_count": 4,
+      "tiny_text_slides": [
+        {
+          "slide": 1,
+          "tiny_pct": 0.0,
+          "micro_hits_count": 5,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 69,
+              "sample": "HOLDOUT #3 CHƯA THẤY · BẢN VẼ CẮ"
+            },
+            {
+              "name": "sy_plot_hdr",
+              "min_pt": 9.0,
+              "chars": 37,
+              "sample": "DAO ĐỘNG ĐIỀU HÒA THUẦN TÚY · θ "
+            },
+            {
+              "name": "sy_lx",
+              "min_pt": 9.0,
+              "chars": 25,
+              "sample": "Chuyển vị x(θ) = +45.9 pt"
+            },
+            {
+              "name": "sy_lv",
+              "min_pt": 9.0,
+              "chars": 30,
+              "sample": "Vận tốc chuẩn hóa v/Rω = -0.57"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 2,
+          "tiny_pct": 0.0,
+          "micro_hits_count": 5,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 69,
+              "sample": "HOLDOUT #3 CHƯA THẤY · PHA 2 · Đ"
+            },
+            {
+              "name": "sy_plot_hdr",
+              "min_pt": 9.0,
+              "chars": 37,
+              "sample": "DAO ĐỘNG ĐIỀU HÒA THUẦN TÚY · θ "
+            },
+            {
+              "name": "sy_lx",
+              "min_pt": 9.0,
+              "chars": 24,
+              "sample": "Chuyển vị x(θ) = +0.0 pt"
+            },
+            {
+              "name": "sy_lv",
+              "min_pt": 9.0,
+              "chars": 30,
+              "sample": "Vận tốc chuẩn hóa v/Rω = -1.00"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 3,
+          "tiny_pct": 0.0,
+          "micro_hits_count": 5,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 73,
+              "sample": "HOLDOUT #3 CHƯA THẤY · PHA 3 · Đ"
+            },
+            {
+              "name": "sy_plot_hdr",
+              "min_pt": 9.0,
+              "chars": 38,
+              "sample": "DAO ĐỘNG ĐIỀU HÒA THUẦN TÚY · θ "
+            },
+            {
+              "name": "sy_lx",
+              "min_pt": 9.0,
+              "chars": 25,
+              "sample": "Chuyển vị x(θ) = -56.0 pt"
+            },
+            {
+              "name": "sy_lv",
+              "min_pt": 9.0,
+              "chars": 30,
+              "sample": "Vận tốc chuẩn hóa v/Rω = -0.00"
+            }
+          ],
+          "smallest_pt": 8.6
+        },
+        {
+          "slide": 4,
+          "tiny_pct": 0.0,
+          "micro_hits_count": 5,
+          "micro_hits_sample": [
+            {
+              "name": "h_kicker",
+              "min_pt": 9.0,
+              "chars": 81,
+              "sample": "HOLDOUT #3 CHƯA THẤY · PHA 4 · Q"
+            },
+            {
+              "name": "sy_plot_hdr",
+              "min_pt": 9.0,
+              "chars": 38,
+              "sample": "DAO ĐỘNG ĐIỀU HÒA THUẦN TÚY · θ "
+            },
+            {
+              "name": "sy_lx",
+              "min_pt": 9.0,
+              "chars": 24,
+              "sample": "Chuyển vị x(θ) = -0.0 pt"
+            },
+            {
+              "name": "sy_lv",
+              "min_pt": 9.0,
+              "chars": 30,
+              "sample": "Vận tốc chuẩn hóa v/Rω = +1.00"
+            }
+          ],
+          "smallest_pt": 8.6
+        }
+      ],
+      "glance_tiny_text_veto": true,
+      "missing_slot_slides_count": 0,
+      "missing_slot_slides": [],
+      "glance_missing_slot_veto": false,
+      "per_slide": [
+        {
+          "slide": 1,
+          "chars_non_slot": 0,
+          "tiny_pct": 0.0,
+          "micro_hits": 5,
+          "missing_slots": []
+        },
+        {
+          "slide": 2,
+          "chars_non_slot": 0,
+          "tiny_pct": 0.0,
+          "micro_hits": 5,
+          "missing_slots": []
+        },
+        {
+          "slide": 3,
+          "chars_non_slot": 0,
+          "tiny_pct": 0.0,
+          "micro_hits": 5,
+          "missing_slots": []
+        },
+        {
+          "slide": 4,
+          "chars_non_slot": 0,
+          "tiny_pct": 0.0,
+          "micro_hits": 5,
+          "missing_slots": []
+        }
+      ]
+    },
+    "raster_contrast": {
+      "raster_contrast_lt_4_5_count": 0,
+      "raster_contrast_violations": [],
+      "raster_contrast_veto": false,
+      "raster_busy_bg_count": 0,
+      "raster_busy_bg_violations": [],
+      "raster_busy_bg_veto": false
+    },
+    "all_rung5b_passed": false
+  }
+}

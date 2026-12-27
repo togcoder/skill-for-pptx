@@ -899,7 +899,7 @@ def _load_pptx_slides(pptx_path: Path) -> Tuple[float, float, List[Dict[str, Any
 
 def render_slide_to_rgba(
     sw_pt: float, sh_pt: float, bg: Dict[str, Any], shapes: List[Dict[str, Any]],
-    media_bytes: Dict[str, bytes], dpi: int = 192
+    media_bytes: Dict[str, bytes], dpi: int = 192, draw_text: bool = True
 ) -> np.ndarray:
     scale = dpi / PT_PER_INCH
     W, H = int(round(sw_pt * scale)), int(round(sh_pt * scale))
@@ -912,7 +912,15 @@ def render_slide_to_rgba(
     else:
         canvas.clear(skia.ColorWHITE)
     for sh in shapes:
-        _draw_shape_skia(canvas, sh, media_bytes)
+        if draw_text:
+            _draw_shape_skia(canvas, sh, media_bytes)
+        else:
+            if sh.get("text"):
+                sh_nt = dict(sh)
+                sh_nt["text"] = None
+                _draw_shape_skia(canvas, sh_nt, media_bytes)
+            else:
+                _draw_shape_skia(canvas, sh, media_bytes)
     img = surface.makeImageSnapshot()
     arr = np.array(img.toarray(colorType=skia.kRGBA_8888_ColorType), copy=True)
     return arr
@@ -1004,15 +1012,43 @@ def render_morph_filmstrip(pptx_path: Path, slide_from_idx: int, slide_to_idx: i
     for t_raw in ts:
         t = _ease_in_out(t_raw)
         interp_shapes = []
+        # Simulate T074 M-01 greedy pairing for unpaired non-stationary custGeom shapes
+        u1_cust = [sh for sh in s1["shapes"] if sh["name"] not in matched_tokens and sh["geom_kind"] == "custGeom"]
+        u2_cust = [sh for sh in s2["shapes"] if sh["name"] not in matched_tokens and sh["geom_kind"] == "custGeom"]
+        stat_ids1, stat_ids2 = set(), set()
+        for a in u1_cust:
+            for b in u2_cust:
+                if b["spid"] not in stat_ids2 and _same_stationary_custgeom(a, b):
+                    stat_ids1.add(a["spid"]); stat_ids2.add(b["spid"]); break
+        g1 = [sh for sh in u1_cust if sh["spid"] not in stat_ids1]
+        g2 = [sh for sh in u2_cust if sh["spid"] not in stat_ids2]
+        greedy_pairs = list(zip(g1, g2))
+        gp_ids1 = {a["spid"] for a, _ in greedy_pairs}
+        gp_ids2 = {b["spid"] for _, b in greedy_pairs}
+
         # Static/unmatched shapes fade out/in cleanly
         for sh in s1["shapes"]:
-            if sh["name"] not in matched_tokens:
+            if sh["name"] not in matched_tokens and sh["spid"] not in gp_ids1:
                 if t_raw < 0.5:
                     interp_shapes.append(sh)
         for sh in s2["shapes"]:
-            if sh["name"] not in matched_tokens:
+            if sh["name"] not in matched_tokens and sh["spid"] not in gp_ids2:
                 if t_raw >= 0.5:
                     interp_shapes.append(sh)
+        # Render greedy M-01 monster-morph pairs visibly (bbox/rot lerp)
+        for a, b in greedy_pairs:
+            sh_g = dict(b if t >= 0.5 else a)
+            sh_g["xf"] = {
+                "x": _lerp(a["xf"]["x"], b["xf"]["x"], t),
+                "y": _lerp(a["xf"]["y"], b["xf"]["y"], t),
+                "w": _lerp(a["xf"]["w"], b["xf"]["w"], t),
+                "h": _lerp(a["xf"]["h"], b["xf"]["h"], t),
+                "rot": _lerp(a["xf"]["rot"], b["xf"]["rot"], t),
+                "flipH": b["xf"]["flipH"] if t >= 0.5 else a["xf"]["flipH"],
+                "flipV": b["xf"]["flipV"] if t >= 0.5 else a["xf"]["flipV"],
+            }
+            sh_g["world_M"] = shape_local_to_world_matrix(sh_g["xf"], np.eye(3, dtype=float))
+            interp_shapes.append(sh_g)
         # Matched !!token shapes interpolate smoothly
         for tok in matched_tokens:
             a, b = map1[tok], map2[tok]
@@ -1648,6 +1684,653 @@ def audit_scotch_yoke_120_from_pptx(
     }
 
 
+
+
+# ===========================================================================
+# RUNG 5b — WINDOWS POWERPOINT 16.0 PARITY GATES (BUGS 1–4 LOCKED)
+# ===========================================================================
+def _ease_trapezoid(u: float, accel: float, decel: float) -> float:
+    """ECMA-376 accel/decel normalized progress curve u in [0, 1]."""
+    u = max(0.0, min(1.0, float(u)))
+    a = max(0.0, min(1.0, float(accel)))
+    d = max(0.0, min(1.0 - a, float(decel)))
+    if a <= 1e-9 and d <= 1e-9:
+        return u
+    area = 1.0 - 0.5 * (a + d)
+    if area <= 1e-9:
+        return u
+    if u <= a and a > 1e-9:
+        return (0.5 * u * u / a) / area
+    elif u <= 1.0 - d:
+        return (0.5 * a + (u - a)) / area
+    else:
+        rem = 1.0 - u
+        return 1.0 - (0.5 * rem * rem / d) / area if d > 1e-9 else 1.0
+
+
+def parse_slide_timing_tracks(slide_xml: etree._Element) -> Dict[str, Any]:
+    """
+    Parses ECMA-376 <p:timing> mainSeq into exact click groups, sequential 'after' blocks,
+    and per-spid <p:animRot> time intervals [(click_idx, t0_ms, t1_ms, by_deg, accel, decel)].
+    Also validates PowerPoint 16.0 mandatory schema elements (<p:sldTgt/> and <p:attrName>r</p:attrName>).
+    """
+    timing = slide_xml.find("p:timing", NS)
+    if timing is None:
+        return {
+            "has_timing": False,
+            "missing_sldtgt": False,
+            "missing_attr_r": False,
+            "click_count": 0,
+            "main_seq_effects": 0,
+            "total_duration_ms": 0.0,
+            "rot_intervals": [],
+            "click_groups": [],
+        }
+
+    missing_sldtgt = False
+    missing_attr_r = False
+
+    main_seq = None
+    for seq in timing.findall(".//p:seq", NS):
+        ctn = seq.find("p:cTn", NS)
+        if ctn is not None and ctn.get("nodeType") == "mainSeq":
+            main_seq = seq
+            prev_tgt = seq.find("p:prevCondLst/p:cond/p:tgtEl/p:sldTgt", NS)
+            next_tgt = seq.find("p:nextCondLst/p:cond/p:tgtEl/p:sldTgt", NS)
+            if prev_tgt is None or next_tgt is None:
+                missing_sldtgt = True
+            break
+
+    all_anim_rots = timing.findall(".//p:animRot", NS)
+    for ar in all_anim_rots:
+        attrs = [a.text for a in ar.findall("p:cBhvr/p:attrNameLst/p:attrName", NS)]
+        if "r" not in attrs:
+            missing_attr_r = True
+
+    click_groups = []
+    rot_intervals = []
+    main_seq_effects = 0
+    cursor_ms = 0.0
+
+    if main_seq is not None:
+        m_ctn = main_seq.find("p:cTn", NS)
+        g_pars = m_ctn.findall("p:childTnLst/p:par", NS) if m_ctn is not None else []
+        for ci, gpar in enumerate(g_pars):
+            g_ctn = gpar.find("p:cTn", NS)
+            if g_ctn is None:
+                continue
+            block_pars = g_ctn.findall("p:childTnLst/p:par", NS)
+            group_start_ms = cursor_ms
+            group_end_ms = group_start_ms
+            group_effects = []
+            block_cursor = group_start_ms
+            for bpar in block_pars:
+                b_ctn = bpar.find("p:cTn", NS)
+                if b_ctn is None:
+                    continue
+                b_st = b_ctn.find("p:stCondLst/p:cond", NS)
+                b_delay = 0.0
+                if b_st is not None and b_st.get("delay") not in (None, "indefinite"):
+                    try:
+                        b_delay = float(b_st.get("delay"))
+                    except ValueError:
+                        b_delay = 0.0
+                eff_ctns = []
+                if b_ctn.get("presetClass") is not None or b_ctn.get("nodeType") in ("clickEffect", "withEffect", "afterEffect"):
+                    eff_ctns = [b_ctn]
+                else:
+                    for ep in b_ctn.findall("p:childTnLst/p:par", NS):
+                        ectn = ep.find("p:cTn", NS)
+                        if ectn is not None:
+                            eff_ctns.append(ectn)
+                block_t0 = group_start_ms + b_delay if b_delay > 0 else block_cursor
+                block_max_end = block_t0
+                for ectn in eff_ctns:
+                    main_seq_effects += 1
+                    nt = ectn.get("nodeType", "")
+                    e_st = ectn.find("p:stCondLst/p:cond", NS)
+                    e_delay = 0.0
+                    if e_st is not None and e_st.get("delay") not in (None, "indefinite"):
+                        try:
+                            e_delay = float(e_st.get("delay"))
+                        except ValueError:
+                            e_delay = 0.0
+                    accel = float(ectn.get("accel", "0")) / 100000.0
+                    decel = float(ectn.get("decel", "0")) / 100000.0
+                    for ar in ectn.findall(".//p:animRot", NS):
+                        by_deg = float(ar.get("by", "0")) / 60000.0
+                        c_bhvr = ar.find("p:cBhvr", NS)
+                        bh_ctn = c_bhvr.find("p:cTn", NS) if c_bhvr is not None else None
+                        dur_str = bh_ctn.get("dur", "1000") if bh_ctn is not None else "1000"
+                        dur_ms = 1000.0 if dur_str == "indefinite" else float(dur_str)
+                        sp_tgt = c_bhvr.find("p:tgtEl/p:spTgt", NS) if c_bhvr is not None else None
+                        spid = sp_tgt.get("spid", "") if sp_tgt is not None else ""
+                        t0 = block_t0 + e_delay
+                        t1 = t0 + dur_ms
+                        block_max_end = max(block_max_end, t1)
+                        rec = {
+                            "click_idx": ci,
+                            "spid": spid,
+                            "node_type": nt,
+                            "t0_ms": round(t0, 2),
+                            "t1_ms": round(t1, 2),
+                            "dur_ms": round(dur_ms, 2),
+                            "by_deg": round(by_deg, 4),
+                            "accel": round(accel, 4),
+                            "decel": round(decel, 4),
+                        }
+                        rot_intervals.append(rec)
+                        group_effects.append(rec)
+                block_cursor = max(block_cursor, block_max_end)
+                group_end_ms = max(group_end_ms, block_max_end)
+            cursor_ms = group_end_ms
+            click_groups.append({
+                "click_idx": ci,
+                "t0_ms": round(group_start_ms, 2),
+                "t1_ms": round(group_end_ms, 2),
+                "rot_effects": group_effects,
+            })
+
+    return {
+        "has_timing": True,
+        "missing_sldtgt": missing_sldtgt,
+        "missing_attr_r": missing_attr_r,
+        "click_count": len(click_groups),
+        "main_seq_effects": main_seq_effects,
+        "total_duration_ms": round(cursor_ms, 2),
+        "rot_intervals": rot_intervals,
+        "click_groups": click_groups,
+    }
+
+
+def _eval_spid_rot_at_t(rot_intervals: List[Dict[str, Any]], spid: str, t_ms: float) -> float:
+    """Cumulative rotation (deg) for spid at time t_ms across all <p:animRot> intervals."""
+    total = 0.0
+    for iv in rot_intervals:
+        if iv["spid"] != spid:
+            continue
+        t0, t1 = iv["t0_ms"], iv["t1_ms"]
+        if t_ms <= t0:
+            continue
+        elif t_ms >= t1 or t1 <= t0:
+            total += iv["by_deg"]
+        else:
+            u = (t_ms - t0) / (t1 - t0)
+            total += iv["by_deg"] * _ease_trapezoid(u, iv["accel"], iv["decel"])
+    return total
+
+
+def audit_rung5b_timing_and_kinematics(slides: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    Rung-5b Bug 1 Gate:
+    - Enforces ECMA-376 <p:sldTgt/> and <p:attrName>r</p:attrName>
+    - Audits synchronized click/with grouping & 120-step Shapely collision along the ACTUAL
+      interpolated <p:timing> timeline t in [0, total_duration_ms] for every animated mechanical slide.
+    """
+    missing_sldtgt_slides = []
+    missing_attr_r_slides = []
+    desync_issues = []
+    kinematics_slides = []
+    total_clicks = 0
+    total_main_seq_effects = 0
+
+    for sl in slides:
+        tr = parse_slide_timing_tracks(sl["xml"])
+        if not tr["has_timing"]:
+            continue
+        s_idx = sl["index"]
+        if tr["missing_sldtgt"]:
+            missing_sldtgt_slides.append(s_idx)
+        if tr["missing_attr_r"]:
+            missing_attr_r_slides.append(s_idx)
+        total_clicks += tr["click_count"]
+        total_main_seq_effects += tr["main_seq_effects"]
+
+        if not tr["rot_intervals"] or tr["total_duration_ms"] <= 0:
+            continue
+
+        anim_spids = set(iv["spid"] for iv in tr["rot_intervals"])
+
+        # Check Geneva assembly on this slide
+        w_poly, w_sh = _extract_named_polygon_from_slide(sl, "!!geneva_wheel")
+        p_poly, p_sh = _extract_named_polygon_from_slide(sl, "!!drive_pin")
+        c_poly, c_sh = _extract_named_polygon_from_slide(sl, "!!locking_cam_disc")
+        cr_poly, cr_sh = _extract_named_polygon_from_slide(sl, "!!drive_crank")
+
+        if w_poly is not None and p_poly is not None and c_poly is not None and (
+            p_sh["spid"] in anim_spids or c_sh["spid"] in anim_spids or (cr_sh and cr_sh["spid"] in anim_spids)
+        ):
+            wc = (w_sh["xf"]["x"] + w_sh["xf"]["w"] / 2.0, w_sh["xf"]["y"] + w_sh["xf"]["h"] / 2.0)
+            oc = (c_sh["xf"]["x"] + c_sh["xf"]["w"] / 2.0, c_sh["xf"]["y"] + c_sh["xf"]["h"] / 2.0)
+            T = tr["total_duration_ms"]
+            max_ov_pin = 0.0
+            max_ov_cam = 0.0
+            max_crank_desync_deg = 0.0
+            for t_ms in np.linspace(0.0, T, 121):
+                ang_p = _eval_spid_rot_at_t(tr["rot_intervals"], p_sh["spid"], float(t_ms))
+                ang_c = _eval_spid_rot_at_t(tr["rot_intervals"], c_sh["spid"], float(t_ms))
+                ang_cr = _eval_spid_rot_at_t(tr["rot_intervals"], cr_sh["spid"], float(t_ms)) if cr_sh else ang_c
+                ang_w = _eval_spid_rot_at_t(tr["rot_intervals"], w_sh["spid"], float(t_ms))
+                max_crank_desync_deg = max(max_crank_desync_deg, abs(ang_p - ang_c), abs(ang_c - ang_cr))
+                p_rot = shp_rotate(p_poly, ang_p, origin=oc, use_radians=False)
+                c_rot = shp_rotate(c_poly, ang_c, origin=oc, use_radians=False)
+                w_rot = shp_rotate(w_poly, ang_w, origin=wc, use_radians=False)
+                ov_p = p_rot.intersection(w_rot).area / max(p_poly.area, 1e-9) * 100.0
+                ov_c = c_rot.intersection(w_rot).area / max(c_poly.area, 1e-9) * 100.0
+                max_ov_pin = max(max_ov_pin, ov_p)
+                max_ov_cam = max(max_ov_cam, ov_c)
+            if max_crank_desync_deg > 0.05:
+                desync_issues.append(f"Slide {s_idx} Geneva crank/cam/pin desync {max_crank_desync_deg:.2f} deg")
+            passed = (max_ov_pin <= 0.01) and (max_ov_cam <= 0.01) and (max_crank_desync_deg <= 0.05)
+            kinematics_slides.append({
+                "slide": s_idx,
+                "mechanism": "Geneva_Timing",
+                "clicks": tr["click_count"],
+                "effects": tr["main_seq_effects"],
+                "total_dur_ms": T,
+                "max_pin_overlap_pct": round(max_ov_pin, 6),
+                "max_cam_overlap_pct": round(max_ov_cam, 6),
+                "max_crank_desync_deg": round(max_crank_desync_deg, 4),
+                "passed": passed,
+            })
+
+        # Check Involute Gears on this slide
+        g1_poly, g1_sh = _extract_named_polygon_from_slide(sl, "!!gear_pinion")
+        g2_poly, g2_sh = _extract_named_polygon_from_slide(sl, "!!gear_wheel")
+        if g1_poly is not None and g2_poly is not None and (
+            g1_sh["spid"] in anim_spids or g2_sh["spid"] in anim_spids
+        ):
+            c1 = (g1_sh["xf"]["x"] + g1_sh["xf"]["w"] / 2.0, g1_sh["xf"]["y"] + g1_sh["xf"]["h"] / 2.0)
+            c2 = (g2_sh["xf"]["x"] + g2_sh["xf"]["w"] / 2.0, g2_sh["xf"]["y"] + g2_sh["xf"]["h"] / 2.0)
+            T = tr["total_duration_ms"]
+            ivs1 = [iv for iv in tr["rot_intervals"] if iv["spid"] == g1_sh["spid"]]
+            ivs2 = [iv for iv in tr["rot_intervals"] if iv["spid"] == g2_sh["spid"]]
+            if not ivs1 or not ivs2 or ivs1[0]["click_idx"] != ivs2[0]["click_idx"] or abs(ivs1[0]["t0_ms"] - ivs2[0]["t0_ms"]) > 1.0 or abs(ivs1[0]["t1_ms"] - ivs2[0]["t1_ms"]) > 1.0:
+                desync_issues.append(f"Slide {s_idx} Gears pinion/wheel trigger desync (not same click + with)")
+            max_ov = 0.0
+            min_gap = 999.0
+            for t_ms in np.linspace(0.0, T, 121):
+                a1 = _eval_spid_rot_at_t(tr["rot_intervals"], g1_sh["spid"], float(t_ms))
+                a2 = _eval_spid_rot_at_t(tr["rot_intervals"], g2_sh["spid"], float(t_ms))
+                r1 = shp_rotate(g1_poly, a1, origin=c1, use_radians=False)
+                r2 = shp_rotate(g2_poly, a2, origin=c2, use_radians=False)
+                ov = r1.intersection(r2).area / max(min(g1_poly.area, g2_poly.area), 1e-9) * 100.0
+                max_ov = max(max_ov, ov)
+                min_gap = min(min_gap, r1.distance(r2))
+            passed = (max_ov <= 0.01) and (len([d for d in desync_issues if f"Slide {s_idx} Gears" in d]) == 0)
+            kinematics_slides.append({
+                "slide": s_idx,
+                "mechanism": "Involute_Gears_Timing",
+                "clicks": tr["click_count"],
+                "effects": tr["main_seq_effects"],
+                "total_dur_ms": T,
+                "max_tooth_overlap_pct": round(max_ov, 6),
+                "min_gap_pt": round(min_gap, 4),
+                "passed": passed,
+            })
+
+    timing_schema_veto = (len(missing_sldtgt_slides) > 0) or (len(missing_attr_r_slides) > 0)
+    timing_kinematics_veto = (len(desync_issues) > 0) or any(not k["passed"] for k in kinematics_slides)
+    return {
+        "missing_sldtgt_slides": missing_sldtgt_slides,
+        "missing_attr_r_slides": missing_attr_r_slides,
+        "timing_schema_veto": timing_schema_veto,
+        "desync_issues": desync_issues,
+        "kinematics_slides": kinematics_slides,
+        "timing_kinematics_veto": timing_kinematics_veto,
+        "total_clicks": total_clicks,
+        "total_main_seq_effects": total_main_seq_effects,
+    }
+
+
+def _same_stationary_custgeom(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
+    if a["cmd_sig"] != b["cmd_sig"]:
+        return False
+    if abs(a["xf"]["rot"] - b["xf"]["rot"]) > 0.2:
+        return False
+    for va, vb in zip(a["bbox_pt"], b["bbox_pt"]):
+        if abs(va - vb) > 1.5:
+            return False
+    return True
+
+
+def audit_rung5b_morph_m01(slides: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    Rung-5b Bug 2 Gate (T074 M-01 Greedy Morph Pairing Audit):
+    On every slide boundary with p159:morph, every <a:custGeom> on Slide k and Slide k+1
+    must either:
+      (1) Match a 1-to-1 !!token pair with identical <a:pathLst> cmd_sig, OR
+      (2) Have an exact stationary twin (same cmd_sig, bbox within 1.5 pt, rot within 0.2 deg).
+    Any unpaired <a:custGeom> triggers MORPH_UNPAIRED_CUSTGEOM_VETO.
+    """
+    transitions = []
+    unpaired_total = 0
+    topology_mismatches = []
+
+    for idx in range(1, len(slides)):
+        prev = slides[idx - 1]
+        cur = slides[idx]
+        if not cur["has_morph"]:
+            continue
+
+        c1 = [sh for sh in prev["shapes"] if sh["geom_kind"] == "custGeom"]
+        c2 = [sh for sh in cur["shapes"] if sh["geom_kind"] == "custGeom"]
+        m1 = {sh["name"]: sh for sh in c1 if sh["name"].startswith("!!")}
+        m2 = {sh["name"]: sh for sh in c2 if sh["name"].startswith("!!")}
+        matched_toks = sorted(set(m1.keys()) & set(m2.keys()))
+
+        used1 = set()
+        used2 = set()
+        for tok in matched_toks:
+            a, b = m1[tok], m2[tok]
+            used1.add(a["spid"])
+            used2.add(b["spid"])
+            if a["cmd_sig"] != b["cmd_sig"]:
+                topology_mismatches.append({
+                    "slides": f"{prev['index']}->{cur['index']}",
+                    "token": tok,
+                    "len_from": len(a["cmd_sig"]),
+                    "len_to": len(b["cmd_sig"]),
+                })
+
+        rem1 = [sh for sh in c1 if sh["spid"] not in used1]
+        rem2 = [sh for sh in c2 if sh["spid"] not in used2]
+
+        matched_stat2 = set()
+        unpaired1 = []
+        for a in rem1:
+            found_j = None
+            for j, b in enumerate(rem2):
+                if j not in matched_stat2 and _same_stationary_custgeom(a, b):
+                    found_j = j
+                    break
+            if found_j is not None:
+                matched_stat2.add(found_j)
+            else:
+                unpaired1.append(a["name"])
+        unpaired2 = [b["name"] for j, b in enumerate(rem2) if j not in matched_stat2]
+
+        n_unpaired = len(unpaired1) + len(unpaired2)
+        unpaired_total += n_unpaired
+        transitions.append({
+            "slides": f"{prev['index']}->{cur['index']}",
+            "matched_bang_custgeom": len(matched_toks),
+            "stationary_twins": len(matched_stat2),
+            "unpaired_from": unpaired1[:8],
+            "unpaired_to": unpaired2[:8],
+            "unpaired_count": n_unpaired,
+            "veto": (n_unpaired > 0),
+        })
+
+    return {
+        "morph_transitions": transitions,
+        "unpaired_custgeom_on_morph": unpaired_total,
+        "topology_mismatches": topology_mismatches,
+        "morph_unpaired_custgeom_veto": (unpaired_total > 0) or (len(topology_mismatches) > 0),
+    }
+
+
+def audit_rung5b_glance_and_inventory(slides: List[Dict[str, Any]], sw_pt: float, sh_pt: float) -> Dict[str, Any]:
+    """
+    Rung-5b Bug 3 Gate (Exact pptx_tools.py glance & inventory parity):
+    - floor = 12.0 pt, micro = 10.0 pt (on 540 pt height)
+    - micro_hits: any non-footer text shape with >= 12 chars and any run < 10.0 pt -> FAIL
+    - tiny / chars > 0.20 on any slide (excluding footer top > 0.92*H and recurring header slots) -> FAIL
+    - Guide 4 font-size count: <= 6 distinct font sizes across the deck
+    - _slots / usual consistency (4% tol = 38.4 x 21.6 pt): content slides 2..N-1 must not miss usual header slots
+    """
+    floor_pt = 12.0 * sh_pt / 540.0
+    micro_pt = 10.0 * sh_pt / 540.0
+    tol_x, tol_y = 0.04 * sw_pt, 0.04 * sh_pt
+    n_slides = len(slides)
+
+    groups = []
+    for sl in slides:
+        for sh in sl["shapes"]:
+            x0, y0, x1, y1 = sh["bbox_pt"]
+            box = (x0, y0, x1 - x0, y1 - y0)
+            has_txt = bool(sh.get("text") and sh["text"]["full_text"].strip())
+            kind = sh["tag"] + ":" + (sh["prst"] or sh["geom_kind"] or "")
+            for g in groups:
+                if g[1] == kind and all(abs(a - b) <= (tol_x if j % 2 == 0 else tol_y) for j, (a, b) in enumerate(zip(g[0], box))):
+                    g[2].append((sl["index"], sh["spid"]))
+                    break
+            else:
+                lbl = sh["name"] if (has_txt or sh["tag"] == "pic") else None
+                groups.append([box, kind, [(sl["index"], sh["spid"])], lbl])
+
+    need = max(3, 0.3 * n_slides)
+    slot_keys = {k for _, _, members, _ in groups if len({m[0] for m in members}) >= need for k in members}
+    usual = [
+        (lbl, box, {m[0] for m in members})
+        for box, _, members, lbl in groups
+        if lbl and len({m[0] for m in members}) >= 0.7 * n_slides
+    ]
+
+    distinct_sizes = set()
+    tiny_text_slides = []
+    missing_slot_slides = []
+    per_slide = []
+
+    for sl in slides:
+        s_idx = sl["index"]
+        chars = 0
+        tiny = 0
+        micro_hits = []
+        min_pt_slide = 999.0
+
+        for sh in sl["shapes"]:
+            tx = sh.get("text")
+            if not tx or not tx["full_text"].strip():
+                continue
+            x0, y0, x1, y1 = sh["bbox_pt"]
+            for p in tx["paras"]:
+                for r in p["runs"]:
+                    if r["text"].strip():
+                        distinct_sizes.add(round(r["sz_pt"], 2))
+                        min_pt_slide = min(min_pt_slide, r["sz_pt"])
+
+            is_footer = y0 > 0.92 * sh_pt
+            in_slot = (s_idx, sh["spid"]) in slot_keys
+
+            shape_chars = 0
+            shape_min = 999.0
+            for p in tx["paras"]:
+                for r in p["runs"]:
+                    cnt = len(r["text"].strip())
+                    if cnt == 0:
+                        continue
+                    shape_chars += cnt
+                    shape_min = min(shape_min, r["sz_pt"])
+                    if (not is_footer) and (not in_slot):
+                        chars += cnt
+                        if r["sz_pt"] < floor_pt:
+                            tiny += cnt
+            if (not is_footer) and shape_chars >= 12 and shape_min < micro_pt:
+                micro_hits.append({
+                    "name": sh["name"],
+                    "min_pt": round(shape_min, 2),
+                    "chars": shape_chars,
+                    "sample": tx["full_text"][:32],
+                })
+
+        tiny_ratio = (tiny / chars) if chars > 0 else 0.0
+        slide_tiny_fail = (tiny_ratio > 0.20) or (len(micro_hits) > 0)
+        if slide_tiny_fail:
+            tiny_text_slides.append({
+                "slide": s_idx,
+                "tiny_pct": round(tiny_ratio * 100.0, 1),
+                "micro_hits_count": len(micro_hits),
+                "micro_hits_sample": micro_hits[:4],
+                "smallest_pt": round(min_pt_slide, 2) if min_pt_slide < 999 else None,
+            })
+
+        missing_here = []
+        if s_idx not in (1, n_slides):
+            for lbl, box, on_slides in usual:
+                if s_idx not in on_slides:
+                    missing_here.append(lbl)
+            if missing_here:
+                missing_slot_slides.append({"slide": s_idx, "missing": missing_here})
+
+        per_slide.append({
+            "slide": s_idx,
+            "chars_non_slot": chars,
+            "tiny_pct": round(tiny_ratio * 100.0, 1),
+            "micro_hits": len(micro_hits),
+            "missing_slots": missing_here,
+        })
+
+    sorted_sizes = sorted(distinct_sizes)
+    return {
+        "floor_pt": round(floor_pt, 2),
+        "micro_pt": round(micro_pt, 2),
+        "distinct_font_sizes_count": len(sorted_sizes),
+        "distinct_font_sizes": sorted_sizes,
+        "font_size_sprawl_veto": len(sorted_sizes) > 6,
+        "tiny_text_slides_count": len(tiny_text_slides),
+        "tiny_text_slides": tiny_text_slides,
+        "glance_tiny_text_veto": len(tiny_text_slides) > 0,
+        "missing_slot_slides_count": len(missing_slot_slides),
+        "missing_slot_slides": missing_slot_slides,
+        "glance_missing_slot_veto": len(missing_slot_slides) > 0,
+        "per_slide": per_slide,
+    }
+
+
+def audit_rung5b_raster_contrast(
+    slides: List[Dict[str, Any]], sw_pt: float, sh_pt: float, media_bytes: Dict[str, bytes], dpi: int = 96
+) -> Dict[str, Any]:
+    """
+    Rung-5b Bug 4 Gate (True Skia-Raster Background WCAG Contrast + BUSY Spread <= 28):
+    Renders each slide's exact background-only graphics (all <a:custGeom>, gradients, bars, cards,
+    without text) and samples pixels behind every textbox to compute true WCAG contrast >= 4.5:1
+    and luminance spread (P90 - P10) <= 28 (matching pptx_tools.py _behind / BUSY=28).
+    """
+    scale = dpi / PT_PER_INCH
+    contrast_violations = []
+    busy_bg_violations = []
+
+    for sl in slides:
+        bg_rgba = render_slide_to_rgba(sw_pt, sh_pt, sl["bg"], sl["shapes"], media_bytes, dpi=dpi, draw_text=False)
+        H_img, W_img = bg_rgba.shape[:2]
+
+        for sh in sl["shapes"]:
+            tx = sh.get("text")
+            if not tx or not tx["full_text"].strip():
+                continue
+            x0, y0, x1, y1 = sh["bbox_pt"]
+            lx = max(0, int(round((x0 + min(tx["lIns_pt"], (x1 - x0) * 0.25)) * scale)))
+            rx = min(W_img, int(round((x1 - min(tx["rIns_pt"], (x1 - x0) * 0.25)) * scale)))
+            ty = max(0, int(round((y0 + min(tx["tIns_pt"], (y1 - y0) * 0.25)) * scale)))
+            by = min(H_img, int(round((y1 - min(tx["bIns_pt"], (y1 - y0) * 0.25)) * scale)))
+            if rx - lx < 3 or by - ty < 3:
+                continue
+            crop = bg_rgba[ty:by, lx:rx, :3].reshape(-1, 3)
+            if crop.shape[0] == 0:
+                continue
+            if crop.shape[0] > 600:
+                step = max(1, crop.shape[0] // 600)
+                crop = crop[::step]
+            med_rgb = tuple(int(round(float(np.median(crop[:, c])))) for c in range(3))
+            luma = 0.299 * crop[:, 0] + 0.587 * crop[:, 1] + 0.114 * crop[:, 2]
+            spread = float(np.percentile(luma, 90) - np.percentile(luma, 10))
+
+            worst_cr = 999.0
+            worst_txt = ""
+            worst_ink = (0, 0, 0)
+            for p in tx["paras"]:
+                for r in p["runs"]:
+                    if not r["text"].strip():
+                        continue
+                    ink_rgb = blend_rgba(r["rgba"], med_rgb)
+                    cr = wcag_contrast_ratio(ink_rgb, med_rgb)
+                    if cr < worst_cr:
+                        worst_cr = cr
+                        worst_txt = r["text"][:32]
+                        worst_ink = ink_rgb
+
+            if worst_cr < 4.5:
+                contrast_violations.append({
+                    "slide": sl["index"],
+                    "name": sh["name"],
+                    "text": worst_txt,
+                    "ink_hex": "%02X%02X%02X" % worst_ink,
+                    "bg_hex": "%02X%02X%02X" % med_rgb,
+                    "contrast": round(worst_cr, 2),
+                })
+            if sh["fill"]["kind"] == "none" and spread > 28.0:
+                busy_bg_violations.append({
+                    "slide": sl["index"],
+                    "name": sh["name"],
+                    "text": tx["full_text"][:32],
+                    "spread": round(spread, 1),
+                })
+
+    return {
+        "raster_contrast_lt_4_5_count": len(contrast_violations),
+        "raster_contrast_violations": contrast_violations[:15],
+        "raster_contrast_veto": len(contrast_violations) > 0,
+        "raster_busy_bg_count": len(busy_bg_violations),
+        "raster_busy_bg_violations": busy_bg_violations[:15],
+        "raster_busy_bg_veto": len(busy_bg_violations) > 0,
+    }
+
+
+def render_timing_filmstrip_v2(pptx_path: Path, slide_idx: int, out_png: Path, dpi: int = 120) -> Dict[str, Any]:
+    """
+    Rung-5b 5-timestep Skia filmstrip (0%, 25%, 50%, 75%, 100%) using EXACT parsed <p:timing>
+    multi-beat click/with/after intervals (matching PowerPoint 16.0 playback!).
+    """
+    sw_pt, sh_pt, slides, media_bytes = _load_pptx_slides(pptx_path)
+    sl = slides[slide_idx - 1]
+    tr = parse_slide_timing_tracks(sl["xml"])
+    T = max(1.0, tr["total_duration_ms"])
+    anim_spids = set(iv["spid"] for iv in tr["rot_intervals"])
+
+    ts = [0.0, 0.25, 0.50, 0.75, 1.0]
+    frames = []
+    for tr_frac in ts:
+        t_ms = tr_frac * T
+        step_shapes = []
+        for sh in sl["shapes"]:
+            if sh["spid"] in anim_spids:
+                sh2 = dict(sh)
+                sh2["xf"] = dict(sh["xf"])
+                sh2["xf"]["rot"] = sh["xf"]["rot"] + _eval_spid_rot_at_t(tr["rot_intervals"], sh["spid"], t_ms)
+                sh2["world_M"] = shape_local_to_world_matrix(sh2["xf"], np.eye(3, dtype=float))
+                step_shapes.append(sh2)
+            else:
+                step_shapes.append(sh)
+        arr = render_slide_to_rgba(sw_pt, sh_pt, sl["bg"], step_shapes, media_bytes, dpi=dpi)
+        frames.append((tr_frac, skia.Image.fromarray(arr, colorType=skia.kRGBA_8888_ColorType)))
+
+    fw, fh = frames[0][1].width(), frames[0][1].height()
+    pad, hdr = 16, 32
+    W = len(frames) * fw + (len(frames) + 1) * pad
+    H = fh + 2 * pad + hdr
+    surf = skia.Surface(W, H)
+    cv = surf.getCanvas()
+    cv.clear(skia.Color(20, 26, 34, 255))
+    tf = get_skia_typeface("Liberation Mono", bold=True)
+    fnt = skia.Font(tf, 15)
+    tp = skia.Paint(AntiAlias=True, Color=skia.Color(235, 240, 246, 255))
+    for i, (tr_f, im) in enumerate(frames):
+        x = pad + i * (fw + pad)
+        cv.drawString(f"Slide {slide_idx} timing t={int(round(tr_f*100))}% ({tr_f*T/1000:.2f}s)", x + 6, pad + 20, fnt, tp)
+        cv.drawImage(im, x, pad + hdr)
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    surf.makeImageSnapshot().save(str(out_png), skia.kPNG)
+    return {
+        "filmstrip_png": str(out_png),
+        "clicks": tr["click_count"],
+        "effects": tr["main_seq_effects"],
+        "total_dur_ms": tr["total_duration_ms"],
+        "missing_sldtgt": tr["missing_sldtgt"],
+        "missing_attr_r": tr["missing_attr_r"],
+    }
+
+
 # ---------------------------------------------------------------------------
 # FULL DECK EVALUATION ENTRYPOINT (SEPARATE DIMENSIONS — NO FAKE SINGLE SCORE)
 # ---------------------------------------------------------------------------
@@ -1686,6 +2369,21 @@ def evaluate_deck_full(
         except Exception as exc:
             truth_audit = {"status": "ERROR", "error": str(exc)}
 
+    r5b_timing = audit_rung5b_timing_and_kinematics(slides)
+    r5b_morph = audit_rung5b_morph_m01(slides)
+    r5b_glance = audit_rung5b_glance_and_inventory(slides, sw_pt, sh_pt)
+    r5b_contrast = audit_rung5b_raster_contrast(slides, sw_pt, sh_pt, media_bytes, dpi=96)
+    all_rung5b_passed = (
+        (not r5b_timing["timing_schema_veto"])
+        and (not r5b_timing["timing_kinematics_veto"])
+        and (not r5b_morph["morph_unpaired_custgeom_veto"])
+        and (not r5b_glance["glance_tiny_text_veto"])
+        and (not r5b_glance["glance_missing_slot_veto"])
+        and (not r5b_glance["font_size_sprawl_veto"])
+        and (not r5b_contrast["raster_contrast_veto"])
+        and (not r5b_contrast["raster_busy_bg_veto"])
+    )
+
     return {
         "pptx": str(pptx_path),
         "file_bytes": pptx_path.stat().st_size,
@@ -1695,6 +2393,13 @@ def evaluate_deck_full(
         "layout_vn_overflow": layout_audit,
         "timing_and_morph": timing_audit,
         "vector_and_craft": craft_audit,
+        "rung5b_ppt16_gates": {
+            "timing_and_kinematics": r5b_timing,
+            "morph_m01": r5b_morph,
+            "glance_and_inventory": r5b_glance,
+            "raster_contrast": r5b_contrast,
+            "all_rung5b_passed": all_rung5b_passed,
+        },
         "skia_renders": render_info,
     }
 

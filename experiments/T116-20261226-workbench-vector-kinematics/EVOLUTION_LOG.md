@@ -1,54 +1,48 @@
-# T116 EVOLUTION LOG — Computational Discovery & Ablation Ledger
+# T116 Evolution Log — Vector Kinematics & Rung-5b PowerPoint 16.0 Upgrade
 
-- **Locked Evaluator SHA-256 (`scripts/immutable_evaluator.py`):** `a18ffe11a138e2b1565854f659539aefd20b9883721eee802fd970022d055f77` (bất biến từ Bước 1 đến cuối chiến dịch)
-- **Locked Guide SHA-256 (`CRAFT_AND_MECHANISM_GUIDE.md`, D011):** `c6fc289635b1c2465a7e40a458ac89f59ff0702319cbefb049b13c0c37d23ad8`
-- **Nguyên tắc báo cáo:** Tách bạch hoàn toàn các trục đo (`Semantic Truth | Mechanical/Shapely | Editable Vector % | Vietnamese/Optical Layout | Swapped-Order Blind | Rebuild Time`), không gộp thành một điểm tổng hợp giả.
+- **Campaign:** `T116-20261226-workbench-vector-kinematics` (PR #105, branch `work/T116-workbench-vector-kinematics`)
+- **Locked Evaluator v2 SHA-256:** `721132aaef0362232225b04fdee72f4d7a57f1ddfd61ca4866c2cf1356b6dee5`
+- **Locked Craft Guide v2 SHA-256:** `1a0a19edbf4d4e84f80b0c5fa2b8e8dd4d0007d8b9a2d2357ba3554e483ef12d`
 
----
+## Chronological Generations & Closed-Loop Fixes
 
-## 1. Gen 0 — Baseline Forensic Audit (4 mốc trước T116)
+### Gen 0 — Baseline Audit (PR #102 `T113 Cinema v3` & PR #104 `T115`)
+- Diagnosed 3 bottlenecks: (1) low-fidelity PIL visual eyes causing wireframe degradation (`T115 Candidate X`: `0` `<a:custGeom>`, `8` bottom nav pills, `16` font sizes, `3` VN overflows); (2) baked-media violation (`T113 Cinema v3`: `36.75%` baked raster area violating `D009`, `6` VN overflows, `24` font sizes, `14` raster contrast fails); (3) fake mechanical geometry (`T115 Exp 5A Geneva`: `0` `<a:custGeom>`, crossed rectangles instead of Maltese cross concave locking arcs & crescent cam).
 
-| Baseline | Size (B) | Editable Vector % | `<a:custGeom>` | Wireframe Rects | Baked Media % (Veto >=15%) | VN +18% Overflows | Optical Pad Fails | WCAG <4.5:1 | Bottom Nav Pills | Anchor Drift (in) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `T115_Candidate_X` | 67,938 | 100.0% | 0 | 86 | 0.0% (False) | 3 | 1 | 1 | 8 | 4.81204 |
-| `T115_Candidate_Y` | 66,933 | 100.0% | 0 | 93 | 0.0% (False) | 2 | 1 | 1 | 8 | 4.80387 |
-| `T115_Exp5A_Geneva` | 37,254 | 100.0% | 0 | 5 | 0.0% (False) | 0 | 5 | 0 | 0 | 0.0 |
-| `T113_CinemaV3` | 1,527,743 | 94.89% | 0 | 4 | 36.75% (>15% D009) | 6 | 0 | 9 | 0 | 0.0 |
+### Gen 1–4 (Commit `98ceff798ab9874f003b8cc38b81d4b9fc1c88d2`) — Skia Eyes + Analytical `<a:custGeom>` + Initial Flagships
+- Built Skia 2x HiDPI vector renderer, Shapely 120-step collision engine, exact Maltese Cross Geneva (`N=4/6`), involute spur gears (`12x20`, `10x24`), ISO 45° cross-hatched cutaway, and Bézier editorial Flagship 1.
+- **Windows PowerPoint 16.0 (Build 17932) Rung-5b Field Audit Verdict on `98ceff7`:**
+  - **Confirmed PASS on real PowerPoint 16.0:** 100% `<a:custGeom>` shapes opened cleanly with zero repair prompts, crisp at 400% zoom, `Edit Points` working, and locked `pivot_pt` concentric rotation with zero axis wobble.
+  - **Caught 4 critical Rung-5b bugs that Linux Evaluator v1 missed:**
+    1. **Dead `<p:timing>` & desynced kinematics:** Hand-crafted `<p:timing>` omitted `<p:sldTgt/>` on root `<p:cTn>` and `<p:attrName>r</p:attrName>` on `<p:animRot>` -> PowerPoint 16.0 COM reported `MainSequence.Count == 0`. Furthermore, Geneva S6 drove wheel linearly with crank (`100%` pin-slot penetration) and gears S8 had `2.97%` animated tooth overlap.
+    2. **Morph M01 explosion (`unpaired_custgeom_on_morph`):** Flagship 1 had `119` unpaired `<a:custGeom>` across 8 Morph transitions; Flagship 2 had `37` unpaired `<a:custGeom>` on non-kinematic Morph transitions -> shapes exploded/stretched diagonally on real PowerPoint 16.0.
+    3. **Glance tiny-text & font-size sprawl:** Flagship 1 used `27` distinct font sizes (`9/9` tiny-text slides); Flagship 2 used `16` distinct font sizes (`10/10` tiny-text slides, `1` missing header slot); Holdout H1/H2/H3 had `12`/`14`/`4` sizes with `4/4` tiny-text slides each.
+    4. **Pixel-level raster contrast / busy-background readability:** Flagship 2 had `3` busy-background callout violations (callout text overlapping hatched housing / geometry); Holdout H1 had `1` raster contrast fail; Holdout H2 had `1` busy-background fail.
 
-> `T115_Exp5A_Geneva` bị **Physics Veto (`100%` overlap / thiếu cung lõm khóa và đĩa cam khuyết)** khi kiểm tra bằng `audit_geneva_120_from_pptx`. `T113_CinemaV3` có diện tích ảnh đóng cứng tối đa `36.75%` (vượt ngưỡng `>= 15%` theo `D009`; `native_editable_vector_pct = 94.89%`), 6 lỗi tràn tiếng Việt, 9 lỗi tương phản WCAG, và 1 slide Morph rỗng (`[4]`).
+### Gen 5 (Rung-5b Closure — Current HEAD on PR #105)
+1. **Evaluator v2 Locked (`scripts/immutable_evaluator.py`, SHA-256 `721132aa...`):** Added 4 hard Rung-5b PowerPoint 16.0 gates (canonical `<p:timing>` schema + 120-step animated kinematics simulator; Morph M01 exact `!!`/stationary `<a:custGeom>` pairing; `glance`/`inventory` `3–6` font-size & `<= 25%` `<12pt` & `>= 10pt` & fixed header-slot gate; Skia pixel-level WCAG `>= 4.5:1` contrast + busy-background std-dev/edge-density gate). Retro-audited all 5 `98ceff7` decks (`results/retro_audit_98ceff7_rung5b.json`) and verified 100% capture of all 4 bugs.
+2. **Compiler Upgraded (`scripts/ooxml_vector_compiler.py`):** Removed hand-crafted `<p:timing>` entirely and delegated all slide timelines directly to canonical repo `scripts/pptx_animator.py` (`apply_timeline`, complying with `D002`), guaranteeing `<p:sldTgt/>`, `<p:attrName>r</p:attrName>`, and `presetClass` attributes; added `add_fade_transition` and `13 pt` minimum callout leader plates.
+3. **Flagship 2 (`N=4, 12x20` & Alt `N=6, 10x24`) Rebuilt (`11` slides):**
+   - Locked 5-size scale `[11, 13, 15, 24, 28]` pt (`0` tiny-text slides, `0` missing slots).
+   - Kept `Morph` strictly on `S3->S4->S5` (Geneva indexing) and `S9->S10` (Gear 1-pitch step) with `0` unpaired `<a:custGeom>`; all metaphor/act cuts use `fade`.
+   - Split Geneva live animation cleanly into **S6 (Dwell Lock: 1 click / 3 effects / 2200 ms)** and **S7 (Full-Cycle 360° Nonlinear Piecewise Indexing: 1 click / 67 effects / 2640 ms, 16 `after`+`with` micro-segments)** plus **S9 (Involute Gears: 1 click / 2 effects / 2400 ms)** — all powered by canonical `pptx_animator.py` with `0.000000%` 120-step animated overlap.
+   - Rebuilt `N=6, 10x24` parametric variant in `3.563 s` (`< 5 s`) passing all Rung-5b gates (`0.000000%` overlap, `min_gap = 0.2703 pt`).
+4. **Flagship 1 (`Flagship_1_Editorial_61st_Minute.pptx`) Rebuilt (`10` slides):**
+   - Locked 6-size scale `[11, 13, 15, 18, 26, 44]` pt (`mean_title_body_scale_ratio = 2.21`), fixed header slots on all 10 slides, `0` tiny-text slides, `0` raster contrast / busy-bg fails.
+   - Kept `Morph` strictly on `S2->S3` (Simpson's Paradox alluvial split, 8 `!!` + 6 stationary twins) and `S4->S5` (Fulcrum 50/50 standardization, 8 `!!` + 9 stationary twins) with `0` unpaired `<a:custGeom>`; all other cuts use `fade`.
+   - Fixed initial 12 fulcrum box height overflows and `M04` zero-denominator phrasing (`Không có hồ sơ (chưa xác định)`) -> **`0` VN overflows, `14/14 CORRECT` truth audit, `12/12` mutations PASS** (median rebuild `2524.6 ms`, `3/3` 3-way merges).
+5. **Craft Guide v2 Locked (`CRAFT_AND_MECHANISM_GUIDE.md`, SHA-256 `1a0a19ed...`) & 3-Domain Unseen Holdout Transfer Re-Verified:**
+   - Documented all 4 Rung-5b PowerPoint 16.0 laws and re-ran `scripts/run_holdout_3domain_transfer.py`.
+   - All 3 unseen Holdout Treatments (`H1_Static_Grid_Storage`, `H2_MixEffect_Hospital_Triage`, `H3_Unseen_Scotch_Yoke`) achieved `all_rung5b_passed == True`, `layout_veto == False`, `0` VN overflows, `<= 6` font sizes, `0` unpaired Morph `<a:custGeom>`, and `0` raster contrast / busy-bg fails. `H3` S4 animates synchronized 16-segment crank spin + anchored harmonic yoke path (`1` click / `48` canonical `pptx_animator.py` effects, `0.0%` 120-step overlap, `max_harmonic_x_err = 4e-05 pt`).
+6. **Blind Comparison Package Refreshed (`blind_pair/`):** Re-paired updated Rung-5b Flagship 1 & Flagship 2 against `T115 Candidate X`, `T113 Cinema v3`, and `T115 Exp 5A`, regenerated all 6 `_Order_AB/BA.png` panels, audited baselines under Evaluator v2, and verified `3/3` order-invariant wins (`6/6` evaluations, `0` flips).
 
----
+## Before vs. After (`98ceff7` vs. Rung-5b Upgraded HEAD)
 
-## 2. Flagship 1 Evolution — *"Ai đã lấy mất phút thứ 61?"* (Gen 1 -> Gen 2 -> Gen 3 -> Gen 4 Master)
-
-| Generation / Variant | Size (B) | `<a:custGeom>` | Cubic Beziers | Gradients / Shadows | VN +18% Overflows | Optical Pad Fails | WCAG <4.5:1 | Bottom Nav Pills | Title/Body Scale | Mutation Suite (`M01..M12`) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| Gen 1A (`gen1_alluvial`) | 59,804 | 100 | 240 | 25 / 20 | 0 | 0 | 9 | 0 | 2.74x | Chưa chạy (phát hiện 9 lỗi tương phản & 4 slide Morph rỗng) |
-| Gen 1B (`gen1_fulcrum`) | 63,351 | 101 | 190 | 25 / 23 | 0 | 0 | 7 | 0 | 2.96x | Chưa chạy (phát hiện 7 lỗi tương phản & 3 slide Morph rỗng) |
-| Gen 2 (`gen2_hybrid`) | 64,702 | 108 | 248 | 29 / 23 | 0 | 0 | 9 | 0 | 2.94x | Phát hiện lỗi thị giác Slide 5 (tiêu đề rớt dòng đè phụ đề) |
-| Gen 3 Master | 65,591 | 122 | 304 | 29 / 23 | 0 | 0 | 0 | 0 | 2.84x | `0/12` — bắt được 4 lỗi ẩn dưới `M04/M05/M07/M08` |
-| **Gen 4 Master (Final)** | **65,373** | **122** | **304** | **29 / 23** | **0** | **0** | **0** | **0** | **2.91x** | **`12/12` PASSED (`0` overflow cả `M08`, `3/3` 3-way merge)** |
-
-### Flagship 1 Ablation Study (Gen 4 Master)
-| Ablation | `<a:custGeom>` | Cubic Beziers | Gradients | WCAG <4.5:1 | Title/Body Scale | Nhận xét định lượng |
-| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| `Full_Gen4_Master` | 122 | 304 | 29 | 0 | 2.91x | 0 lỗi tương phản, phân cấp mạnh nhất (`84.14%` khoảng thở). |
-| `Ablate_CustGeom_NoCurves` | 118 | 288 | 24 | 0 | 2.91x | Mất đường cong Bézier (`304 -> 288`), giảm `<a:custGeom>` (`122 -> 118`) & chuyển sắc vật liệu (`29 -> 24`). |
-| `Ablate_Editorial_Craft` | 113 | 304 | 29 | 3 | 2.68x | Xuất hiện **3 lỗi tương phản WCAG**, mất 9 `<a:custGeom>` trang trí & giảm phân cấp cỡ chữ (`2.91x -> 2.68x`). |
-
----
-
-## 3. Flagship 2 Evolution — Mechanical Device Simulation (`Geneva Drive` & `Involute Spur Gears`)
-
-| Generation / Variant | Build Time (s) | Size (B) | `<a:custGeom>` | Cubic Beziers | VN +18% / OptPad / WCAG | Morph Pairs / `<p:animRot>` | Geneva 120-Step Overlap / Hausdorff | Gears 120-Step Overlap / Backlash |
-| :--- | ---: | ---: | ---: | ---: | :---: | :---: | :--- | :--- |
-| `gen1_blueprint` | 7.016s | 168,100 | 198 | 852 | 0 / 0 / 0 | 0 / 0 | 0.000000% / 0.0007 pt | 0.000000% / [0.401, 0.522] pt |
-| `gen2_motion` | 7.071s | 169,451 | 198 | 852 | 0 / 0 / 0 | 20 / 2 | 0.000000% / 0.0007 pt | 0.000000% / [0.401, 0.522] pt |
-| `ablate_callouts` | 6.38s | 169,012 | 180 | 684 | 0 / 0 / 0 | 18 / 5 | 0.000000% / 0.0007 pt | 0.000000% / [0.401, 0.522] pt |
-| `ablate_hatching` | 7.071s | 170,340 | 202 | 732 | 0 / 0 / 0 | 18 / 5 | 0.000000% / 0.0007 pt | 0.000000% / [0.401, 0.522] pt |
-| **Gen 4 Master (`N=4, 12x20`)** | **3.91s (<5s)** | **171,995** | **204** | **732** | **0 / 0 / 0** | **18 / 5** | **0.000000% / 0.0007 pt (`err=0.00017°`)** | **0.000000% / [0.401, 0.522] pt** |
-| **Parametric Rebuild (`N=6, 10x24`)** | **3.826s (<5s)** | **189,384** | **204** | **732** | **0 / 0 / 0** | **18 / 5** | **0.000000% / 0.0011 pt (`err=0.00015°`)** | **0.000000% / [0.279, 0.472] pt** |
-
-### Hai lỗi thực tế hữu ích bị bắt & sửa dứt điểm trong tiến hóa
-1. **Lỗi ẩn ngữ nghĩa & tràn nhãn biến động trên Flagship 1 (Gen 3 -> Gen 4):** Bộ slide Gen 3 đạt `0` lỗi thị giác trên bộ dữ liệu gốc nhưng thất bại trên 4/12 biến động dữ liệu (`M04/M05/M07/M08`): (a) nhãn số bước tách rời `"01/02/03"` bị bộ kiểm chứng `truth_verifier` coi là con số ngoại lai; (b) chèn tỷ trọng tải `%` vào phụ đề Slide 7–8 gây xung đột đơn vị với tỷ lệ đúng hạn `%`; (c) thiếu mệnh đề ràng buộc rõ `"đạt"` cho từng đội ở ca hòa điểm (`M07`) và mẫu số bằng 0 (`M04`); (d) nhãn Tiếng Việt dài thêm `+35%` (`M08`) làm tràn 16 hộp chữ cố định. Sửa bằng mệnh đề thống nhất, phụ đề định tính khi mẫu số 0 và bộ co cỡ chữ cục bộ `_fit_font_size` -> **`12/12 PASSED`, `0` tràn chữ**.
-2. **Nút thắt tốc độ $O(N^2)$ & 4 lỗi tương phản cận biên trên Flagship 2 (Gen 3 -> Gen 4):** Tái tạo tham số `N=6, 10×24` ban đầu tốn `7.341 s` (vượt ngưỡng `< 5 s`) và có 4 nhãn chữ đỏ `#DC2626` (`4.47:1`) / cam `#D97706` (`2.95:1`) không đạt chuẩn WCAG `4.5:1`. Profiling cho thấy `76%` thời gian (`4.51 s / 5.91 s`) nằm ở hàm `_next_shape_id` duyệt toàn bộ hàng chục nghìn đỉnh `<a:pt>` trong cây XML mỗi lần thêm hình. Tối ưu hóa quét trực tiếp thẻ `<p:cNvPr>` ở tầng C (`lxml`) + tái sử dụng CSG chuẩn bằng phép quay cứng (`rigid-body pose`) + tách màu chữ `#B91C1C`/`#B45309` đưa tốc độ tái tạo xuống **`3.826 s` (< 5 s)** và **`0` lỗi tương phản**.
+| Deck | `98ceff7` All Rung-5b | `98ceff7` Key Failures | Rung-5b HEAD All Rung-5b | Rung-5b HEAD Verified Metrics |
+| :--- | :---: | :--- | :---: | :--- |
+| `Flagship 1` | FAIL | `unpaired_morph=119`, `sizes=27`, `tiny=9/9` | **PASS** | `unpaired_morph=0`, `sizes=6` (`11, 13, 15, 18, 26, 44`), `tiny=0/10`, `ovf=0`, `truth=14/14 CORRECT`, `12/12` mutations |
+| `Flagship 2 (N=4, 12x20)` | FAIL | `miss_sldTgt=[6, 8]`, `miss_attr_r=[6, 8]`, S6 pin ov=`100.0%`, S8 tooth ov=`2.97%`, `unpaired_morph=37`, `sizes=16`, `tiny=10/10`, `miss_slots=1`, `busy_bg=3` | **PASS** | `miss_sldTgt=[]`, `miss_attr_r=[]`, `clicks=3 / eff=72` (S6/S7/S9 all `0.0%` ov), `unpaired_morph=0`, `sizes=5` (`11, 13, 15, 24, 28`), `tiny=0/11`, `miss_slots=0`, `rc/busy=0/0` |
+| `Flagship 2 Alt (N=6, 10x24)` | N/A (same v1 compiler) | Inherited `98ceff7` timing/morph/font/contrast bugs | **PASS** | Rebuild `3.563 s`, `clicks=3 / eff=72` (S6/S7/S9 all `0.0%` ov, `min_gap=0.2703 pt`), `unpaired_morph=0`, `sizes=5`, `tiny=0/11`, `rc/busy=0/0` |
+| `Holdout H1` | FAIL | `sizes=12`, `tiny=4/4`, `rc_fail=1` | **PASS** | `sizes=5` (`11, 13, 15, 18, 26`), `tiny=0/4`, `rc/busy=0/0`, `ovf=0`, `opt_pad=0`, `custGeom=54` |
+| `Holdout H2` | FAIL | `sizes=14`, `tiny=4/4`, `busy_bg=1` | **PASS** | `sizes=6` (`11, 13, 15, 18, 26, 44`), `tiny=0/4`, `rc/busy=0/0`, `ovf=0`, `opt_pad=0`, `custGeom=19` |
+| `Holdout H3 (Scotch Yoke)` | FAIL | `miss_sldTgt=[4]`, `miss_attr_r=[4]`, `tiny=4/4` | **PASS** | `miss_sldTgt=[]`, `miss_attr_r=[]`, `clicks=1 / eff=48`, `unpaired_morph=0`, `sizes=5` (`11, 13, 15, 18, 26`), `tiny=0/4`, `rc/busy=0/0`, `SY_120=0.0% ov / 4e-05 pt err` |

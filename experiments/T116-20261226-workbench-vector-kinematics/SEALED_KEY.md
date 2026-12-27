@@ -1,21 +1,31 @@
-# T116 SEALED KEY — Swapped-Order Blind Comparison (`blind_pair/`)
+# T116 Blind Duel & 3-Domain Holdout Sealed Key (Rung-5b Upgraded)
 
-> **Hướng dẫn cho chủ dự án:** Hãy mở các tệp trong `blind_pair/` (`*_Deck_Alpha.pptx`, `*_Deck_Beta.pptx` và bảng đối chiếu `*_Order_AB.png` / `*_Order_BA.png`) để tự chấm điểm mù trên PowerPoint 16+ **trước khi** đối chiếu bảng giải mã bên dưới.
+- **Locked Evaluator v2 SHA-256 (`scripts/immutable_evaluator.py`):** `721132aaef0362232225b04fdee72f4d7a57f1ddfd61ca4866c2cf1356b6dee5`
+- **Locked Craft Guide v2 SHA-256 (`CRAFT_AND_MECHANISM_GUIDE.md`):** `1a0a19edbf4d4e84f80b0c5fa2b8e8dd4d0007d8b9a2d2357ba3554e483ef12d`
+- **Judging Protocol:** Swapped-order A/B and B/A Skia 2x HiDPI side-by-side contact sheets + locked Rung-5b PowerPoint 16.0 XML/kinematics/contrast gates.
 
-## 1. Bảng giải mã định danh (Sealed Identity Mapping)
+## 1. Main Blind Duel Matchups (`blind_pair/`)
 
-| Matchup ID | Chủ đề đối đầu | `Deck_Alpha` (Ẩn danh) | `Deck_Beta` (Ẩn danh) | Kích thước Alpha / Beta |
-| :--- | :--- | :--- | :--- | :--- |
-| `M1_Editorial_vs_Wireframe` | Kể chuyện dữ liệu 61 phút vs khung chữ nhật `T115` | `T115_Candidate_X` (PR #104 baseline) | **`T116_Flagship_1`** (`Flagship_1_Editorial_61st_Minute.pptx`) | 67,938 B / 65,373 B |
-| `M2_Editorial_vs_BakedMedia` | Kể chuyện dữ liệu 61 phút vs ảnh đóng cứng `T113` | **`T116_Flagship_1`** (`Flagship_1_Editorial_61st_Minute.pptx`) | `T113_CinemaV3` (PR #102 baseline) | 65,373 B / 1,527,743 B |
-| `M3_DeviceSim_vs_FakeGeneva` | Mô phỏng cơ cấu cơ khí vs Geneva giả `T115` | `T115_Exp5A_Geneva` (PR #104 Exp 5A) | **`T116_Flagship_2`** (`Flagship_2_Editable_Device_Sim.pptx`) | 37,254 B / 171,995 B |
+| Matchup ID | Deck Alpha | Deck Beta | Alpha Bytes | Beta Bytes | Alpha Rung-5b | Beta Rung-5b | Winner (A/B & B/A) | Order Invariant |
+| :--- | :--- | :--- | ---: | ---: | :---: | :---: | :--- | :---: |
+| `M1_Editorial_vs_Wireframe` | `T115_Candidate_X` | `T116_Flagship_1_Rung5b` | 67,938 | 62,982 | FAIL | PASS | **Deck_Beta (T116_Flagship_1_Rung5b)** | Yes |
+| `M2_Editorial_vs_BakedMedia` | `T116_Flagship_1_Rung5b` | `T113_CinemaV3` | 62,982 | 1,527,743 | PASS | FAIL | **Deck_Alpha (T116_Flagship_1_Rung5b)** | Yes |
+| `M3_DeviceSim_vs_FakeGeneva` | `T115_Exp5A_Geneva` | `T116_Flagship_2_Rung5b` | 37,254 | 189,847 | PASS | PASS | **Deck_Beta (T116_Flagship_2_Rung5b)** | Yes |
 
-## 2. Kết quả chấm mù đảo thứ tự (`Order_AB` và `Order_BA`, Skia 2x HiDPI)
+### Metric Breakdown for Blind Matchups (Locked Evaluator v2)
 
-| Matchup | Thắng lượt A/B (Trái → Phải) | Thắng lượt B/A (Đảo ngược) | Tính bất biến thứ tự | Lý do thị giác & kỹ thuật (đối chiếu ảnh Skia + Evaluator khóa) |
-| :--- | :--- | :--- | :--- | :--- |
-| `M1_Editorial_vs_Wireframe` | **Deck Beta** (`T116_Flagship_1`) | **Deck Beta** (`T116_Flagship_1`) | **2/2 nhất quán** | Đồng hồ 61 phút `<a:custGeom>` trên bìa tối, luồng Sankey cong bậc 3 minh họa nghịch lý Simpson tức thì, điểm tựa 50/50 sạch sẽ, 0 nút pill đáy trang (so với 8 pill và 86 khung chữ nhật wireframe ở Alpha). |
-| `M2_Editorial_vs_BakedMedia` | **Deck Alpha** (`T116_Flagship_1`) | **Deck Alpha** (`T116_Flagship_1`) | **2/2 nhất quán** | Đạt chiều sâu màu biên tập bằng 100% vector `<a:custGeom>` chỉnh sửa được (304 đường Bézier, 0 lỗi tràn chữ, 0 lỗi tương phản, 12/12 biến động dữ liệu); Beta (`T113`) có ánh sáng bìa đẹp nhưng vi phạm `D009` (36.75% ảnh đóng cứng, 0 `<a:custGeom>`), 6 lỗi tràn tiếng Việt và 9 lỗi tương phản. |
-| `M3_DeviceSim_vs_FakeGeneva` | **Deck Beta** (`T116_Flagship_2`) | **Deck Beta** (`T116_Flagship_2`) | **2/2 nhất quán** | Bánh chữ thập Geneva thật có 4 cung lõm khóa + đĩa cam khuyết + mặt cắt vỏ ISO 45° + đồ thị $\beta(\theta), \omega(\theta)$ + phóng đại 400% + cặp bánh răng thân khai 12×20 chuẩn (0.000% xuyên thấu 120 bước); Alpha chỉ là hình tròn xanh đè chữ `X` và chấm đỏ (100% veto vật lý). |
+| Deck | Slides | Editable Vector (%) | Baked Media (%) | `<a:custGeom>` | Font Sizes | VN Overflows | Unpaired Morph `<a:custGeom>` | Raster Contrast / Busy-BG Fails | All Rung-5b |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
+| `T115_Candidate_X` | 9 | 100.00% | 0.00% | 0 | 16 | 3 | 0 | 1 / 0 | FAIL |
+| `T116_Flagship_1_Rung5b` | 10 | 100.00% | 0.00% | 98 | 6 | 0 | 0 | 0 / 0 | PASS |
+| `T113_CinemaV3` | 9 | 94.89% | 36.75% | 0 | 24 | 6 | 0 | 14 / 1 | FAIL |
+| `T115_Exp5A_Geneva` | 5 | 100.00% | 0.00% | 0 | 3 | 0 | 0 | 0 / 0 | PASS |
+| `T116_Flagship_2_Rung5b` | 11 | 100.00% | 0.00% | 218 | 5 | 0 | 0 | 0 / 0 | PASS |
 
-> **Ghi chú tầng bằng chứng (`D001`):** Kết quả trên là vòng chấm mù tầng Rung 2 trên ảnh kết xuất Skia 2x HiDPI (Linux VM). Phán quyết cuối cùng tầng Rung 4–6 trên Windows PowerPoint 16+ thuộc toàn quyền chủ dự án.
+## 2. 3-Domain Unseen Holdout Transfer Key (`holdout_3domain/`)
+
+| Domain | Deck Alpha | Deck Beta | Treatment Font Sizes | Treatment `<a:custGeom>` | Treatment Clicks/Effects | Treatment All Rung-5b | Physics / Gate Result |
+| :--- | :--- | :--- | :--- | ---: | :---: | :---: | :--- |
+| `H1_Static_Grid_Storage` | `Control` | `Treatment` | 5 (11, 13, 15, 18, 26) | 54 | 0 / 0 | PASS | N/A (static domain) |
+| `H2_MixEffect_Hospital_Triage` | `Treatment` | `Control` | 6 (11, 13, 15, 18, 26, 44) | 19 | 0 / 0 | PASS | N/A (static domain) |
+| `H3_Unseen_Scotch_Yoke` | `Control` | `Treatment` | 5 (11, 13, 15, 18, 26) | 72 | 1 / 48 | PASS | PASS: 120-step overlap=0.0%, max_x_err=4e-05 pt (Control: physics_veto) |

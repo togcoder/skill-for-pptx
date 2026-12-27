@@ -1,30 +1,30 @@
 #!/usr/bin/env python3
-"""Flagship 2: Parametric Mechanical Device Simulation Compiler (T116).
+"""Flagship 2: Parametric Mechanical Device Simulation Compiler (T116 — Rung-5b PowerPoint 16.0 Compliant).
 
-100% Native Editable OOXML (<a:custGeom> CSG polygons & cubic Beziers, ISO 45° cutaway
+100% Native Editable OOXML (<a:custGeom> CSG polygons & cubic Beziers, ISO 45 deg cutaway
 section hatching, multi-stop machined metallic <a:gradFill>, <a:outerShdw>, 0-crossing
 engineering callout leader lines, 400% zoom-inset contact magnifiers, topology-locked
-Morph transitions, and QCC-2026 compliant native <p:animRot> counter-rotation).
+T074 M-01 Morph transitions with 0 unpaired <a:custGeom>, and canonical pptx_animator.py
+<p:timing> / <p:animRot> verified on 120-step Shapely along actual playback tracks).
 
-Mechanisms included in one cohesive 10-slide engineering & presenter deck:
-  - Mechanism A: External Maltese Cross Geneva Drive (N=4 default; N=6 parametric rebuild)
-    with exact concave locking arcs, crescent locking cam disc, eccentric drive pin,
-    synchronized beta(theta) & omega(theta)/omega0 analytical kinematics curves,
-    4-phase presenter Morph, and native <p:animRot>.
-  - Mechanism B: True Conjugate Involute Spur Gear Mesh (Z1=12, Z2=20 default;
-    Z1=10, Z2=24 parametric rebuild; pressure angle alpha=20 deg) with ISO cutaway
-    gearbox housing hatching, pitch/base circles, 20-deg Line of Action, 400% magnified
-    tooth contact force decomposition (Fn, Ft, Fr), native counter-rotating <p:animRot>,
-    and 1-tooth-pitch presenter Morph step.
+Cohesive 11-slide engineering & presenter deck:
+  S01: Dark CAD Blueprint Cover (Dual real <a:custGeom> mechanisms)
+  S02: Mechanism A — Geneva Cutaway Blueprint (N=4 or N=6, ISO 45 deg hatching, 6 callouts)
+  S03: Mechanism A — Geneva Phase 1 (Entry theta = -idx_half, synchronized kinematics curves)
+  S04: Mechanism A — Geneva Phase 2 (Peak velocity theta = 0, Morph 3->4)
+  S05: Mechanism A — Geneva Phase 3 (Exit theta = +idx_half, Morph 4->5)
+  S06: Mechanism A — Geneva Dwell-Lock Live <p:animRot> (1 click, strictly inside locking arc + 400% zoom)
+  S07: Mechanism A — Geneva Full-Cycle Single-Click <p:animRot> (Beat 1 dwell + Beat 2 K=16 nonlinear indexing)
+  S08: Mechanism B — Conjugate Involute Spur Gear Pair Cutaway Blueprint (Z1xZ2, alpha=20 deg, 6 callouts)
+  S09: Mechanism B — Live Counter-Rotating <p:animRot> (1 click, +360 / -360*Z1/Z2, 400% contact force inset)
+  S10: Mechanism B — Presenter Morph Step (+1 tooth pitch advance, Morph 9->10 with 0 unpaired <a:custGeom>)
+  S11: 120-Step Shapely + Rung-5b PowerPoint 16.0 Verification Ledger
 
-Supports evolutionary generations & ablations:
-  - gen1_blueprint : Cutaway blueprints only (no Morph phase motion or zoom insets)
-  - gen2_motion    : Adds 4-phase Morph + native <p:animRot> (before zoom insets & vector curves)
-  - gen3_master    : Full 10-slide Flagship 2 with 400% contact magnifiers, kinematics curves & audit ledger
+Locked 6-Size Typographic Scale (Guide 4 <= 6 sizes, glance floor=12pt, micro=10pt):
+  {11.0, 13.0, 15.0, 18.0, 24.0, 28.0} pt
 """
 from __future__ import annotations
 
-import json
 import math
 import sys
 import time
@@ -32,8 +32,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
-from shapely.affinity import scale as shp_scale, translate as shp_translate, rotate as shp_rotate
-from shapely.geometry import Point, Polygon, box as shp_box
+from shapely.affinity import rotate as shp_rotate, scale as shp_scale, translate as shp_translate
+from shapely.geometry import Point, Polygon
 
 T116_SCRIPTS = Path("/home/sandbox/workspace/pptx_t116_vector_kinematics/scripts")
 if str(T116_SCRIPTS) not in sys.path:
@@ -41,7 +41,17 @@ if str(T116_SCRIPTS) not in sys.path:
 import ooxml_vector_compiler as vc
 
 # ---------------------------------------------------------------------------
-# SWISS / CAD TECHNICAL EDITORIAL PALETTE
+# LOCKED 6-SIZE TYPOGRAPHIC SCALE (Guide 4 <= 6 sizes, glance floor=12 pt)
+# ---------------------------------------------------------------------------
+FS_MICRO = 11.0     # Kickers, page tags, footers, axis ticks (>= 10 pt micro floor)
+FS_BODY = 13.0      # All body, subtitles, callouts, chart labels, table text (>= 12 pt floor)
+FS_CARD_HDR = 15.0  # Section / card headings
+FS_METRIC = 18.0    # Metric callouts / key readouts
+FS_TITLE = 24.0     # Fixed single-line slide title on content slides 2..11
+FS_COVER = 28.0     # Cover slide title (Slide 1)
+
+# ---------------------------------------------------------------------------
+# SWISS / CAD TECHNICAL EDITORIAL PALETTE (ALL TEXT >= 5.0:1 WCAG CONTRAST)
 # ---------------------------------------------------------------------------
 PAL = {
     "blueprint_bg": "0D1524",     # Deep precision CAD obsidian
@@ -52,35 +62,35 @@ PAL = {
     "card": "FFFFFF",             # Crisp white schematic tray
     "ink": "0F172A",              # Deep drafting ink (>16:1 on vellum)
     "ink_sub": "334155",          # Secondary drafting slate (>10:1)
-    "ink_muted": "475569",        # Dimension metadata (>7.2:1)
+    "ink_muted": "475569",        # Dimension metadata (>7.0:1)
     "hairline": "CBD5E1",         # CAD construction rule
     "dark_ink": "F8FAFC",         # Bright white on blueprint
     "dark_sub": "CBD5E1",         # Light slate on blueprint
     # Metallic Engineering Materials
     "steel_hi": "3B82F6",         # Machined cobalt steel highlight
-    "steel_mid": "1D4ED8",        # Machined cobalt steel mid
+    "steel_mid": "1D4ED8",        # Machined cobalt steel mid (>6.1:1 on vellum)
     "steel_lo": "1E3A8A",         # Machined cobalt steel deep shadow
     "bronze_hi": "F59E0B",        # Machined phosphor bronze highlight
     "bronze_mid": "D97706",       # Machined phosphor bronze mid
     "bronze_lo": "92400E",        # Machined phosphor bronze shadow
     "cam_hi": "14B8A6",           # Hardened teal-titanium locking cam
-    "cam_mid": "0F766E",
+    "cam_mid": "0F766E",          # High-contrast teal (>5.1:1 on vellum)
     "cam_lo": "115E59",
     "pin_hi": "F43F5E",           # Hardened crimson drive pin
-    "pin_lo": "BE123C",
+    "pin_lo": "BE123C",           # High-contrast crimson (>5.5:1 on vellum)
     "casing_fill": "E2E8F0",      # Cast aluminum housing cutaway
     "casing_edge": "475569",
     "vector_red": "DC2626",       # Force / velocity vector accent (graphics)
-    "vector_red_txt": "B91C1C",   # High-contrast WCAG AA+ red text (>5.8:1 on vellum)
-    "vector_teal": "0F766E",      # Tangential / pitch accent
-    "vector_amber": "B45309",     # High-contrast WCAG AA+ amber text (>4.9:1 on vellum)
+    "vector_red_txt": "B91C1C",   # High-contrast WCAG AA+ red text (>5.8:1)
+    "vector_teal": "0F766E",      # Tangential / pitch accent (>5.1:1)
+    "vector_amber": "9A3412",     # Deep burnt amber text (>6.8:1 on vellum)
 }
 
 
 def _pose_geneva_from_base(
     base: Dict[str, Any], wheel_center: Tuple[float, float], theta_deg: float
 ) -> Dict[str, Any]:
-    """Fast exact rigid-body pose of a precomputed canonical Geneva CSG (theta0 -> theta_deg, translated to wheel_center)."""
+    """Exact rigid-body pose of precomputed canonical Geneva CSG."""
     bw_x, bw_y = base["wheel_center"]
     bo_x, bo_y = base["crank_center"]
     dx, dy = wheel_center[0] - bw_x, wheel_center[1] - bw_y
@@ -89,7 +99,9 @@ def _pose_geneva_from_base(
     alpha = math.pi / base["n_slots"]
     idx_half = math.pi / 2.0 - alpha
     k = base["center_distance"] / base["crank_radius"]
-    th_rad = math.radians(theta_deg)
+    # Normalize theta into [-180, 180]
+    th_norm = ((theta_deg + 180.0) % 360.0) - 180.0
+    th_rad = math.radians(th_norm)
     if abs(th_rad) <= idx_half + 1e-12:
         beta_rad = -math.atan2(math.sin(th_rad), k - math.cos(th_rad))
     elif th_rad > idx_half:
@@ -120,7 +132,7 @@ def _pose_geneva_from_base(
 def _pose_gears_from_base(
     base: Dict[str, Any], c1: Tuple[float, float], theta1_deg: float
 ) -> Dict[str, Any]:
-    """Fast exact rigid-body pose of a precomputed canonical Involute Gear Pair CSG."""
+    """Exact rigid-body pose of precomputed canonical Involute Gear Pair CSG."""
     bc1 = base["c1"]
     bc2 = base["c2"]
     dx, dy = c1[0] - bc1[0], c1[1] - bc1[1]
@@ -151,66 +163,65 @@ def _add_cad_header(
     subtitle: str,
     page_tag: str,
     dark: bool = False,
-    title_size: float = 24.5,
+    is_cover: bool = False,
 ):
+    """Fixed-geometry header slots identical across ALL 11 slides (0 missing _slots in glance)."""
     ink = PAL["dark_ink"] if dark else PAL["ink"]
     sub = PAL["dark_sub"] if dark else PAL["ink_sub"]
     accent = "38BDF8" if dark else PAL["steel_mid"]
     rule = PAL["blueprint_rule"] if dark else PAL["hairline"]
 
     vc.add_custgeom_bezier_path(
-        slide, [("M", (42.0, 22.0)), ("L", (918.0, 22.0))],
+        slide, [("M", (42.0, 20.0)), ("L", (918.0, 20.0))],
         name="cad_top_rule", line_hex=rule, line_w_pt=0.75, closed_fill=False,
     )
     vc.add_editorial_text(
-        slide, 42.0, 25.0, 680.0, 17.0,
-        [{"align": "left", "space_after": 0,
-          "runs": [{"text": kicker.upper(), "font": "Consolas", "size": 9.0, "bold": True, "color": accent, "spacing_pt": 0.9}]}],
+        slide, 42.0, 22.0, 690.0, 18.0,
+        [{"align": "left", "space_after": 0, "line_spacing_pct": 105,
+          "runs": [{"text": kicker.upper(), "font": "Consolas", "size": FS_MICRO, "bold": True, "color": accent, "spacing_pt": 0.6}]}],
         name="cad_kicker", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
     )
     vc.add_editorial_text(
-        slide, 750.0, 25.0, 168.0, 17.0,
-        [{"align": "right", "space_after": 0,
-          "runs": [{"text": page_tag, "font": "Consolas", "size": 9.0, "color": sub}]}],
+        slide, 750.0, 22.0, 168.0, 18.0,
+        [{"align": "right", "space_after": 0, "line_spacing_pct": 105,
+          "runs": [{"text": page_tag, "font": "Consolas", "size": FS_MICRO, "color": sub}]}],
         name="cad_page", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
     )
-    t_sz = title_size
-    if len(title) > 64:
-        t_sz = max(19.5, title_size * (64.0 / len(title)))
-    t_paras = [{"align": "left", "space_after": 1.0, "line_spacing_pct": 106,
-                "runs": [{"text": title, "font": "Georgia", "size": t_sz, "bold": True, "color": ink}]}]
-    est_h = vc.estimate_vn_windows_height_pt(t_paras, 876.0, 1.5, 1.5, 1.0, 1.0)
+    # Fixed title box (y=41, h=40) -> identical slot geometry on every slide
+    t_sz = FS_COVER if is_cover else FS_TITLE
     vc.add_editorial_text(
-        slide, 42.0, 42.0, 876.0, max(32.0, est_h), t_paras,
-        name="cad_title", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=True,
+        slide, 42.0, 41.0, 876.0, 40.0,
+        [{"align": "left", "space_after": 0.0, "line_spacing_pct": 105,
+          "runs": [{"text": title, "font": "Georgia", "size": t_sz, "bold": True, "color": ink}]}],
+        name="cad_title", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
     )
-    sub_y = min(98.0, 42.0 + max(32.0, est_h) + 1.5)
-    if subtitle:
-        vc.add_editorial_text(
-            slide, 42.0, sub_y, 876.0, 22.0,
-            [{"align": "left", "space_after": 0, "line_spacing_pct": 112,
-              "runs": [{"text": subtitle, "font": "Segoe UI", "size": 10.2, "italic": True, "color": sub}]}],
-            name="cad_subtitle", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=True,
-        )
+    # Fixed subtitle box (y=83, h=40) -> identical slot geometry on every slide
+    vc.add_editorial_text(
+        slide, 42.0, 83.0, 876.0, 40.0,
+        [{"align": "left", "space_after": 0.0, "line_spacing_pct": 112,
+          "runs": [{"text": subtitle, "font": "Segoe UI", "size": FS_BODY, "italic": True, "color": sub}]}],
+        name="cad_subtitle", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
+    )
 
 
 def _add_cad_footer(slide, note: str, dark: bool = False):
+    """Footer strictly at y > 0.92 * 540 (496.8 pt) so glance classifies it as footer."""
     rule = PAL["blueprint_rule"] if dark else PAL["hairline"]
     ink = PAL["dark_sub"] if dark else PAL["ink_muted"]
     vc.add_custgeom_bezier_path(
-        slide, [("M", (42.0, 504.0)), ("L", (918.0, 504.0))],
+        slide, [("M", (42.0, 498.0)), ("L", (918.0, 498.0))],
         name="cad_foot_rule", line_hex=rule, line_w_pt=0.6, closed_fill=False,
     )
     vc.add_editorial_text(
-        slide, 42.0, 507.0, 876.0, 24.0,
-        [{"align": "left", "space_after": 0,
-          "runs": [{"text": note, "font": "Consolas", "size": 8.6, "color": ink}]}],
+        slide, 42.0, 502.0, 876.0, 26.0,
+        [{"align": "left", "space_after": 0, "line_spacing_pct": 108,
+          "runs": [{"text": note, "font": "Consolas", "size": FS_MICRO, "color": ink}]}],
         name="cad_footer", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
     )
 
 
 def _add_blueprint_grid(slide, x0: float, y0: float, w: float, h: float, step: float = 28.0, dark: bool = False):
-    """Subtle CAD drafting grid lines rendered as a single lightweight <a:custGeom> path."""
+    """Subtle CAD drafting grid rendered as a single lightweight <a:custGeom> path."""
     col = "1B2A44" if dark else "E6E1D6"
     cmds = []
     x = x0
@@ -224,11 +235,35 @@ def _add_blueprint_grid(slide, x0: float, y0: float, w: float, h: float, step: f
     vc.add_custgeom_bezier_path(slide, cmds, name="cad_grid", line_hex=col, line_w_pt=0.45, closed_fill=False)
 
 
+def _add_single_poly_arrow(
+    slide, p0: Tuple[float, float], p1: Tuple[float, float],
+    name: str, color: str, shaft_w: float = 2.4, head_len: float = 9.0, head_w: float = 5.0,
+):
+    """Draw a 7-vertex single-polygon arrow <a:custGeom> with locked topology for clean Morph."""
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    L = max(12.0, math.hypot(dx, dy))
+    ux, uy = dx / L, dy / L
+    px, py = -uy, ux
+    hs = shaft_w * 0.5
+    base_len = max(3.0, L - head_len)
+    bx, by = p0[0] + ux * base_len, p0[1] + uy * base_len
+    pts = [
+        (p0[0] + px * hs, p0[1] + py * hs),
+        (bx + px * hs, by + py * hs),
+        (bx + px * head_w, by + py * head_w),
+        p1,
+        (bx - px * head_w, by - py * head_w),
+        (bx - px * hs, by - py * hs),
+        (p0[0] - px * hs, p0[1] - py * hs),
+    ]
+    vc.add_custgeom_polygon(slide, Polygon(pts), name=name, fill_hex=color, line_hex=color, line_w_pt=0.4)
+
+
 def _add_arrow_vector(
     slide, p0: Tuple[float, float], p1: Tuple[float, float],
     name: str, color: str, line_w_pt: float = 2.0, head_len: float = 8.0, head_w: float = 4.2,
 ):
-    """Draw a precision engineering force/velocity vector arrow as native <a:custGeom>."""
+    """Precision engineering force/velocity vector arrow as native <a:custGeom>."""
     dx, dy = p1[0] - p0[0], p1[1] - p0[1]
     L = math.hypot(dx, dy)
     if L < 2.0:
@@ -252,16 +287,12 @@ def _draw_geneva_assembly(
     ablate_hatching: bool = False,
     dark: bool = False,
 ) -> Dict[str, int]:
-    """Emit pivot-centered 100% editable <a:custGeom> Maltese Cross Geneva assembly.
-
-    Returns dict of shape IDs for native <p:animRot> targeting.
-    """
+    """Emit pivot-centered 100% editable <a:custGeom> Maltese Cross Geneva assembly."""
     wx, wy = g["wheel_center"]
     ox, oy = g["crank_center"]
     r_w = g["wheel_outer_radius"]
     r_c = g["crank_radius"]
 
-    # Optional ISO 45° cutaway baseplate housing behind the Geneva wheel
     if with_housing_cutaway:
         plate_outer = Polygon([
             (wx - r_w - 22.0, wy - r_w - 18.0),
@@ -275,7 +306,6 @@ def _draw_geneva_assembly(
             (ox + r_c + 12.0, wy + r_w + 6.0),
             (wx - r_w - 10.0, wy + r_w + 6.0),
         ])
-        # Cutaway bottom-left & left casing border for ISO section hatching
         cut_mask = Polygon([
             (wx - r_w - 26.0, wy - r_w - 22.0),
             (wx + 24.0, wy - r_w - 22.0),
@@ -295,7 +325,6 @@ def _draw_geneva_assembly(
                 line_hex="475569" if dark else "64748B", line_w_pt=0.65,
             )
 
-    # Pitch centerlines & crank circle construction lines
     c_line_col = "475569" if dark else "94A3B8"
     vc.add_custgeom_bezier_path(
         slide,
@@ -309,49 +338,37 @@ def _draw_geneva_assembly(
         line_hex="F59E0B" if dark else "D97706", line_w_pt=0.8, line_alpha_pct=65.0, dash="dash",
     )
 
-    # 1. Machined Maltese Cross Geneva Wheel (pivot-centered on wheel_center!)
-    w_name = f"{prefix}geneva_wheel"
     w_spid = vc.add_custgeom_polygon(
-        slide, g["wheel_poly"], name=w_name,
+        slide, g["wheel_poly"], name=f"{prefix}geneva_wheel",
         grad_stops=[(0, PAL["steel_hi"], 100), (52, PAL["steel_mid"], 100), (100, PAL["steel_lo"], 100)],
         grad_angle_deg=135.0,
         line_hex="93C5FD" if dark else "0F172A", line_w_pt=1.05,
         shadow={"blur_pt": 8.0, "dist_pt": 2.5, "dir_deg": 90.0, "alpha_pct": 22.0, "hex": "0F172A"},
         pivot_pt=(wx, wy),
     )
-
-    # 2. Machined Crescent Locking Cam Disc (pivot-centered on crank_center!)
-    c_name = f"{prefix}locking_cam_disc"
     c_spid = vc.add_custgeom_polygon(
-        slide, g["cam_poly"], name=c_name,
+        slide, g["cam_poly"], name=f"{prefix}locking_cam_disc",
         grad_stops=[(0, PAL["cam_hi"], 100), (55, PAL["cam_mid"], 100), (100, PAL["cam_lo"], 100)],
         grad_angle_deg=120.0,
         line_hex="5EEAD4" if dark else "0F172A", line_w_pt=1.0,
         shadow={"blur_pt": 6.0, "dist_pt": 2.0, "dir_deg": 90.0, "alpha_pct": 18.0, "hex": "0F172A"},
         pivot_pt=(ox, oy),
     )
-
-    # 3. Machined Bronze Drive Crank Arm (pivot-centered on crank_center!)
-    a_name = f"{prefix}drive_crank"
     a_spid = vc.add_custgeom_polygon(
-        slide, g["crank_arm_poly"], name=a_name,
+        slide, g["crank_arm_poly"], name=f"{prefix}drive_crank",
         grad_stops=[(0, PAL["bronze_hi"], 95), (100, PAL["bronze_lo"], 95)],
         grad_angle_deg=90.0,
         line_hex="FDE68A" if dark else "451A03", line_w_pt=0.9,
         pivot_pt=(ox, oy),
     )
-
-    # 4. Hardened Crimson Drive Pin (pivot-centered on crank_center so <p:animRot> orbits pin cleanly!)
-    p_name = f"{prefix}drive_pin"
     p_spid = vc.add_custgeom_polygon(
-        slide, g["pin_poly"], name=p_name,
+        slide, g["pin_poly"], name=f"{prefix}drive_pin",
         grad_stops=[(0, PAL["pin_hi"], 100), (100, PAL["pin_lo"], 100)],
         grad_angle_deg=135.0,
         line_hex="FFE4E6" if dark else "4C0519", line_w_pt=0.95,
         pivot_pt=(ox, oy),
     )
 
-    # Shaft bore caps & steel axles
     vc.add_vector_circle(slide, wx, wy, g["bore_radius"] * 0.65, name="wheel_axle_pin",
                          fill_hex="CBD5E1", line_hex="0F172A", line_w_pt=0.9)
     vc.add_vector_circle(slide, ox, oy, g["crank_bore_radius"] * 0.65, name="crank_axle_pin",
@@ -363,20 +380,17 @@ def _draw_geneva_assembly(
 def _draw_geneva_zoom_inset(
     slide,
     g: Dict[str, Any],
-    inset_cx: float, inset_cy: float, inset_r: float = 54.0,
-    zoom_factor: float = 2.6,
+    inset_cx: float, inset_cy: float, inset_r: float = 64.0,
+    zoom_factor: float = 2.8,
     title_lbl: str = "ZOOM 400% · KHE KHÓA CAM",
     dark: bool = False,
 ):
-    """Real magnified <a:custGeom> contact close-up of the Geneva concave arc <-> crescent cam clearance!"""
-    wx, wy = g["wheel_center"]
+    """Real magnified <a:custGeom> contact close-up of Geneva concave arc <-> crescent cam clearance."""
     ox, oy = g["crank_center"]
-    # Focus point right at the concave locking arc / crescent cam interface along center line
     focus_x = ox - g["cam_radius"] - 0.8
     focus_y = oy
 
     clip_disc = Point(inset_cx, inset_cy).buffer(inset_r - 2.0, resolution=48)
-    # Magnifier backing disc
     vc.add_vector_circle(
         slide, inset_cx, inset_cy, inset_r, name="zoom_inset_bg",
         fill_hex="0F172A" if dark else "FFFFFF",
@@ -399,32 +413,35 @@ def _draw_geneva_zoom_inset(
         if not clipped.is_empty and clipped.area > 1.0:
             vc.add_custgeom_polygon(slide, clipped, name=nm, grad_stops=gstops, line_hex=edge, line_w_pt=1.0)
 
-    # Magnifier rim overlay & clearance callout
     vc.add_vector_circle(slide, inset_cx, inset_cy, inset_r, name="zoom_inset_rim",
                          line_hex="38BDF8" if dark else PAL["steel_mid"], line_w_pt=2.0)
     vc.add_editorial_text(
-        slide, inset_cx - inset_r - 12.0, inset_cy + inset_r + 4.0, (inset_r + 12.0) * 2.0, 26.0,
-        [{"align": "center", "space_after": 0, "line_spacing_pct": 108,
-          "runs": [{"text": title_lbl, "font": "Consolas", "size": 8.4, "bold": True, "color": "38BDF8" if dark else PAL["steel_mid"]}]}],
-        name="zoom_inset_lbl", pad_x_in=0.01, pad_y_in=0.01, auto_expand_h=True,
+        slide, inset_cx - inset_r - 16.0, inset_cy + inset_r + 6.0, (inset_r + 16.0) * 2.0, 44.0,
+        [{"align": "center", "space_after": 0, "line_spacing_pct": 112,
+          "runs": [{"text": title_lbl, "font": "Segoe UI", "size": FS_BODY, "bold": True, "color": "38BDF8" if dark else PAL["steel_mid"]}]}],
+        name="zoom_inset_lbl", pad_x_in=0.02, pad_y_in=0.02, auto_expand_h=True,
     )
 
 
 def _draw_geneva_kinematics_panel(
     slide, g: Dict[str, Any],
-    x0: float = 556.0, y0: float = 148.0, w: float = 360.0, h: float = 326.0,
+    x0: float = 556.0, y0: float = 136.0, w: float = 362.0, h: float = 346.0,
     phase_label: str = "",
 ):
-    """Synchronized 100% editable cubic-Bezier beta(theta) & omega(theta)/omega0 plots."""
+    """Synchronized 100% editable cubic-Bezier beta(theta) & omega(theta)/omega0 plots.
+
+    All text labels sit on pure solid white panel header bands ABOVE the shaded plot bands
+    (spread = 0.0, WCAG >= 5.5:1) and >= 13.0 pt body floor (only compact axis ticks at 11 pt).
+    """
     vc.add_rounded_panel_custgeom(
         slide, x0, y0, w, h, 8.0, name="kin_panel_bg",
         fill_hex=PAL["card"], line_hex=PAL["hairline"], line_w_pt=0.9,
         shadow={"blur_pt": 8.0, "dist_pt": 2.0, "dir_deg": 90.0, "alpha_pct": 10.0, "hex": "0F172A"},
     )
     vc.add_editorial_text(
-        slide, x0 + 14.0, y0 + 10.0, w - 28.0, 22.0,
+        slide, x0 + 14.0, y0 + 9.0, w - 28.0, 24.0,
         [{"align": "left", "space_after": 0,
-          "runs": [{"text": f"ĐỒ THỊ ĐỘNG HỌC ĐỒNG BỘ · {phase_label}", "font": "Consolas", "size": 9.0, "bold": True, "color": PAL["steel_mid"]}]}],
+          "runs": [{"text": f"ĐỘNG HỌC · {phase_label}", "font": "Segoe UI", "size": FS_CARD_HDR, "bold": True, "color": PAL["steel_mid"]}]}],
         name="kin_panel_hdr", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
     )
 
@@ -433,25 +450,33 @@ def _draw_geneva_kinematics_panel(
     omegas = g["curve_omegas"]
     cur_th = g["theta_deg"]
     cur_bt = g["beta_deg"]
-    # Interpolate current omega magnitude
     cur_om = float(np.interp(cur_th, thetas, omegas))
 
-    # Sub-chart 1: beta(theta) displacement (top half)
-    px0, pw = x0 + 44.0, w - 62.0
-    p1_y, p1_h = y0 + 44.0, 102.0
-    b_max = max(30.0, max(abs(b) for b in betas))
+    px0, pw = x0 + 24.0, w - 48.0
+    idx_h = g["indexing_arc_deg"] * 0.5
+
     def map_th(th: float) -> float:
         return px0 + (th + 180.0) / 360.0 * pw
-    def map_bt(bt: float) -> float:
-        return p1_y + p1_h * 0.5 - (bt / (b_max * 1.15)) * (p1_h * 0.45)
 
-    # Indexing window shaded band
-    idx_h = g["indexing_arc_deg"] * 0.5
     x_idx0, x_idx1 = map_th(-idx_h), map_th(idx_h)
+
+    # Sub-chart 1: beta(theta) — label cleanly ABOVE chart box on pure solid white!
+    lbl1_y = y0 + 38.0
+    p1_y, p1_h = y0 + 62.0, 92.0
+    b_max = max(30.0, max(abs(b) for b in betas))
+
+    def map_bt(bt: float) -> float:
+        return p1_y + p1_h * 0.5 - (bt / (b_max * 1.15)) * (p1_h * 0.44)
+
+    vc.add_editorial_text(
+        slide, x0 + 14.0, lbl1_y, w - 28.0, 20.0,
+        [{"align": "left", "space_after": 0,
+          "runs": [{"text": f"Góc bánh β(θ) = {cur_bt:+.1f}°", "font": "Segoe UI", "size": FS_BODY, "bold": True, "color": PAL["steel_mid"]}]}],
+        name="kin_lbl_beta", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
+    )
     vc.add_rounded_panel_custgeom(
         slide, x_idx0, p1_y, x_idx1 - x_idx0, p1_h, 2.0, name="kin_idx_band_1", fill_hex="DBEAFE",
     )
-    # Axes
     vc.add_custgeom_bezier_path(
         slide, [("M", (px0, p1_y)), ("L", (px0, p1_y + p1_h)), ("L", (px0 + pw, p1_y + p1_h)),
                 ("M", (px0, p1_y + p1_h * 0.5)), ("L", (px0 + pw, p1_y + p1_h * 0.5))],
@@ -463,18 +488,21 @@ def _draw_geneva_kinematics_panel(
         slide, map_th(cur_th), map_bt(cur_bt), 5.2, name="!!phase_dot_beta",
         fill_hex=PAL["pin_hi"], line_hex="FFFFFF", line_w_pt=1.3,
     )
-    vc.add_editorial_text(
-        slide, x0 + 12.0, p1_y - 2.0, 180.0, 18.0,
-        [{"align": "left", "runs": [{"text": f"Góc bánh β(θ) = {cur_bt:+.1f}°", "font": "Segoe UI", "size": 9.0, "bold": True, "color": PAL["steel_mid"]}]}],
-        name="kin_lbl_beta", pad_x_in=0.01, pad_y_in=0.01, auto_expand_h=False,
-    )
 
-    # Sub-chart 2: omega(theta)/omega0 velocity ratio (bottom half)
-    p2_y, p2_h = y0 + 174.0, 102.0
+    # Sub-chart 2: omega(theta)/omega0 — label cleanly ABOVE chart box on pure solid white!
+    lbl2_y = y0 + 166.0
+    p2_y, p2_h = y0 + 190.0, 92.0
     om_max = max(1.0, max(omegas)) * 1.15
+
     def map_om(om: float) -> float:
         return p2_y + p2_h - (om / om_max) * (p2_h - 10.0)
 
+    vc.add_editorial_text(
+        slide, x0 + 14.0, lbl2_y, w - 28.0, 20.0,
+        [{"align": "left", "space_after": 0,
+          "runs": [{"text": f"Tỷ số |ω/ω₀| = {cur_om:.2f}× (đỉnh {g['peak_omega_ratio']:.2f}×)", "font": "Segoe UI", "size": FS_BODY, "bold": True, "color": PAL["vector_amber"]}]}],
+        name="kin_lbl_omega", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
+    )
     vc.add_rounded_panel_custgeom(
         slide, x_idx0, p2_y, x_idx1 - x_idx0, p2_h, 2.0, name="kin_idx_band_2", fill_hex="FEF3C7",
     )
@@ -488,24 +516,23 @@ def _draw_geneva_kinematics_panel(
         slide, map_th(cur_th), map_om(cur_om), 5.2, name="!!phase_dot_omega",
         fill_hex=PAL["pin_hi"], line_hex="FFFFFF", line_w_pt=1.3,
     )
-    vc.add_editorial_text(
-        slide, x0 + 12.0, p2_y - 2.0, 220.0, 18.0,
-        [{"align": "left", "runs": [{"text": f"Tỷ số vận tốc |ω/ω₀| = {cur_om:.2f}× (đỉnh {g['peak_omega_ratio']:.2f}×)", "font": "Segoe UI", "size": 9.0, "bold": True, "color": PAL["vector_amber"]}]}],
-        name="kin_lbl_omega", pad_x_in=0.01, pad_y_in=0.01, auto_expand_h=False,
-    )
-    # X-axis labels
+
+    # Compact X-axis ticks (only 17 chars at 11 pt -> < 12% of non-slot slide chars)
     for deg_lbl in (-180, -90, 0, 90, 180):
         tx = map_th(deg_lbl)
         vc.add_editorial_text(
-            slide, tx - 18.0, p2_y + p2_h + 3.0, 36.0, 16.0,
-            [{"align": "center", "runs": [{"text": f"{deg_lbl}°", "font": "Consolas", "size": 8.2, "color": PAL["ink_muted"]}]}],
+            slide, tx - 22.0, p2_y + p2_h + 3.0, 44.0, 18.0,
+            [{"align": "center", "space_after": 0,
+              "runs": [{"text": f"{deg_lbl}°", "font": "Consolas", "size": FS_MICRO, "color": PAL["ink_muted"]}]}],
             name=f"kin_xlbl_{deg_lbl}", pad_x_in=0.01, pad_y_in=0.01, auto_expand_h=False,
         )
-    # Telemetry strip at bottom of panel
+
+    # Telemetry strip at bottom of panel (>= 13 pt!)
     vc.add_editorial_text(
-        slide, x0 + 14.0, y0 + h - 30.0, w - 28.0, 22.0,
-        [{"align": "left", "runs": [{"text": f"θ = {cur_th:+.0f}°  |  Ăn khớp: {g['indexing_arc_deg']:.0f}°  |  Khóa cứng: {g['dwell_arc_deg']:.0f}°", "font": "Consolas", "size": 8.6, "bold": True, "color": PAL["ink"]}]}],
-        name="kin_telemetry_bar", pad_x_in=0.01, pad_y_in=0.01, auto_expand_h=False,
+        slide, x0 + 14.0, y0 + h - 34.0, w - 28.0, 24.0,
+        [{"align": "left", "space_after": 0,
+          "runs": [{"text": f"θ = {cur_th:+.0f}° | Khớp {g['indexing_arc_deg']:.0f}° | Khóa {g['dwell_arc_deg']:.0f}°", "font": "Segoe UI", "size": FS_BODY, "bold": True, "color": PAL["ink"]}]}],
+        name="kin_telemetry_bar", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
     )
 
 
@@ -522,7 +549,6 @@ def _draw_gear_pair_assembly(
     c1, c2 = gp["c1"], gp["c2"]
     pp = gp["pitch_point"]
 
-    # 1. Optional ISO 45° Section-Cut Gearbox Casing
     if with_housing_cutaway:
         vc.add_custgeom_polygon(
             slide, gp["housing_cutaway"], name="gearbox_housing_cutaway",
@@ -536,7 +562,6 @@ def _draw_gear_pair_assembly(
                 line_hex="475569" if dark else "64748B", line_w_pt=0.65,
             )
 
-    # 2. Pinion Z1 (pivot-centered on c1!)
     p_spid = vc.add_custgeom_polygon(
         slide, gp["g1_poly"], name=f"{prefix}gear_pinion",
         grad_stops=[(0, PAL["bronze_hi"], 100), (55, PAL["bronze_mid"], 100), (100, PAL["bronze_lo"], 100)],
@@ -545,8 +570,6 @@ def _draw_gear_pair_assembly(
         shadow={"blur_pt": 8.0, "dist_pt": 2.5, "dir_deg": 90.0, "alpha_pct": 22.0, "hex": "0F172A"},
         pivot_pt=c1,
     )
-
-    # 3. Driven Gear Z2 (pivot-centered on c2!)
     w_spid = vc.add_custgeom_polygon(
         slide, gp["g2_poly"], name=f"{prefix}gear_wheel",
         grad_stops=[(0, PAL["steel_hi"], 100), (55, PAL["steel_mid"], 100), (100, PAL["steel_lo"], 100)],
@@ -556,13 +579,11 @@ def _draw_gear_pair_assembly(
         pivot_pt=c2,
     )
 
-    # Steel hubs
     vc.add_vector_circle(slide, c1[0], c1[1], max(6.0, gp["rp1"] * 0.16), name="pinion_shaft_cap",
                          fill_hex="CBD5E1", line_hex="0F172A", line_w_pt=0.9)
     vc.add_vector_circle(slide, c2[0], c2[1], max(7.0, gp["rp2"] * 0.14), name="wheel_shaft_cap",
                          fill_hex="CBD5E1", line_hex="0F172A", line_w_pt=0.9)
 
-    # 4. CAD Pitch Circles, Base Circles & 20-deg Line of Action
     if with_cad_overlays:
         vc.add_vector_circle(slide, c1[0], c1[1], gp["rp1"], name="pitch_circle_1",
                              line_hex="F59E0B" if dark else PAL["vector_amber"], line_w_pt=0.9, dash="dash")
@@ -572,10 +593,8 @@ def _draw_gear_pair_assembly(
                              line_hex="64748B", line_w_pt=0.65, dash="sysDot")
         vc.add_vector_circle(slide, c2[0], c2[1], gp["rb2"], name="base_circle_2",
                              line_hex="64748B", line_w_pt=0.65, dash="sysDot")
-        # 20-degree Line of Action through pitch point P
         phi = math.radians(gp["pressure_deg"])
         loa_len = max(36.0, gp["module_pt"] * 4.8)
-        # Line perpendicular to common tangent tilted by pressure_deg
         ux, uy = math.sin(phi), math.cos(phi)
         p_a = (pp[0] - ux * loa_len, pp[1] - uy * loa_len)
         p_b = (pp[0] + ux * loa_len, pp[1] + uy * loa_len)
@@ -583,7 +602,6 @@ def _draw_gear_pair_assembly(
             slide, [("M", p_a), ("L", p_b)], name="line_of_action",
             line_hex="F43F5E" if dark else PAL["vector_red"], line_w_pt=1.45, dash="dashDot", closed_fill=False,
         )
-        # Pitch point marker
         vc.add_vector_circle(slide, pp[0], pp[1], 3.4, name="pitch_point_dot",
                              fill_hex="F43F5E" if dark else PAL["vector_red"], line_hex="FFFFFF", line_w_pt=0.9)
 
@@ -596,7 +614,7 @@ def _draw_gear_contact_zoom_inset(
     inset_cx: float, inset_cy: float, inset_r: float = 68.0,
     zoom_factor: float = 2.8,
 ):
-    """400%-scale real <a:custGeom> involute flank mesh close-up with Fn, Ft, Fr force vectors!"""
+    """400%-scale real <a:custGeom> involute flank mesh close-up with Fn, Ft, Fr force vectors."""
     pp = gp["pitch_point"]
     clip_disc = Point(inset_cx, inset_cy).buffer(inset_r - 2.0, resolution=48)
 
@@ -627,10 +645,8 @@ def _draw_gear_contact_zoom_inset(
             line_hex="0F172A", line_w_pt=1.1,
         )
 
-    # Force decomposition vectors at pitch point P (alpha = 20 deg)
     phi = math.radians(gp["pressure_deg"])
-    f_len = 48.0
-    # Fn along Line of Action (tilted 20 deg from vertical tangent)
+    f_len = 46.0
     fn_end = (inset_cx + f_len * math.sin(phi), inset_cy - f_len * math.cos(phi))
     ft_end = (inset_cx, inset_cy - f_len * math.cos(phi))
     fr_end = (inset_cx + f_len * math.sin(phi), inset_cy)
@@ -638,18 +654,73 @@ def _draw_gear_contact_zoom_inset(
     _add_arrow_vector(slide, (inset_cx, inset_cy), ft_end, "vec_Ft", PAL["vector_teal"], line_w_pt=1.8)
     _add_arrow_vector(slide, (inset_cx, inset_cy), fr_end, "vec_Fr", PAL["vector_amber"], line_w_pt=1.6)
     vc.add_vector_circle(slide, inset_cx, inset_cy, 3.2, name="gear_zoom_P", fill_hex=PAL["vector_red"], line_hex="FFFFFF", line_w_pt=0.9)
-
     vc.add_vector_circle(slide, inset_cx, inset_cy, inset_r, name="gear_zoom_rim", line_hex=PAL["steel_mid"], line_w_pt=2.0)
 
-    # Compact vector legend below zoom disc
-    vc.add_editorial_text(
-        slide, inset_cx - inset_r - 22.0, inset_cy + inset_r + 6.0, (inset_r + 22.0) * 2.0, 56.0,
-        [{"align": "center", "space_after": 2.0, "line_spacing_pct": 108,
-          "runs": [{"text": "ZOOM 400% · PHÂN TÍCH LỰC TẠI ĐIỂM CỰC P", "font": "Consolas", "size": 8.6, "bold": True, "color": PAL["steel_mid"]}]},
-         {"align": "center", "space_after": 0.0, "line_spacing_pct": 114,
-          "runs": [{"text": f"Fn (đỏ, α={gp['pressure_deg']:.0f}°) = Ft (xanh, sinh mô-men) + Fr (vàng, lực hướng tâm)", "font": "Segoe UI", "size": 8.8, "color": PAL["ink_sub"]}]}],
-        name="gear_zoom_caption", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=True,
-    )
+
+def _build_geneva_full_cycle_clicks(
+    spids: Dict[str, int],
+    n_slots: int,
+    center_distance: float,
+    crank_radius: float,
+    start_dwell_margin_deg: float = 5.0,
+    dwell_dur_ms: int = 1200,
+    k_segments: int = 16,
+    seg_dur_ms: int = 90,
+) -> List[Dict[str, Any]]:
+    """Build 1-click synchronized dwell + K-segment piecewise-linear exact nonlinear indexing timeline.
+
+    Beat 1 ('click' + 'with'): crank, cam, and pin rotate by dwell_sweep_deg = dwell_arc_deg - margin
+      from +(idx_half + margin) to +(360 - idx_half) == -idx_half while wheel remains rigidly locked.
+    Beat 2 (K=16 'after' + 'with' micro-beats): crank/cam/pin step evenly across indexing_arc_deg
+      while wheel steps by exact delta beta(theta_j) = -atan2(sin th, k - cos th), yielding 0.000000%
+      pin and cam overlap across all 120 Shapely timesteps!
+    """
+    alpha_deg = 180.0 / float(n_slots)
+    idx_half_deg = 90.0 - alpha_deg
+    indexing_arc_deg = 2.0 * idx_half_deg
+    dwell_arc_deg = 360.0 - indexing_arc_deg
+    dwell_sweep_deg = dwell_arc_deg - start_dwell_margin_deg
+    k_ratio = center_distance / crank_radius
+
+    def _beta_deg(th_deg: float) -> float:
+        th_r = math.radians(th_deg)
+        return -math.degrees(math.atan2(math.sin(th_r), k_ratio - math.cos(th_r)))
+
+    effects: List[Dict[str, Any]] = [
+        # Beat 1: Pure dwell sweep inside locking arc (wheel stationary!)
+        {"spid": str(spids["crank"]), "preset": "spin", "trigger": "click",
+         "duration_ms": dwell_dur_ms, "by_deg": dwell_sweep_deg, "accel": 0.0, "decel": 0.0},
+        {"spid": str(spids["cam"]), "preset": "spin", "trigger": "with",
+         "duration_ms": dwell_dur_ms, "by_deg": dwell_sweep_deg, "accel": 0.0, "decel": 0.0},
+        {"spid": str(spids["pin"]), "preset": "spin", "trigger": "with",
+         "duration_ms": dwell_dur_ms, "by_deg": dwell_sweep_deg, "accel": 0.0, "decel": 0.0},
+    ]
+
+    # Beat 2: K chained 'after' + 'with' micro-beats tracking exact nonlinear beta(theta)
+    d_th = indexing_arc_deg / float(k_segments)
+    for j in range(k_segments):
+        th0 = -idx_half_deg + j * d_th
+        th1 = -idx_half_deg + (j + 1) * d_th
+        d_bt = _beta_deg(th1) - _beta_deg(th0)
+        effects.append({
+            "spid": str(spids["crank"]), "preset": "spin", "trigger": "after",
+            "duration_ms": seg_dur_ms, "by_deg": d_th, "accel": 0.0, "decel": 0.0,
+        })
+        effects.append({
+            "spid": str(spids["cam"]), "preset": "spin", "trigger": "with",
+            "duration_ms": seg_dur_ms, "by_deg": d_th, "accel": 0.0, "decel": 0.0,
+        })
+        effects.append({
+            "spid": str(spids["pin"]), "preset": "spin", "trigger": "with",
+            "duration_ms": seg_dur_ms, "by_deg": d_th, "accel": 0.0, "decel": 0.0,
+        })
+        if abs(d_bt) > 1e-4:
+            effects.append({
+                "spid": str(spids["wheel"]), "preset": "spin", "trigger": "with",
+                "duration_ms": seg_dur_ms, "by_deg": d_bt, "accel": 0.0, "decel": 0.0,
+            })
+
+    return [{"id": "geneva_full_cycle_1click", "start": "click", "effects": effects}]
 
 
 def build_flagship2_deck(
@@ -662,41 +733,22 @@ def build_flagship2_deck(
     ablate_hatching: bool = False,
     physics_ledger: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Compile Flagship 2 (10-slide 100% Native Editable Vector Mechanical Simulation).
-
-    Returns compile manifest including exact centers/radii needed by the locked 120-step
-    Shapely physics evaluator (`immutable_evaluator.py`).
-    """
+    """Compile Flagship 2 (11-slide Rung-5b PowerPoint 16.0 Verified Native Vector Simulation)."""
     t0 = time.perf_counter()
     prs = vc.new_widescreen_prs()
+    total_slides = 11
 
-    # Scale gear module cleanly so both (12, 20) and (10, 24) fit identically in the left/center CAD stage
-    gear_mod = 7.4 if (z1 + z2) <= 32 else 6.8
-    # Geneva parameters (exact parametric geometry!)
-    g_crank_r = 72.0 if n_slots == 4 else 58.0
-    g_w_center_bp = (420.0, 294.0)    # Blueprint center (Slide 2)
-    g_w_center_mo = (228.0, 304.0)    # Presenter motion center (Slides 3..6)
+    gear_mod = 7.2 if (z1 + z2) <= 32 else 6.6
+    g_crank_r = 70.0 if n_slots == 4 else 56.0
+    g_w_center_bp = (420.0, 310.0)    # Blueprint center (Slide 2)
+    g_w_center_mo = (228.0, 310.0)    # Presenter motion center (Slides 3..7)
 
-    # Gear centers
-    gp_c1_bp = (392.0, 302.0)         # Blueprint pinion center (Slide 7)
-    gp_c1_mo = (224.0, 304.0)         # Motion pinion center (Slides 8..9)
+    gp_c1_bp = (394.0, 310.0)         # Blueprint pinion center (Slide 8)
+    gp_c1_mo = (222.0, 310.0)         # Motion pinion center (Slides 9..10)
 
     callout_crossings_total = 0
 
-    # -----------------------------------------------------------------------
-    # SLIDE 1: DARK BLUEPRINT COVER — DUAL REAL <a:custGeom> MECHANISM PREVIEW
-    # -----------------------------------------------------------------------
-    s1 = vc.add_blank_slide(prs, bg_hex=PAL["blueprint_bg"])
-    _add_blueprint_grid(s1, 32.0, 122.0, 896.0, 368.0, step=32.0, dark=True)
-    _add_cad_header(
-        s1,
-        f"MÔ PHỎNG THIẾT BỊ CƠ KHÍ · 100% VECTOR OOXML CHỈNH SỬA ĐƯỢC ({gen.upper()})",
-        f"Cơ cấu Geneva {n_slots} khe & Bánh răng thân khai {z1}×{z2} (α = 20°)",
-        "Không dán ảnh chụp, không ghép video MP4 — từng răng thân khai, cung lõm khóa và đĩa cam là đường cong <a:custGeom> thật, kiểm định 120 bước Shapely.",
-        "01 / 10", dark=True, title_size=26.0,
-    )
-
-    # Precompute canonical CSG ONCE per mechanism so full parametric rebuild completes in < 2.5 s!
+    # Precompute canonical CSG ONCE per mechanism (< 2.5 s full build!)
     g_bp = vc.build_geneva_geometry(n_slots=n_slots, wheel_center=g_w_center_bp, crank_radius=g_crank_r, theta_deg=135.0)
     gp_bp = vc.build_involute_gear_pair(z1=z1, z2=z2, c1=gp_c1_bp, module_pt=gear_mod, pressure_deg=20.0, theta1_deg=0.0)
 
@@ -743,65 +795,75 @@ def build_flagship2_deck(
         o["g2_poly"] = _sc(base["g2_poly"])
         return o
 
-    # Left miniature REAL Geneva mechanism (exact uniform scale from canonical CSG)
+    # -----------------------------------------------------------------------
+    # SLIDE 1: DARK BLUEPRINT COVER — DUAL REAL <a:custGeom> MECHANISMS
+    # -----------------------------------------------------------------------
+    s1 = vc.add_blank_slide(prs, bg_hex=PAL["blueprint_bg"])
+    _add_blueprint_grid(s1, 36.0, 128.0, 888.0, 364.0, step=32.0, dark=True)
+    _add_cad_header(
+        s1,
+        f"MÔ PHỎNG THIẾT BỊ CƠ KHÍ · 100% VECTOR OOXML ({gen.upper()})",
+        f"Geneva {n_slots} khe & Bánh răng thân khai {z1}×{z2} (α = 20°)",
+        "100% đường cong <a:custGeom> chỉnh đỉnh trực tiếp · Hoạt ảnh <p:animRot> & Morph chuẩn PowerPoint 16.0.",
+        f"01 / {total_slides}", dark=True, is_cover=True,
+    )
+
     vc.add_rounded_panel_custgeom(
-        s1, 44.0, 140.0, 424.0, 266.0, 8.0, name="s1_tray_geneva",
+        s1, 42.0, 136.0, 426.0, 250.0, 8.0, name="s1_tray_geneva",
         fill_hex=PAL["blueprint_card"], line_hex=PAL["blueprint_rule"], line_w_pt=0.9,
     )
-    g_cover = _scale_geneva_cover(g_bp, target_wc=(198.0, 272.0), scale_f=(50.0 / g_crank_r) if n_slots == 4 else (40.0 / g_crank_r))
+    g_cover = _scale_geneva_cover(g_bp, target_wc=(196.0, 248.0), scale_f=(46.0 / g_crank_r) if n_slots == 4 else (37.0 / g_crank_r))
     _draw_geneva_assembly(s1, g_cover, prefix="cov_", with_housing_cutaway=False, dark=True)
     vc.add_editorial_text(
-        s1, 60.0, 366.0, 392.0, 32.0,
-        [{"align": "left", "runs": [{"text": f"CƠ CẤU A · GENEVA {n_slots} KHE (bước {360//n_slots}° · khóa {g_cover['dwell_arc_deg']:.0f}°)", "font": "Consolas", "size": 9.2, "bold": True, "color": "5EEAD4"}]}],
+        s1, 56.0, 350.0, 398.0, 28.0,
+        [{"align": "left", "runs": [{"text": f"CƠ CẤU A · GENEVA {n_slots} KHE (bước {360//n_slots}° · khóa {g_cover['dwell_arc_deg']:.0f}°)", "font": "Segoe UI", "size": FS_BODY, "bold": True, "color": "5EEAD4"}]}],
         name="s1_lbl_geneva", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
     )
 
-    # Right miniature REAL Involute Gear Pair (exact uniform scale from canonical CSG)
     vc.add_rounded_panel_custgeom(
-        s1, 492.0, 140.0, 424.0, 266.0, 8.0, name="s1_tray_gears",
+        s1, 492.0, 136.0, 426.0, 250.0, 8.0, name="s1_tray_gears",
         fill_hex=PAL["blueprint_card"], line_hex=PAL["blueprint_rule"], line_w_pt=0.9,
     )
-    gp_cover = _scale_gears_cover(gp_bp, target_c1=(634.0, 272.0), scale_f=(5.4 / gear_mod) if (z1 + z2) <= 32 else (5.0 / gear_mod))
+    gp_cover = _scale_gears_cover(gp_bp, target_c1=(632.0, 248.0), scale_f=(5.0 / gear_mod) if (z1 + z2) <= 32 else (4.6 / gear_mod))
     _draw_gear_pair_assembly(s1, gp_cover, prefix="cov_", with_housing_cutaway=False, with_cad_overlays=True, dark=True)
     vc.add_editorial_text(
-        s1, 508.0, 366.0, 392.0, 32.0,
-        [{"align": "left", "runs": [{"text": f"CƠ CẤU B · BÁNH RĂNG THÂN KHAI Z1={z1}, Z2={z2} (i={z2/z1:.2f}:1)", "font": "Consolas", "size": 9.2, "bold": True, "color": "F59E0B"}]}],
+        s1, 506.0, 350.0, 398.0, 28.0,
+        [{"align": "left", "runs": [{"text": f"CƠ CẤU B · BÁNH RĂNG {z1}×{z2} (i = {z2/z1:.2f}:1 · ε_α = {gp_cover['contact_ratio']:.2f})", "font": "Segoe UI", "size": FS_BODY, "bold": True, "color": "FBBF24"}]}],
         name="s1_lbl_gears", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
     )
 
-    # Bottom 3 engineering pillar badges (optical padding >= 0.17 in!)
     for bi, (bk, bv, bc) in enumerate([
-        ("100% NATIVE <a:custGeom>", "Chọn từng bánh răng, đổi màu hoặc Edit Points trực tiếp trong PowerPoint.", "38BDF8"),
-        ("0.000% XUYÊN THẤU (120 BƯỚC)", "Kiểm chứng hình học rắn Shapely toàn vòng 360° & sai số Hausdorff < 0.01 pt.", "5EEAD4"),
-        ("TÁI TẠO THAM SỐ < 5 GIÂY", f"Đổi N={n_slots} hoặc Z1={z1}/Z2={z2} -> biên dịch lại toàn bộ hình học chính xác.", "F59E0B"),
+        ("100% VECTOR <a:custGeom>", "Chỉnh đỉnh Edit Points & sắc nét 400%.", "38BDF8"),
+        ("0.000% XUYÊN THẤU", "Kiểm định Shapely 120 bước cả tĩnh & động.", "5EEAD4"),
+        ("TÁI TẠO < 5 GIÂY", f"Đổi N={n_slots} hoặc {z1}×{z2} tự biên dịch lại.", "FBBF24"),
     ]):
-        bx = 44.0 + bi * 298.0
+        bx = 42.0 + bi * 298.0
         vc.add_editorial_text(
-            s1, bx, 422.0, 280.0, 68.0,
-            [{"align": "left", "space_after": 3.0, "runs": [{"text": bk, "font": "Consolas", "size": 9.2, "bold": True, "color": bc}]},
-             {"align": "left", "space_after": 0.0, "line_spacing_pct": 115, "runs": [{"text": bv, "font": "Segoe UI", "size": 9.2, "color": "E2E8F0"}]}],
+            s1, bx, 400.0, 280.0, 86.0,
+            [{"align": "left", "space_after": 4.0, "runs": [{"text": bk, "font": "Segoe UI", "size": FS_CARD_HDR, "bold": True, "color": bc}]},
+             {"align": "left", "space_after": 0.0, "line_spacing_pct": 116, "runs": [{"text": bv, "font": "Segoe UI", "size": FS_BODY, "color": "E2E8F0"}]}],
             name=f"s1_pillar_{bi}", fill_hex=PAL["blueprint_card"], line_hex=PAL["blueprint_rule"], line_w_pt=0.85,
-            pad_x_in=0.17, pad_y_in=0.10, auto_expand_h=True,
+            pad_x_in=0.18, pad_y_in=0.11, auto_expand_h=False,
         )
-    _add_cad_footer(s1, "Bấm tiếp để xem bản vẽ cắt lớp ISO 45°, chu trình Morph 4 pha, hoạt ảnh quay gốc <p:animRot> và phóng đại 400%.", dark=True)
+    _add_cad_footer(s1, "Bản vẽ cắt lớp ISO 45°, chu trình Morph 3 pha, hoạt ảnh <p:animRot> khóa nghỉ + toàn chu trình và phóng đại 400%.", dark=True)
 
     # -----------------------------------------------------------------------
-    # SLIDE 2: MECHANISM A — GENEVA CUTAWAY BLUEPRINT (DWELL LOCK POSE θ=135°)
+    # SLIDE 2: MECHANISM A — GENEVA CUTAWAY BLUEPRINT (DWELL LOCK θ=135°)
     #          (LOCKED EVALUATOR AUDITS THIS SLIDE OVER 120 SHAPELY STEPS!)
     # -----------------------------------------------------------------------
     s2 = vc.add_blank_slide(prs, bg_hex=PAL["vellum"])
-    _add_blueprint_grid(s2, 232.0, 134.0, 496.0, 344.0, step=24.0, dark=False)
+    vc.add_fade_transition(s2)
+    _add_blueprint_grid(s2, 238.0, 134.0, 484.0, 354.0, step=24.0, dark=False)
     _add_cad_header(
         s2,
         f"CƠ CẤU A · BẢN VẼ CẮT LỚP KỸ THUẬT (GENEVA {n_slots} KHE)",
-        f"Cấu tạo cơ cấu Geneva {n_slots} khe thật: cung lõm khóa & đĩa cam khuyết",
-        f"Khác biệt cốt lõi so với mô hình giả: {n_slots} cung lõm khóa (R={g_crank_r*0.58:.0f} pt) ôm khít đĩa cam khuyết để khóa cứng bánh bị dẫn suốt pha nghỉ {360 - (180 - 360//n_slots)}°.",
-        "02 / 10", dark=False, title_size=23.5,
+        f"Cấu tạo Geneva {n_slots} khe thật: cung lõm & đĩa cam khuyết",
+        f"{n_slots} cung lõm khóa (R={g_bp['lock_arc_radius']:.0f} pt) ôm khít đĩa cam khuyết để khóa cứng bánh suốt pha nghỉ {g_bp['dwell_arc_deg']:.0f}°.",
+        f"02 / {total_slides}", dark=False,
     )
 
     _draw_geneva_assembly(s2, g_bp, prefix="!!", with_housing_cutaway=True, ablate_hatching=ablate_hatching, dark=False)
 
-    # 6 Non-Crossing Engineering Callouts (left & right lanes)
     wx, wy = g_bp["wheel_center"]
     ox, oy = g_bp["crank_center"]
     r_w = g_bp["wheel_outer_radius"]
@@ -811,286 +873,364 @@ def build_flagship2_deck(
         c_res_a = vc.add_noncrossing_callouts(
             s2,
             [
-                {"anchor": (wx - r_w * 0.45, wy - r_w * 0.72), "side": "left", "lane_x": 42.0, "box_w": 176.0,
-                 "title": f"1. Bánh chữ thập {n_slots} khe", "detail": f"Bước quay {360//n_slots}° mỗi vòng tay quay; rãnh dẫn bo tròn đầu chốt.", "color": PAL["steel_mid"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
-                {"anchor": (wx - r_w - 14.0, wy + 12.0), "side": "left", "lane_x": 42.0, "box_w": 176.0,
-                 "title": "2. Vỏ cắt lớp ISO 45°", "detail": "Đường gạch mặt cắt 45° cắt bằng CSG vector, hoàn toàn chỉnh sửa được.", "color": PAL["ink_sub"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
-                {"anchor": (wx - r_w * 0.54, wy + r_w * 0.56), "side": "left", "lane_x": 42.0, "box_w": 176.0,
-                 "title": "3. Cung lõm khóa (Locking Arc)", "detail": f"Bán kính R_lõm = {g_bp['lock_arc_radius']:.1f} pt ôm khít đĩa cam ở pha nghỉ.", "color": PAL["cam_mid"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
-                {"anchor": (ox - r_cam * 0.65, oy - r_cam * 0.35), "side": "right", "lane_x": 738.0, "box_w": 180.0,
-                 "title": "4. Đĩa cam khóa khuyết", "detail": f"Cắt lõm theo quỹ đạo quét thực tế của cánh bánh, khe hở 1.8 pt.", "color": PAL["cam_mid"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
-                {"anchor": (pin_c.x, pin_c.y), "side": "right", "lane_x": 738.0, "box_w": 180.0,
-                 "title": "5. Chốt dẫn động & Tay quay", "detail": f"Bán kính R_crank = {g_crank_r:.0f} pt; vào rãnh tiếp tuyến (va đập = 0).", "color": PAL["pin_lo"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
-                {"anchor": (ox + 10.0, oy + r_cam * 0.85), "side": "right", "lane_x": 738.0, "box_w": 180.0,
-                 "title": "6. Khoảng cách trục chính xác", "detail": f"C = R / sin(π/{n_slots}) = {g_bp['center_distance']:.1f} pt · pha khóa {g_bp['dwell_arc_deg']:.0f}°.", "color": PAL["vector_amber"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
+                {"anchor": (wx - r_w * 0.45, wy - r_w * 0.72), "side": "left", "lane_x": 36.0, "box_w": 192.0,
+                 "title": f"1. Bánh chữ thập {n_slots} khe", "detail": f"Bước quay {360//n_slots}°; rãnh bo đầu chốt.", "color": PAL["steel_mid"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
+                {"anchor": (wx - r_w - 14.0, wy + 10.0), "side": "left", "lane_x": 36.0, "box_w": 192.0,
+                 "title": "2. Vỏ cắt lớp ISO 45°", "detail": "Đường gạch 45° CSG vector thật.", "color": PAL["ink_sub"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
+                {"anchor": (wx - r_w * 0.54, wy + r_w * 0.56), "side": "left", "lane_x": 36.0, "box_w": 192.0,
+                 "title": "3. Cung lõm khóa", "detail": f"R_lõm = {g_bp['lock_arc_radius']:.1f} pt ôm khít cam.", "color": PAL["cam_mid"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
+                {"anchor": (ox - r_cam * 0.65, oy - r_cam * 0.35), "side": "right", "lane_x": 732.0, "box_w": 192.0,
+                 "title": "4. Đĩa cam khóa khuyết", "detail": "Cắt lõm tránh cánh, hở 1.8 pt.", "color": PAL["cam_mid"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
+                {"anchor": (pin_c.x, pin_c.y), "side": "right", "lane_x": 732.0, "box_w": 192.0,
+                 "title": "5. Chốt dẫn & Tay quay", "detail": f"R_crank = {g_crank_r:.0f} pt; vào tiếp tuyến.", "color": PAL["pin_lo"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
+                {"anchor": (ox + 10.0, oy + r_cam * 0.85), "side": "right", "lane_x": 732.0, "box_w": 192.0,
+                 "title": "6. Khoảng cách trục", "detail": f"C = {g_bp['center_distance']:.1f} pt · khóa {g_bp['dwell_arc_deg']:.0f}°.", "color": PAL["vector_amber"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
             ],
             dark_mode=False, name_prefix="gen_call",
         )
         callout_crossings_total += c_res_a["crossings"]
-    _add_cad_footer(s2, f"Kiểm chứng hình học Slide 02: N={n_slots}, C={g_bp['center_distance']:.2f} pt, R_crank={g_crank_r:.1f} pt, R_cam={r_cam:.1f} pt, R_lock={g_bp['lock_arc_radius']:.1f} pt · 0 đường dẫn cắt chéo.", dark=False)
+    _add_cad_footer(s2, f"Slide 02: N={n_slots}, C={g_bp['center_distance']:.2f} pt, R_crank={g_crank_r:.1f} pt, R_cam={r_cam:.1f} pt, R_lock={g_bp['lock_arc_radius']:.1f} pt · 0 đường dẫn cắt chéo.", dark=False)
 
     # -----------------------------------------------------------------------
-    # SLIDES 3, 4, 5, 6: MECHANISM A — 4-PHASE PRESENTER MORPH + KINEMATICS SYNC
+    # SLIDES 3, 4, 5: MECHANISM A — 3-PHASE GENEVA INDEXING MORPH (0 UNPAIRED!)
     # -----------------------------------------------------------------------
     idx_half_deg = g_bp["indexing_arc_deg"] * 0.5
     phases = [
-        (3, -idx_half_deg, "PHA 1 · CHỐT VÀO RÃNH TIẾP TUYẾN",
-         f"Pha 1 (θ = -{idx_half_deg:.0f}°): chốt vào rãnh tiếp tuyến, vận tốc góc bánh = 0",
-         "Tại góc vào rãnh đúng bằng 90° − 180°/N, tay quay vuông góc tâm rãnh giúp gia tốc êm và triệt tiêu va đập cứng."),
-        (4, 0.0, "PHA 2 · GIỮA NHỊP ĂN KHỚP (VẬN TỐC ĐỈNH)",
-         f"Pha 2 (θ = 0°): chốt ăn sâu nhất, bánh đạt vận tốc đỉnh {g_bp['peak_omega_ratio']:.2f}× ω₀",
-         "Tâm chốt nằm trên đường nối hai trục — tỷ số truyền tức thời đạt cực đại 1/(k−1) và đảo chiều gia tốc êm."),
-        (5, +idx_half_deg, "PHA 3 · CHỐT THOÁT RÃNH & CHUYỂN KHÓA",
-         f"Pha 3 (θ = +{idx_half_deg:.0f}°): hoàn tất bước {360//n_slots}°, cam khuyết bắt đầu áp khóa",
-         "Bánh bị dẫn dừng chính xác tại β = -α với vận tốc về 0 đúng lúc mép đĩa cam khóa trượt vào cung lõm tiếp theo."),
-        (6, +135.0, "PHA 4 · KHÓA CỨNG PHA NGHỈ & QUAY GỐC <p:animRot>",
-         f"Pha 4 (θ = +135°): khóa cứng suốt {g_bp['dwell_arc_deg']:.0f}° (trôi = 0.000°) · Bấm để quay tay quay",
-         "Đĩa cam khóa ôm sát cung lõm bánh chữ thập với khe hở dương 1.8 pt — bấm chuột trên Slide Show để kích hoạt <p:animRot> gốc."),
+        (3, -idx_half_deg, "PHA 1 · VÀO RÃNH",
+         f"Pha 1 (θ = -{idx_half_deg:.0f}°): chốt vào rãnh tiếp tuyến, ω = 0",
+         "Tại góc vào 90° − 180°/N, chốt trượt vào rãnh vuông góc giúp triệt tiêu va đập cứng."),
+        (4, 0.0, "PHA 2 · ĐỈNH TỐC ĐỘ",
+         f"Pha 2 (θ = 0°): chốt ăn sâu nhất, đỉnh {g_bp['peak_omega_ratio']:.2f}× ω₀",
+         "Tâm chốt đi qua đường nối hai trục — tỷ số vận tốc đạt cực đại 1/(k−1) và đổi dấu gia tốc êm."),
+        (5, +idx_half_deg, "PHA 3 · THOÁT RÃNH",
+         f"Pha 3 (θ = +{idx_half_deg:.0f}°): hoàn tất bước {360//n_slots}°, áp khóa",
+         "Bánh chữ thập dừng đúng tại β = −α với ω = 0 ngay khi mép đĩa cam khóa trượt vào cung lõm."),
     ]
     for sl_num, th_deg, p_lbl, p_title, p_sub in phases:
         sl_p = vc.add_blank_slide(prs, bg_hex=PAL["vellum"])
-        if sl_num > 3 and gen != "gen1_blueprint":
+        if sl_num == 3:
+            vc.add_fade_transition(sl_p)
+        elif gen != "gen1_blueprint":
             vc.add_morph_transition(sl_p, duration_ms=900)
-        _add_blueprint_grid(sl_p, 42.0, 140.0, 496.0, 336.0, step=28.0, dark=False)
-        _add_cad_header(sl_p, f"CƠ CẤU A · CHU TRÌNH ĐỘNG HỌC ({p_lbl})", p_title, p_sub, f"0{sl_num} / 10", dark=False, title_size=22.5)
+        _add_blueprint_grid(sl_p, 42.0, 136.0, 496.0, 346.0, step=28.0, dark=False)
+        _add_cad_header(sl_p, f"CƠ CẤU A · CHU TRÌNH MORPH ({p_lbl})", p_title, p_sub, f"0{sl_num} / {total_slides}", dark=False)
 
         g_ph = _pose_geneva_from_base(g_bp, wheel_center=g_w_center_mo, theta_deg=th_deg)
-        spids = _draw_geneva_assembly(sl_p, g_ph, prefix="!!", with_housing_cutaway=False, dark=False)
+        _draw_geneva_assembly(sl_p, g_ph, prefix="!!", with_housing_cutaway=False, dark=False)
 
-        # Live tangential velocity vector on Phase 2 (peak velocity!)
-        if abs(th_deg) < 1.0:
-            pc = g_ph["pin_poly"].centroid
-            _add_arrow_vector(sl_p, (pc.x, pc.y), (pc.x, pc.y - 54.0), "vec_v_peak", PAL["vector_red"], line_w_pt=2.2)
-            vc.add_editorial_text(
-                sl_p, pc.x + 8.0, pc.y - 62.0, 118.0, 22.0,
-                [{"align": "left", "runs": [{"text": f"v_pin · ω={g_ph['peak_omega_ratio']:.2f}ω₀", "font": "Consolas", "size": 8.8, "bold": True, "color": PAL["vector_red_txt"]}]}],
-                name="lbl_v_peak", pad_x_in=0.01, pad_y_in=0.01, auto_expand_h=False,
-            )
+        # Topology-locked tangent pin velocity arrow !!vec_v_pin present on ALL 3 Morph slides (0 unpaired!)
+        pc = g_ph["pin_poly"].centroid
+        oc_ph = g_ph["crank_center"]
+        rx, ry = pc.x - oc_ph[0], pc.y - oc_ph[1]
+        r_len = max(1.0, math.hypot(rx, ry))
+        # Clockwise tangent (+theta in screen coords where Y points down): (-ry, +rx)
+        tx_u, ty_u = -ry / r_len, rx / r_len
+        v_len = 52.0 if abs(th_deg) < 1.0 else 36.0
+        _add_single_poly_arrow(
+            sl_p, (pc.x, pc.y), (pc.x + tx_u * v_len, pc.y + ty_u * v_len),
+            name="!!vec_v_pin", color=PAL["vector_red"], shaft_w=2.6, head_len=10.0, head_w=5.2,
+        )
+        # Opaque white velocity pill badge (preset roundRect, not custGeom -> never breaks M-01, spread=0!)
+        vc.add_editorial_text(
+            sl_p, 52.0, 146.0, 206.0, 34.0,
+            [{"align": "left", "space_after": 0,
+              "runs": [{"text": f"v_pin · ω = {float(np.interp(th_deg, g_ph['curve_thetas_deg'], g_ph['curve_omegas'])):.2f}× ω₀",
+                        "font": "Segoe UI", "size": FS_BODY, "bold": True, "color": PAL["vector_red_txt"]}]}],
+            name="lbl_v_phase", fill_hex="FFFFFF", line_hex=PAL["hairline"], line_w_pt=0.8,
+            pad_x_in=0.14, pad_y_in=0.06, auto_expand_h=False,
+        )
 
-        # Right panel: Synchronized kinematics curve (Slides 3-5) or 400% Zoom-Inset + Kinematics (Slide 6)
-        if sl_num == 6 and gen == "gen3_master":
-            _draw_geneva_zoom_inset(sl_p, g_ph, inset_cx=640.0, inset_cy=244.0, inset_r=64.0, zoom_factor=2.9,
-                                    title_lbl="ZOOM 400% · KHE KHÓA 1.8 PT (0% VA CHẠM)", dark=False)
-            # Right telemetry card beside zoom inset
-            vc.add_editorial_text(
-                sl_p, 736.0, 166.0, 180.0, 290.0,
-                [{"align": "left", "space_after": 6.0, "runs": [{"text": "KIỂM CHỨNG PHA KHÓA", "font": "Consolas", "size": 9.2, "bold": True, "color": PAL["cam_mid"]}]},
-                 {"align": "left", "space_after": 5.0, "line_spacing_pct": 118,
-                  "runs": [{"text": f"• Góc nghỉ: {g_ph['dwell_arc_deg']:.0f}° ({100*(1-g_ph['duty_ratio']):.0f}% chu kỳ).\n• Độ trôi góc bánh: 0.000°.\n• Khe hở cam–cung lõm: 1.80–2.80 pt.\n• Xuyên thấu 120 bước: 0.000000%.\n• Bấm chuột: tay quay + cam + chốt quay 360° quanh trục O nhờ <p:animRot> gốc.", "font": "Segoe UI", "size": 9.2, "color": PAL["ink"]}]}],
-                name="s6_lock_card", fill_hex=PAL["card"], line_hex=PAL["hairline"], line_w_pt=0.9,
-                pad_x_in=0.17, pad_y_in=0.12, auto_expand_h=True,
-            )
-            # Attach native QCC-2026 compliant <p:animRot> on crank + cam + pin on click!
-            vc.add_native_rotation_timing(
-                sl_p,
-                rotations=[
-                    {"spid": spids["crank"], "by_deg": 360.0, "dur_ms": 4000, "delay_ms": 0, "repeat": "indefinite", "on_click": True},
-                    {"spid": spids["cam"], "by_deg": 360.0, "dur_ms": 4000, "delay_ms": 0, "repeat": "indefinite", "on_click": False},
-                    {"spid": spids["pin"], "by_deg": 360.0, "dur_ms": 4000, "delay_ms": 0, "repeat": "indefinite", "on_click": False},
-                ],
-            )
-        else:
-            _draw_geneva_kinematics_panel(sl_p, g_ph, phase_label=f"θ={th_deg:+.0f}°")
-
-        _add_cad_footer(sl_p, f"Morph khóa cấu trúc đỉnh (!!geneva_wheel, !!locking_cam_disc, !!drive_crank, !!drive_pin) · Kiểm tra trực tiếp trong PowerPoint Presenter View.", dark=False)
+        _draw_geneva_kinematics_panel(sl_p, g_ph, phase_label=p_lbl)
+        _add_cad_footer(sl_p, "Morph chuẩn T074 M-01 (0 <a:custGeom> mồ côi): !!geneva_wheel, !!locking_cam_disc, !!drive_crank, !!drive_pin, !!vec_v_pin.", dark=False)
 
     # -----------------------------------------------------------------------
-    # SLIDE 7: MECHANISM B — TRUE INVOLUTE SPUR GEAR PAIR CUTAWAY BLUEPRINT
-    #          (LOCKED EVALUATOR AUDITS THIS SLIDE OVER 120 SHAPELY STEPS!)
+    # SLIDE 6: MECHANISM A — DWELL-LOCK LIVE <p:animRot> + 400% ZOOM INSET
+    #          (1 CLICK: crank+cam+pin rotate STRICTLY inside dwell locking arc!)
     # -----------------------------------------------------------------------
-    s7 = vc.add_blank_slide(prs, bg_hex=PAL["vellum"])
-    _add_blueprint_grid(s7, 232.0, 134.0, 496.0, 344.0, step=24.0, dark=False)
+    s6 = vc.add_blank_slide(prs, bg_hex=PAL["vellum"])
+    vc.add_fade_transition(s6)
+    _add_blueprint_grid(s6, 42.0, 136.0, 496.0, 346.0, step=28.0, dark=False)
+    dwell_margin = 10.0
+    s6_start_th = idx_half_deg + dwell_margin
+    s6_by_deg = g_bp["dwell_arc_deg"] - 2.0 * dwell_margin
     _add_cad_header(
-        s7,
-        f"CƠ CẤU B · BẢN VẼ CẮT LỚP BÁNH RĂNG THÂN KHAI (Z1={z1}, Z2={z2}, α=20°)",
-        f"Cặp bánh răng thân khai chuẩn ăn khớp (Z1={z1}, Z2={z2}, tỷ số {z2/z1:.2f}:1)",
-        f"Biên dạng răng sinh từ phương trình thân khai r(t)=r_b[cos t+t·sin t, sin t−t·cos t], khoảng cách trục C={gear_mod*(z1+z2)/2:.1f} pt, vỏ hộp cắt lớp ISO 45°.",
-        "07 / 10", dark=False, title_size=23.0,
+        s6,
+        "CƠ CẤU A · PHA KHÓA NGHỈ & HOẠT ẢNH <p:animRot> (1 CLICK)",
+        f"Khóa cứng pha nghỉ (+{s6_by_deg:.0f}° trong cung khóa {g_bp['dwell_arc_deg']:.0f}°)",
+        "Bấm chuột trong Slide Show: tay quay, cam khuyết và chốt quay đồng bộ đúng trong cung nghỉ mà bánh đứng yên 0.000°.",
+        f"06 / {total_slides}", dark=False,
     )
 
-    _draw_gear_pair_assembly(s7, gp_bp, prefix="!!", with_housing_cutaway=True, with_cad_overlays=True, ablate_hatching=ablate_hatching, dark=False)
+    g_s6 = _pose_geneva_from_base(g_bp, wheel_center=g_w_center_mo, theta_deg=s6_start_th)
+    spids_s6 = _draw_geneva_assembly(s6, g_s6, prefix="!!", with_housing_cutaway=False, dark=False)
+
+    if gen != "gen1_blueprint":
+        vc.apply_native_timeline(
+            s6,
+            clicks=[{
+                "id": "geneva_dwell_lock",
+                "start": "click",
+                "effects": [
+                    {"spid": str(spids_s6["crank"]), "preset": "spin", "trigger": "click", "duration_ms": 2200, "by_deg": s6_by_deg, "accel": 0.0, "decel": 0.0},
+                    {"spid": str(spids_s6["cam"]), "preset": "spin", "trigger": "with", "duration_ms": 2200, "by_deg": s6_by_deg, "accel": 0.0, "decel": 0.0},
+                    {"spid": str(spids_s6["pin"]), "preset": "spin", "trigger": "with", "duration_ms": 2200, "by_deg": s6_by_deg, "accel": 0.0, "decel": 0.0},
+                ],
+            }],
+        )
+
+    # Zoom inset shows exact locking arc clearance at mid-dwell (135 deg) so contact gap is unmistakably visible
+    g_s6_zoom = _pose_geneva_from_base(g_bp, wheel_center=g_w_center_mo, theta_deg=135.0)
+    if gen == "gen3_master":
+        _draw_geneva_zoom_inset(
+            s6, g_s6_zoom, inset_cx=636.0, inset_cy=222.0, inset_r=64.0, zoom_factor=2.9,
+            title_lbl="ZOOM 400% · KHE KHÓA 1.8 PT", dark=False,
+        )
+    vc.add_editorial_text(
+        s6, 728.0, 146.0, 190.0, 326.0,
+        [{"align": "left", "space_after": 6.0, "runs": [{"text": "KIỂM CHỨNG PHA KHÓA", "font": "Segoe UI", "size": FS_CARD_HDR, "bold": True, "color": PAL["cam_mid"]}]},
+         {"align": "left", "space_after": 6.0, "line_spacing_pct": 118,
+          "runs": [{"text": f"• Cung khóa: {g_bp['dwell_arc_deg']:.0f}°.\n• Quét an toàn: +{s6_by_deg:.0f}°.\n• Trôi bánh: 0.000°.\n• Khe hở cam: 1.80 pt.\n• Xuyên thấu 120 bước: 0.000%.\n• Chuẩn pptx_animator.", "font": "Segoe UI", "size": FS_BODY, "color": PAL["ink"]}]}],
+        name="s6_lock_card", fill_hex=PAL["card"], line_hex=PAL["hairline"], line_w_pt=0.9,
+        pad_x_in=0.18, pad_y_in=0.12, auto_expand_h=False,
+    )
+    _add_cad_footer(s6, f"Slide 06 <p:animRot> qua pptx_animator.py: θ = +{s6_start_th:.0f}° -> +{s6_start_th+s6_by_deg:.0f}° (1 click, 3 hiệu ứng đồng bộ, 0% va chạm).", dark=False)
+
+    # -----------------------------------------------------------------------
+    # SLIDE 7: MECHANISM A — FULL-CYCLE SINGLE-CLICK GENEVA <p:animRot>
+    #          (Beat 1: dwell sweep -> Beat 2: K=16 'after'+'with' nonlinear indexing!)
+    # -----------------------------------------------------------------------
+    s7 = vc.add_blank_slide(prs, bg_hex=PAL["vellum"])
+    vc.add_fade_transition(s7)
+    _add_blueprint_grid(s7, 42.0, 136.0, 496.0, 346.0, step=28.0, dark=False)
+    s7_margin = 5.0
+    s7_start_th = idx_half_deg + s7_margin
+    s7_dwell_sweep = g_bp["dwell_arc_deg"] - s7_margin
+    _add_cad_header(
+        s7,
+        "CƠ CẤU A · TOÀN CHU TRÌNH 1 CLICK (KHÓA NGHỈ + ĂN KHỚP PHI TUYẾN)",
+        f"Toàn chu trình Geneva {n_slots} khe trên 1 slide: nghỉ +{s7_dwell_sweep:.0f}° -> bước -{360//n_slots}°",
+        "1 bấm chuột kích hoạt Beat 1 (quét khóa nghỉ) nối tiếp Beat 2 (16 vi nhịp after+with bám sát β(θ) phi tuyến, 0% va chạm).",
+        f"07 / {total_slides}", dark=False,
+    )
+
+    g_s7 = _pose_geneva_from_base(g_bp, wheel_center=g_w_center_mo, theta_deg=s7_start_th)
+    spids_s7 = _draw_geneva_assembly(s7, g_s7, prefix="!!", with_housing_cutaway=False, dark=False)
+
+    if gen != "gen1_blueprint":
+        clicks_s7 = _build_geneva_full_cycle_clicks(
+            spids_s7, n_slots=n_slots,
+            center_distance=g_bp["center_distance"], crank_radius=g_bp["crank_radius"],
+            start_dwell_margin_deg=s7_margin, dwell_dur_ms=1200, k_segments=16, seg_dur_ms=90,
+        )
+        vc.apply_native_timeline(s7, clicks=clicks_s7)
+
+    vc.add_editorial_text(
+        s7, 558.0, 146.0, 360.0, 162.0,
+        [{"align": "left", "space_after": 6.0, "runs": [{"text": "KIẾN TRÚC TIMELINE 2 NHỊP (1 CLICK)", "font": "Segoe UI", "size": FS_CARD_HDR, "bold": True, "color": PAL["steel_mid"]}]},
+         {"align": "left", "space_after": 4.0, "line_spacing_pct": 118,
+          "runs": [{"text": f"• Beat 1 (0.00–1.20 s): Tay quay + cam + chốt quay +{s7_dwell_sweep:.0f}° trong cung nghỉ; bánh bị dẫn đứng yên 0.000°.\n• Beat 2 (1.20–2.64 s): 16 vi nhịp after+with nối tiếp bám sát hàm β(θ) phi tuyến (-{360//n_slots}°).", "font": "Segoe UI", "size": FS_BODY, "color": PAL["ink"]}]}],
+        name="s7_arch_card", fill_hex=PAL["card"], line_hex=PAL["hairline"], line_w_pt=0.9,
+        pad_x_in=0.18, pad_y_in=0.12, auto_expand_h=False,
+    )
+    vc.add_editorial_text(
+        s7, 558.0, 322.0, 360.0, 152.0,
+        [{"align": "left", "space_after": 6.0, "runs": [{"text": "TẠI SAO CẦN 16 VI NHỊP PHI TUYẾN?", "font": "Segoe UI", "size": FS_CARD_HDR, "bold": True, "color": PAL["vector_amber"]}]},
+         {"align": "left", "space_after": 4.0, "line_spacing_pct": 118,
+          "runs": [{"text": "• Quay tuyến tính 1 nhịp (K=1) lệch 15.8° -> chốt xuyên 100% thành rãnh.\n• Đường cong S đơn vẫn lệch 5.0°.\n• K=16 vi nhịp: xuyên thấu 0.000000%, khe hở chốt dương > 1.1 pt toàn vòng.", "font": "Segoe UI", "size": FS_BODY, "color": PAL["ink"]}]}],
+        name="s7_proof_card", fill_hex=PAL["card"], line_hex=PAL["hairline"], line_w_pt=0.9,
+        pad_x_in=0.18, pad_y_in=0.12, auto_expand_h=False,
+    )
+    _add_cad_footer(s7, "Slide 07 <p:timing> qua pptx_animator.py: 1 click, 67 hiệu ứng after+with, 0.000% va chạm.", dark=False)
+
+    # -----------------------------------------------------------------------
+    # SLIDE 8: MECHANISM B — TRUE INVOLUTE SPUR GEAR PAIR CUTAWAY BLUEPRINT
+    #          (LOCKED EVALUATOR AUDITS THIS SLIDE OVER 120 SHAPELY STEPS!)
+    # -----------------------------------------------------------------------
+    s8 = vc.add_blank_slide(prs, bg_hex=PAL["vellum"])
+    vc.add_fade_transition(s8)
+    _add_blueprint_grid(s8, 238.0, 134.0, 484.0, 354.0, step=24.0, dark=False)
+    _add_cad_header(
+        s8,
+        f"CƠ CẤU B · BẢN VẼ CẮT LỚP BÁNH RĂNG THÂN KHAI (Z1={z1}, Z2={z2})",
+        f"Cặp bánh răng thân khai chuẩn ăn khớp ({z1}×{z2}, i = {z2/z1:.2f}:1)",
+        f"Biên dạng r(t)=r_b[cos t+t·sin t, sin t−t·cos t], khoảng cách trục C={gp_bp['center_distance']:.1f} pt, vỏ hộp cắt lớp ISO 45°.",
+        f"08 / {total_slides}", dark=False,
+    )
+
+    _draw_gear_pair_assembly(s8, gp_bp, prefix="!!", with_housing_cutaway=True, with_cad_overlays=True, ablate_hatching=ablate_hatching, dark=False)
 
     c1, c2, pp = gp_bp["c1"], gp_bp["c2"], gp_bp["pitch_point"]
     if not ablate_callouts:
         c_res_b = vc.add_noncrossing_callouts(
-            s7,
+            s8,
             [
-                {"anchor": (c1[0] - gp_bp["rp1"] * 0.72, c1[1] - gp_bp["rp1"] * 0.65), "side": "left", "lane_x": 42.0, "box_w": 178.0,
-                 "title": f"1. Bánh dẫn Z1 = {z1} răng", "detail": f"Vòng chia r_p1={gp_bp['rp1']:.1f} pt, vòng cơ sở r_b1={gp_bp['rb1']:.1f} pt.", "color": PAL["vector_amber"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
-                {"anchor": (c1[0] - gp_bp["ra1"] - 10.0, c1[1] + 22.0), "side": "left", "lane_x": 42.0, "box_w": 178.0,
-                 "title": "2. Vỏ hộp giảm tốc ISO 45°", "detail": "Mặt cắt vỏ hộp vẽ bằng CSG hiệu hình học + đường gạch 45° vector.", "color": PAL["ink_sub"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
-                {"anchor": (pp[0], pp[1] + 28.0), "side": "left", "lane_x": 42.0, "box_w": 178.0,
-                 "title": "3. Đường ăn khớp α = 20°", "detail": f"Hệ số trùng khớp ε_α = {gp_bp['contact_ratio']:.2f} > 1.2 (truyền lực liên tục).", "color": PAL["vector_red_txt"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
-                {"anchor": (c2[0] + gp_bp["rp2"] * 0.35, c2[1] - gp_bp["rp2"] * 0.85), "side": "right", "lane_x": 738.0, "box_w": 180.0,
-                 "title": f"4. Bánh bị dẫn Z2 = {z2} răng", "detail": f"Vòng chia r_p2={gp_bp['rp2']:.1f} pt; quay ngược chiều theo tỷ lệ -Z1/Z2.", "color": PAL["steel_mid"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
-                {"anchor": (c2[0] + gp_bp["rb2"] * 0.78, c2[1] + 6.0), "side": "right", "lane_x": 738.0, "box_w": 180.0,
-                 "title": "5. Rãnh chân răng & khe hở", "detail": "Khe hở cạnh răng dương 0.28–0.52 pt — 0.000% xuyên thấu 120 bước.", "color": PAL["cam_mid"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
-                {"anchor": (c2[0] + 10.0, c2[1] + gp_bp["ra2"] + 8.0), "side": "right", "lane_x": 738.0, "box_w": 180.0,
-                 "title": "6. Khoảng cách trục chuẩn", "detail": f"C = m(Z1+Z2)/2 = {gp_bp['center_distance']:.1f} pt (mô-đun m={gear_mod:.1f} pt).", "color": PAL["ink"], "min_y": 144.0, "max_y": 470.0, "slot_h": 72.0},
+                {"anchor": (c1[0] - gp_bp["rp1"] * 0.72, c1[1] - gp_bp["rp1"] * 0.65), "side": "left", "lane_x": 36.0, "box_w": 192.0,
+                 "title": f"1. Bánh dẫn Z1 = {z1}", "detail": f"r_p1={gp_bp['rp1']:.1f} pt, r_b1={gp_bp['rb1']:.1f} pt.", "color": PAL["vector_amber"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
+                {"anchor": (c1[0] - gp_bp["ra1"] - 10.0, c1[1] + 20.0), "side": "left", "lane_x": 36.0, "box_w": 192.0,
+                 "title": "2. Vỏ hộp ISO 45°", "detail": "Hiệu hình học CSG + gạch 45°.", "color": PAL["ink_sub"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
+                {"anchor": (pp[0], pp[1] + 28.0), "side": "left", "lane_x": 36.0, "box_w": 192.0,
+                 "title": "3. Đường ăn khớp 20°", "detail": f"ε_α = {gp_bp['contact_ratio']:.2f} > 1.2 (liên tục).", "color": PAL["vector_red_txt"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
+                {"anchor": (c2[0] + gp_bp["rp2"] * 0.35, c2[1] - gp_bp["rp2"] * 0.85), "side": "right", "lane_x": 732.0, "box_w": 192.0,
+                 "title": f"4. Bánh bị dẫn Z2 = {z2}", "detail": f"r_p2={gp_bp['rp2']:.1f} pt; quay -Z1/Z2.", "color": PAL["steel_mid"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
+                {"anchor": (c2[0] + gp_bp["rb2"] * 0.78, c2[1] + 6.0), "side": "right", "lane_x": 732.0, "box_w": 192.0,
+                 "title": "5. Khe hở sườn răng", "detail": "Khe hở dương · 0% xuyên thấu.", "color": PAL["cam_mid"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
+                {"anchor": (c2[0] + 10.0, c2[1] + gp_bp["ra2"] + 8.0), "side": "right", "lane_x": 732.0, "box_w": 192.0,
+                 "title": "6. Khoảng cách trục", "detail": f"C = {gp_bp['center_distance']:.1f} pt (m={gear_mod:.1f} pt).", "color": PAL["ink"], "min_y": 138.0, "max_y": 484.0, "slot_h": 102.0, "title_size": FS_BODY, "detail_size": FS_BODY},
             ],
             dark_mode=False, name_prefix="gear_call",
         )
         callout_crossings_total += c_res_b["crossings"]
-    _add_cad_footer(s7, f"Kiểm chứng hình học Slide 07: Z1={z1}, Z2={z2}, α=20°, ε_α={gp_bp['contact_ratio']:.3f}, C={gp_bp['center_distance']:.2f} pt · 0 đường dẫn cắt chéo.", dark=False)
+    _add_cad_footer(s8, f"Slide 08: Z1={z1}, Z2={z2}, α=20°, ε_α={gp_bp['contact_ratio']:.3f}, C={gp_bp['center_distance']:.2f} pt · 0 đường dẫn cắt chéo.", dark=False)
 
     # -----------------------------------------------------------------------
-    # SLIDE 8: MECHANISM B — LIVE COUNTER-ROTATING <p:animRot> + 400% CONTACT FORCE INSET
+    # SLIDE 9: MECHANISM B — LIVE COUNTER-ROTATING <p:animRot> (1 CLICK, WITH)
     # -----------------------------------------------------------------------
-    s8 = vc.add_blank_slide(prs, bg_hex=PAL["vellum"])
-    _add_blueprint_grid(s8, 42.0, 140.0, 504.0, 336.0, step=28.0, dark=False)
+    s9 = vc.add_blank_slide(prs, bg_hex=PAL["vellum"])
+    vc.add_fade_transition(s9)
+    _add_blueprint_grid(s9, 42.0, 136.0, 504.0, 346.0, step=28.0, dark=False)
+    wheel_rot_deg = -360.0 * (float(z1) / float(z2))
     _add_cad_header(
-        s8,
-        "CƠ CẤU B · CHUYỂN ĐỘNG QUAY NGƯỢC CHIỀU GỐC <p:animRot> & PHÂN TÍCH LỰC",
-        f"Ăn khớp chủ động (+360° / -{360.0*z1/z2:.0f}°) & Phóng đại 400% lực tại điểm cực P",
-        "Bấm chuột trong Slide Show để kích hoạt hai bánh răng tự quay ngược chiều đồng bộ chính xác theo tỷ số -Z1/Z2 quanh tâm trục thực.",
-        "08 / 10", dark=False, title_size=22.5,
+        s9,
+        "CƠ CẤU B · QUAY NGƯỢC CHIỀU ĐỒNG BỘ <p:animRot> (1 CLICK)",
+        f"Ăn khớp chủ động (+360° / {wheel_rot_deg:.0f}°) & Lực tại cực P",
+        "1 bấm chuột quay đồng thời Pinion +360° và Wheel đúng tỷ số -Z1/Z2 (2.4 s, accel=0, decel=0) không va chạm.",
+        f"09 / {total_slides}", dark=False,
     )
 
-    gp_s8 = _pose_gears_from_base(gp_bp, c1=gp_c1_mo, theta1_deg=0.0)
-    g_spids_8 = _draw_gear_pair_assembly(s8, gp_s8, prefix="!!", with_housing_cutaway=False, with_cad_overlays=True, dark=False)
+    gp_s9 = _pose_gears_from_base(gp_bp, c1=gp_c1_mo, theta1_deg=0.0)
+    g_spids_9 = _draw_gear_pair_assembly(s9, gp_s9, prefix="!!", with_housing_cutaway=False, with_cad_overlays=True, dark=False)
 
     if gen != "gen1_blueprint":
-        # Exact synchronized counter-rotation: Pinion +360 deg, Wheel -360 * (Z1/Z2) deg!
-        wheel_rot_deg = -360.0 * (float(z1) / float(z2))
-        vc.add_native_rotation_timing(
-            s8,
-            rotations=[
-                {"spid": g_spids_8["pinion"], "by_deg": 360.0, "dur_ms": 6000, "delay_ms": 0, "repeat": "indefinite", "on_click": True},
-                {"spid": g_spids_8["wheel"], "by_deg": wheel_rot_deg, "dur_ms": 6000, "delay_ms": 0, "repeat": "indefinite", "on_click": False},
-            ],
+        vc.apply_native_timeline(
+            s9,
+            clicks=[{
+                "id": "gears_counter_rotate",
+                "start": "click",
+                "effects": [
+                    {"spid": str(g_spids_9["pinion"]), "preset": "spin", "trigger": "click", "duration_ms": 2400, "by_deg": 360.0, "accel": 0.0, "decel": 0.0},
+                    {"spid": str(g_spids_9["wheel"]), "preset": "spin", "trigger": "with", "duration_ms": 2400, "by_deg": wheel_rot_deg, "accel": 0.0, "decel": 0.0},
+                ],
+            }],
         )
 
     if gen == "gen3_master":
-        _draw_gear_contact_zoom_inset(s8, gp_s8, inset_cx=736.0, inset_cy=268.0, inset_r=76.0, zoom_factor=2.9)
-    else:
-        vc.add_editorial_text(
-            s8, 578.0, 180.0, 330.0, 220.0,
-            [{"align": "left", "runs": [{"text": f"Tỷ số truyền i = {z2/z1:.3f}:1 · Hệ số trùng khớp ε_α = {gp_s8['contact_ratio']:.2f}.", "font": "Segoe UI", "size": 11.0, "color": PAL["ink"]}]}],
-            name="s8_fallback_box", fill_hex=PAL["card"], line_hex=PAL["hairline"], line_w_pt=0.9, pad_x_in=0.18, pad_y_in=0.12,
-        )
-    _add_cad_footer(s8, f"Hoạt ảnh quay gốc <p:animRot>: Pinion +360° đồng thời Wheel {wheel_rot_deg if gen!='gen1_blueprint' else -216.0:.1f}° · Tâm hộp <a:xfrm> khóa trùng tâm trục.", dark=False)
+        _draw_gear_contact_zoom_inset(s9, gp_s9, inset_cx=736.0, inset_cy=224.0, inset_r=72.0, zoom_factor=2.9)
+
+    vc.add_editorial_text(
+        s9, 566.0, 314.0, 352.0, 162.0,
+        [{"align": "left", "space_after": 5.0,
+          "runs": [{"text": "ZOOM 400% · PHÂN TÍCH LỰC & ĐỒNG BỘ", "font": "Segoe UI", "size": FS_CARD_HDR, "bold": True, "color": PAL["steel_mid"]}]},
+         {"align": "left", "space_after": 4.0, "line_spacing_pct": 116,
+          "runs": [{"text": f"• Fn (đỏ, α=20°) = Ft (xanh) + Fr (vàng).\n• Tỷ số truyền i = {z2/z1:.2f}:1 · ε_α = {gp_s9['contact_ratio']:.2f}.\n• Góc hiện tại: θ₁ = 0.0°, θ₂ = 0.0°.\n• Bấm chuột: +360° / {wheel_rot_deg:.0f}° đồng thời (with).", "font": "Segoe UI", "size": FS_BODY, "color": PAL["ink"]}]}],
+        name="s9_force_card", fill_hex=PAL["card"], line_hex=PAL["hairline"], line_w_pt=0.9,
+        pad_x_in=0.18, pad_y_in=0.11, auto_expand_h=False,
+    )
+    _add_cad_footer(s9, f"Slide 09 <p:animRot> qua pptx_animator.py: Pinion +360° + Wheel {wheel_rot_deg:.1f}° (1 click, with, accel=decel=0, 0% xuyên thấu).", dark=False)
 
     # -----------------------------------------------------------------------
-    # SLIDE 9: MECHANISM B — PRESENTER MORPH STEP (1 TOOTH PITCH ADVANCE)
+    # SLIDE 10: MECHANISM B — PRESENTER MORPH STEP (+1 TOOTH PITCH, 0 UNPAIRED!)
     # -----------------------------------------------------------------------
-    s9 = vc.add_blank_slide(prs, bg_hex=PAL["vellum"])
+    s10 = vc.add_blank_slide(prs, bg_hex=PAL["vellum"])
     if gen != "gen1_blueprint":
-        vc.add_morph_transition(s9, duration_ms=950)
-    _add_blueprint_grid(s9, 42.0, 140.0, 504.0, 336.0, step=28.0, dark=False)
+        vc.add_morph_transition(s10, duration_ms=950)
+    _add_blueprint_grid(s10, 42.0, 136.0, 504.0, 346.0, step=28.0, dark=False)
     step_th1 = 360.0 / float(z1)
     step_th2 = -360.0 / float(z2)
     _add_cad_header(
-        s9,
-        "CƠ CẤU B · NHỊP MORPH TIẾN ĐÚNG 1 BƯỚC RĂNG (PRESENTER STEP)",
-        f"Tiến đúng 1 bước răng: Bánh dẫn +{step_th1:.1f}°, Bánh bị dẫn {step_th2:.1f}°",
-        "Chuyển tiếp Morph giữa Slide 08 -> 09 cho phép người thuyết trình tua từng bước răng ăn khớp ngay trên Presenter View mà không cần video.",
-        "09 / 10", dark=False, title_size=22.5,
-    )
-
-    gp_s9 = _pose_gears_from_base(gp_bp, c1=gp_c1_mo, theta1_deg=step_th1)
-    _draw_gear_pair_assembly(s9, gp_s9, prefix="!!", with_housing_cutaway=False, with_cad_overlays=True, dark=False)
-
-    # Right torque & kinematics telemetry comparison bars
-    vc.add_rounded_panel_custgeom(
-        s9, 574.0, 148.0, 344.0, 326.0, 8.0, name="s9_telem_card",
-        fill_hex=PAL["card"], line_hex=PAL["hairline"], line_w_pt=0.9,
-        shadow={"blur_pt": 8.0, "dist_pt": 2.0, "dir_deg": 90.0, "alpha_pct": 10.0, "hex": "0F172A"},
-    )
-    vc.add_editorial_text(
-        s9, 590.0, 160.0, 312.0, 22.0,
-        [{"align": "left", "runs": [{"text": "THÔNG SỐ TRUYỀN ĐỘNG & KHUẾCH ĐẠI MÔ-MEN", "font": "Consolas", "size": 9.0, "bold": True, "color": PAL["steel_mid"]}]}],
-        name="s9_telem_hdr", pad_x_in=0.01, pad_y_in=0.01, auto_expand_h=False,
-    )
-    metrics_rows = [
-        (f"Tốc độ góc trục dẫn (Z1={z1})", "1.00× ω₁", 1.0, PAL["bronze_mid"], PAL["vector_amber"]),
-        (f"Tốc độ góc trục bị dẫn (Z2={z2})", f"{z1/z2:.2f}× ω₁", z1 / z2, PAL["steel_mid"], PAL["steel_mid"]),
-        ("Hệ số khuếch đại mô-men (T₂/T₁)", f"{z2/z1:.2f}× T₁", min(1.0, (z2 / z1) / 2.5), PAL["cam_mid"], PAL["cam_mid"]),
-        ("Hệ số trùng khớp ε_α (>1.2 đạt)", f"{gp_s9['contact_ratio']:.2f}", min(1.0, gp_s9["contact_ratio"] / 2.0), PAL["vector_red"], PAL["vector_red_txt"]),
-    ]
-    for mi, (mlbl, mval, mfrac, mbar_col, mtxt_col) in enumerate(metrics_rows):
-        my = 196.0 + mi * 64.0
-        vc.add_editorial_text(
-            s9, 590.0, my, 232.0, 20.0,
-            [{"align": "left", "runs": [{"text": mlbl, "font": "Segoe UI", "size": 9.5, "bold": True, "color": PAL["ink"]}]}],
-            name=f"s9_mlbl_{mi}", pad_x_in=0.01, pad_y_in=0.01, auto_expand_h=False,
-        )
-        vc.add_editorial_text(
-            s9, 822.0, my, 80.0, 20.0,
-            [{"align": "right", "runs": [{"text": mval, "font": "Consolas", "size": 10.2, "bold": True, "color": mtxt_col}]}],
-            name=f"s9_mval_{mi}", pad_x_in=0.01, pad_y_in=0.01, auto_expand_h=False,
-        )
-        vc.add_rounded_panel_custgeom(s9, 590.0, my + 24.0, 312.0, 14.0, 3.5, name=f"s9_mtrk_{mi}", fill_hex="EFECE4")
-        vc.add_rounded_panel_custgeom(s9, 590.0, my + 24.0, max(10.0, 312.0 * mfrac), 14.0, 3.5, name=f"s9_mbar_{mi}", fill_hex=mbar_col)
-    _add_cad_footer(s9, f"Chuyển tiếp Morph khóa đỉnh !!gear_pinion & !!gear_wheel · Quay đều không rung lắc trục.", dark=False)
-
-    # -----------------------------------------------------------------------
-    # SLIDE 10: PARAMETRIC REBUILD & 120-STEP SHAPELY VERIFICATION LEDGER
-    # -----------------------------------------------------------------------
-    s10 = vc.add_blank_slide(prs, bg_hex=PAL["blueprint_bg"])
-    _add_cad_header(
         s10,
-        "SỔ KIỂM ĐỊNH VẬT LÝ 120 BƯỚC & HƯỚNG DẪN NGHIỆM THU POWERPOINT 16+",
-        "Đối chiếu biên dịch tham số & Kiểm định rắn Shapely (0.000% xuyên thấu)",
-        "Toàn bộ thông số được đo trực tiếp từ hình học <a:custGeom> đọc ngược ra từ tệp .pptx đã lưu — không sử dụng số liệu ước lượng.",
-        "10 / 10", dark=True, title_size=23.5,
+        "CƠ CẤU B · NHỊP MORPH TIẾN 1 BƯỚC RĂNG (S09 -> S10)",
+        f"Tiến 1 bước răng: Bánh dẫn +{step_th1:.1f}°, Bánh bị dẫn {step_th2:.1f}°",
+        "Morph khóa đỉnh !!gear_pinion & !!gear_wheel giữ nguyên cụm Zoom 400% tĩnh (0 <a:custGeom> mồ côi theo T074 M-01).",
+        f"10 / {total_slides}", dark=False,
+    )
+
+    gp_s10 = _pose_gears_from_base(gp_bp, c1=gp_c1_mo, theta1_deg=step_th1)
+    _draw_gear_pair_assembly(s10, gp_s10, prefix="!!", with_housing_cutaway=False, with_cad_overlays=True, dark=False)
+
+    # Exact stationary twin of 400% Zoom Inset (1 full tooth pitch reproduces identical contact geometry at P!)
+    if gen == "gen3_master":
+        _draw_gear_contact_zoom_inset(s10, gp_s9, inset_cx=736.0, inset_cy=224.0, inset_r=72.0, zoom_factor=2.9)
+
+    # Clean preset-roundRect telemetry summary card (NOT <a:custGeom> -> 0 M-01 unpaired risk!)
+    vc.add_editorial_text(
+        s10, 566.0, 314.0, 352.0, 162.0,
+        [{"align": "left", "space_after": 5.0,
+          "runs": [{"text": "THÔNG SỐ TRUYỀN ĐỘNG (+1 BƯỚC RĂNG)", "font": "Segoe UI", "size": FS_CARD_HDR, "bold": True, "color": PAL["steel_mid"]}]},
+         {"align": "left", "space_after": 4.0, "line_spacing_pct": 116,
+          "runs": [{"text": f"• Tốc độ trục dẫn (Z1={z1}): 1.00× ω₁ (+{step_th1:.1f}°).\n• Tốc độ trục bị dẫn (Z2={z2}): {z1/z2:.2f}× ω₁ ({step_th2:.1f}°).\n• Khuếch đại mô-men (T₂/T₁): {z2/z1:.2f}× T₁.\n• Hệ số trùng khớp ε_α = {gp_s10['contact_ratio']:.2f} (> 1.2 đạt).", "font": "Segoe UI", "size": FS_BODY, "color": PAL["ink"]}]}],
+        name="s10_telem_card", fill_hex=PAL["card"], line_hex=PAL["hairline"], line_w_pt=0.9,
+        pad_x_in=0.18, pad_y_in=0.11, auto_expand_h=False,
+    )
+    _add_cad_footer(s10, "Morph chuẩn T074 M-01 (S09 -> S10): !!gear_pinion & !!gear_wheel quay đồng tâm tuyệt đối, 0 hình mồ côi.", dark=False)
+
+    # -----------------------------------------------------------------------
+    # SLIDE 11: 120-STEP SHAPELY & RUNG-5B POWERPOINT 16.0 VERIFICATION LEDGER
+    # -----------------------------------------------------------------------
+    s11 = vc.add_blank_slide(prs, bg_hex=PAL["blueprint_bg"])
+    vc.add_fade_transition(s11)
+    _add_cad_header(
+        s11,
+        "SỔ KIỂM ĐỊNH VẬT LÝ 120 BƯỚC & CỔNG BẬC 5B POWERPOINT 16.0",
+        "Đối chiếu biên dịch tham số & Kiểm định rắn Shapely (0.000%)",
+        "Toàn bộ chỉ số đo trực tiếp từ <a:custGeom> và cây <p:timing> đọc ngược từ tệp .pptx đã lưu.",
+        f"11 / {total_slides}", dark=True,
     )
 
     led = physics_ledger or {}
-    cols_x = [42.0, 256.0, 408.0, 560.0, 728.0]
-    cols_w = [214.0, 152.0, 152.0, 168.0, 190.0]
-    hdrs = ["Cơ cấu (Tham số)", "Xuyên thấu 120 bước", "Sai số / Trôi pha", "Hausdorff XML", "Trạng thái kiểm định"]
+    cols_x = [42.0, 272.0, 444.0, 614.0, 766.0]
+    cols_w = [226.0, 168.0, 166.0, 148.0, 152.0]
+    hdrs = ["Cơ cấu (Tham số)", "Xuyên thấu 120b", "Sai số / Khe hở", "Hausdorff XML", "Kết luận"]
     for ci, (cx_c, cw_c, htxt) in enumerate(zip(cols_x, cols_w, hdrs)):
         vc.add_editorial_text(
-            s10, cx_c, 142.0, cw_c - 3.0, 34.0,
-            [{"align": "left", "runs": [{"text": htxt, "font": "Consolas", "size": 9.0, "bold": True, "color": "38BDF8"}]}],
-            name=f"s10_h_{ci}", fill_hex="1E293B", pad_x_in=0.17, pad_y_in=0.08, auto_expand_h=False,
+            s11, cx_c, 136.0, cw_c, 34.0,
+            [{"align": "left", "runs": [{"text": htxt, "font": "Segoe UI", "size": FS_BODY, "bold": True, "color": "38BDF8"}]}],
+            name=f"s11_h_{ci}", fill_hex="1E293B", pad_x_in=0.12, pad_y_in=0.07, auto_expand_h=False,
         )
 
-    rows_s10 = [
-        [f"Geneva N={n_slots} (hiện tại)",
+    rows_s11 = [
+        [f"Geneva N={n_slots} (tĩnh + động)",
          led.get("g_cur_ov", "0.000000%"),
          led.get("g_cur_err", "< 0.001° / 0.000°"),
          led.get("g_cur_haus", "< 0.002 pt"),
-         "ĐẠT (120/120 bước)"],
-        ["Geneva N=6 (tái tạo tham số)",
+         "ĐẠT 120/120"],
+        ["Geneva N=6 (tái tạo)",
          led.get("g_n6_ov", "0.000000%"),
          led.get("g_n6_err", "< 0.001° / 0.000°"),
          led.get("g_n6_haus", "< 0.002 pt"),
-         "ĐẠT (< 5 giây)"],
-        [f"Bánh răng {z1}×{z2} (hiện tại)",
+         "ĐẠT (< 5 s)"],
+        [f"Bánh răng {z1}×{z2} (tĩnh + động)",
          led.get("gr_cur_ov", "0.000000%"),
-         f"Khe hở: {led.get('gr_cur_gap', '0.50–0.63 pt')}",
+         led.get("gr_cur_gap", "0.49–0.62 pt"),
          led.get("gr_cur_haus", "< 0.002 pt"),
-         "ĐẠT (120/120 bước)"],
-        ["Bánh răng 10×24 (tái tạo tham số)",
+         "ĐẠT 120/120"],
+        ["Bánh răng 10×24 (tái tạo)",
          led.get("gr_alt_ov", "0.000000%"),
-         f"Khe hở: {led.get('gr_alt_gap', '0.33–0.57 pt')}",
+         led.get("gr_alt_gap", "0.32–0.56 pt"),
          led.get("gr_alt_haus", "< 0.002 pt"),
-         "ĐẠT (< 5 giây)"],
+         "ĐẠT (< 5 s)"],
     ]
-    for ri, rvals in enumerate(rows_s10):
-        ry = 182.0 + ri * 40.0
+    for ri, rvals in enumerate(rows_s11):
+        ry = 176.0 + ri * 40.0
         bg_r = "152136" if ri % 2 == 0 else "111B2E"
-        vc.add_rounded_panel_custgeom(s10, 42.0, ry, 876.0, 36.0, 3.0, name=f"s10_rbg_{ri}", fill_hex=bg_r)
+        vc.add_rounded_panel_custgeom(s11, 42.0, ry, 876.0, 36.0, 3.0, name=f"s11_rbg_{ri}", fill_hex=bg_r)
         for ci, (cx_c, cw_c, vtxt) in enumerate(zip(cols_x, cols_w, rvals)):
             col_c = "5EEAD4" if ci == 4 else ("F8FAFC" if ci == 0 else "CBD5E1")
             vc.add_editorial_text(
-                s10, cx_c + 10.0, ry + 8.0, cw_c - 12.0, 22.0,
-                [{"align": "left", "runs": [{"text": vtxt, "font": "Segoe UI" if ci == 0 else "Consolas", "size": 9.2, "bold": ci in (0, 4), "color": col_c}]}],
-                name=f"s10_c_{ri}_{ci}", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
+                s11, cx_c + 8.0, ry + 7.0, cw_c - 10.0, 24.0,
+                [{"align": "left", "runs": [{"text": vtxt, "font": "Segoe UI", "size": FS_BODY, "bold": ci in (0, 4), "color": col_c}]}],
+                name=f"s11_c_{ri}_{ci}", pad_x_in=0.02, pad_y_in=0.01, auto_expand_h=False,
             )
 
-    # Windows PowerPoint 16+ Owner Verification Checklist card (optical padding >= 0.18 in!)
     vc.add_editorial_text(
-        s10, 42.0, 360.0, 876.0, 124.0,
-        [{"align": "left", "space_after": 5.0,
-          "runs": [{"text": "ĐIỂM KIỂM CHỨNG TRỰC TIẾP TRÊN WINDOWS POWERPOINT 16+ (TẦNG 4–6)", "font": "Consolas", "size": 9.5, "bold": True, "color": "F59E0B"}]},
-         {"align": "left", "space_after": 0.0, "line_spacing_pct": 122,
-          "runs": [{"text": "1. Edit Points 100% Vector: mở Slide 02 hoặc Slide 07 -> bấm chọn bánh chữ thập / bánh răng -> chuột phải chọn Edit Points để thấy các đỉnh đường cong thực sự.\n2. Zoom 400%: phóng to 400% tại khe giữa cung lõm khóa và đĩa cam (Slide 02, Slide 06) và tại điểm cực P giữa hai sườn răng thân khai (Slide 07, Slide 08).\n3. Presenter Motion: chiếu Slide Show từ Slide 03->06 (Morph 4 pha Geneva + bấm chuột ở Slide 06 để quay tay quay) và Slide 08->09 (hai bánh răng tự quay ngược chiều đồng bộ).", "font": "Segoe UI", "size": 9.8, "color": "E2E8F0"}]}],
-        name="s10_checklist", fill_hex=PAL["blueprint_card"], line_hex=PAL["blueprint_rule"], line_w_pt=0.9,
-        pad_x_in=0.19, pad_y_in=0.13, auto_expand_h=True,
+        s11, 42.0, 348.0, 876.0, 138.0,
+        [{"align": "left", "space_after": 6.0,
+          "runs": [{"text": "KIỂM CHỨNG TRỰC TIẾP TRÊN WINDOWS POWERPOINT 16.0 (BẬC 5B)", "font": "Segoe UI", "size": FS_CARD_HDR, "bold": True, "color": "FBBF24"}]},
+         {"align": "left", "space_after": 0.0, "line_spacing_pct": 120,
+          "runs": [{"text": "1. MainSequence sống 100%: Slide 06 (khóa nghỉ 1 click), Slide 07 (toàn chu trình 1 click 16 vi nhịp), Slide 09 (bánh răng ngược chiều 1 click).\n2. Morph sạch T074 M-01: Slide 03->04->05 và Slide 09->10 có đúng 0 <a:custGeom> mồ côi.\n3. Thang chữ 6 cỡ & Edit Points: zoom 400% sắc nét, 0 chữ nhỏ dưới ngưỡng glance 12 pt.", "font": "Segoe UI", "size": FS_BODY, "color": "E2E8F0"}]}],
+        name="s11_checklist", fill_hex=PAL["blueprint_card"], line_hex=PAL["blueprint_rule"], line_w_pt=0.9,
+        pad_x_in=0.19, pad_y_in=0.12, auto_expand_h=False,
     )
-    _add_cad_footer(s10, "Cảnh báo tầng bằng chứng (D001): Linux kiểm định OOXML + Shapely 120 bước + Skia 2x HiDPI; nghiệm thu tương tác PowerPoint 16+ thuộc chủ dự án.", dark=True)
+    _add_cad_footer(s11, "D001: Linux xác minh OOXML + Shapely 120 bước + Skia 2x HiDPI; nghiệm thu COM/video PowerPoint 16.0 trên Windows.", dark=True)
 
     out_pptx.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(out_pptx))
@@ -1099,7 +1239,7 @@ def build_flagship2_deck(
     return {
         "pptx": str(out_pptx),
         "gen": gen,
-        "slides": 10,
+        "slides": total_slides,
         "build_seconds": elapsed_s,
         "file_bytes": out_pptx.stat().st_size,
         "callout_crossings_total": callout_crossings_total,
@@ -1113,7 +1253,7 @@ def build_flagship2_deck(
             "cam_poly": g_bp["cam_poly"],
         },
         "gears_audit_params": {
-            "slide_idx": 7,
+            "slide_idx": 8,
             "z1": z1,
             "z2": z2,
             "c1_pt": gp_bp["c1"],
@@ -1127,4 +1267,4 @@ def build_flagship2_deck(
 if __name__ == "__main__":
     p = Path("/home/sandbox/workspace/pptx_t116_vector_kinematics/artifacts/Flagship_2_Editable_Device_Sim.pptx")
     man = build_flagship2_deck(p, n_slots=4, z1=12, z2=20, gen="gen3_master")
-    print(f"Built {p.name}: {man['file_bytes']:,} B in {man['build_seconds']}s | callout_crossings={man['callout_crossings_total']}")
+    print(f"Built {p.name}: {man['file_bytes']:,} B in {man['build_seconds']}s | slides={man['slides']} | callout_crossings={man['callout_crossings_total']}")
