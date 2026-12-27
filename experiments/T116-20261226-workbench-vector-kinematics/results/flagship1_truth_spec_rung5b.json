@@ -1,0 +1,163 @@
+{
+  "facts": [
+    {
+      "id": "intake",
+      "kind": "quantity",
+      "entity_aliases": [
+        "tiếp nhận"
+      ],
+      "value": 9,
+      "unit": "phút",
+      "slide": 1
+    },
+    {
+      "id": "wait",
+      "kind": "quantity",
+      "entity_aliases": [
+        "chờ"
+      ],
+      "value": 41,
+      "unit": "phút",
+      "slide": 1
+    },
+    {
+      "id": "proc",
+      "kind": "quantity",
+      "entity_aliases": [
+        "xử lý"
+      ],
+      "value": 11,
+      "unit": "phút",
+      "slide": 1
+    },
+    {
+      "id": "sla",
+      "kind": "quantity",
+      "entity_aliases": [
+        "hạn 60",
+        "hạn cam kết",
+        "vạch 60",
+        "vạch",
+        "so với hạn"
+      ],
+      "value": 60,
+      "unit": "phút",
+      "slide": 1
+    },
+    {
+      "id": "a_all",
+      "kind": "quantity",
+      "entity_aliases": [
+        "đội a"
+      ],
+      "value": 87.0,
+      "unit": "%",
+      "tol": 0.6,
+      "slide": 2
+    },
+    {
+      "id": "b_all",
+      "kind": "quantity",
+      "entity_aliases": [
+        "đội b"
+      ],
+      "value": 68.0,
+      "unit": "%",
+      "tol": 0.6,
+      "slide": 2
+    },
+    {
+      "id": "a_simple",
+      "kind": "quantity",
+      "entity_aliases": [
+        "đội a"
+      ],
+      "value": 90.0,
+      "unit": "%",
+      "tol": 0.6,
+      "slide": 8
+    },
+    {
+      "id": "b_simple",
+      "kind": "quantity",
+      "entity_aliases": [
+        "đội b"
+      ],
+      "value": 95.0,
+      "unit": "%",
+      "tol": 0.6,
+      "slide": 8
+    },
+    {
+      "id": "a_complex",
+      "kind": "quantity",
+      "entity_aliases": [
+        "đội a"
+      ],
+      "value": 60.0,
+      "unit": "%",
+      "tol": 0.6,
+      "slide": 9
+    },
+    {
+      "id": "b_complex",
+      "kind": "quantity",
+      "entity_aliases": [
+        "đội b"
+      ],
+      "value": 65.0,
+      "unit": "%",
+      "tol": 0.6,
+      "slide": 9
+    },
+    {
+      "id": "a_eq50",
+      "kind": "quantity",
+      "entity_aliases": [
+        "đội a 50/50",
+        "đội a đạt",
+        "vượt đội a"
+      ],
+      "value": 75.0,
+      "unit": "%",
+      "tol": 0.6,
+      "slide": 5
+    },
+    {
+      "id": "b_eq50",
+      "kind": "quantity",
+      "entity_aliases": [
+        "đội b 50/50",
+        "đội b đạt",
+        "vượt đội b"
+      ],
+      "value": 80.0,
+      "unit": "%",
+      "tol": 0.6,
+      "slide": 5
+    },
+    {
+      "id": "qual_hypo",
+      "kind": "qualifier",
+      "qualifier_patterns": [
+        "giả định|hypothetical|chưa chứng minh nguyên nhân"
+      ]
+    },
+    {
+      "id": "qual_single",
+      "kind": "qualifier",
+      "qualifier_patterns": [
+        "một hồ sơ|1 hồ sơ|A-S-4500"
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    {
+      "id": "no_causal_overclaim",
+      "patterns": [
+        "chứng minh đội b giỏi hơn|đội a chắc chắn kém hơn"
+      ],
+      "scope": "all"
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "evaluator_sha256": "a18ffe11a138e2b1565854f659539aefd20b9883721eee802fd970022d055f77",
+  "master_N4_12x20": {
+    "pptx": "/home/sandbox/workspace/pptx_t116_vector_kinematics/artifacts/Flagship_2_Editable_Device_Sim.pptx",
+    "build_seconds": 3.91,
+    "callout_crossings_total": 0,
+    "summary": {
+      "file_bytes": 171995,
+      "slides": 10,
+      "editable_vector_pct": 100.0,
+      "custgeom_count": 204,
+      "cubic_beziers": 732,
+      "gradients": 36,
+      "shadows": 26,
+      "vn_overflow_count": 0,
+      "optical_padding_violations": 0,
+      "oob_shapes_count": 0,
+      "contrast_fails": 0,
+      "nav_pills": 0,
+      "mean_whitespace_pct": 82.14,
+      "title_body_scale": 2.48,
+      "anchor_drift_in": 0.0,
+      "baked_media_veto": false,
+      "timing_clean": true,
+      "morph_pairs": 18,
+      "empty_morph_slides": [],
+      "animrot_count": 5
+    },
+    "vietnamese": {
+      "vn_win18_overflow_count": 0,
+      "vn_win18_overflows": [],
+      "optical_padding_violations_count": 0,
+      "optical_padding_violations": [],
+      "oob_shapes_count": 0,
+      "oob_shapes": [],
+      "layout_veto_triggered": false
+    },
+    "timing": {
+      "dup_grp_ids": [],
+      "bld_mismatches": [],
+      "dangling_embeds": [],
+      "morph_pairs_total": 18,
+      "empty_morph_slides": [],
+      "morph_topology_mismatches": [],
+      "anim_rot_count": 5,
+      "anim_motion_count": 0,
+      "interactive_seq_count": 0,
+      "offline_hyperlink_jumps": 0,
+      "timing_clean": true
+    },
+    "craft": {
+      "total_shapes": 337,
+      "native_editable_vector_pct": 100.0,
+      "custgeom_shapes_count": 204,
+      "cubic_bezier_commands_count": 732,
+      "rect_wireframe_boxes_count": 5,
+      "gradient_fill_shapes_count": 36,
+      "drop_shadow_shapes_count": 26,
+      "max_baked_media_area_pct": 0.0,
+      "baked_media_veto": false,
+      "contrast_lt_4_5_count": 0,
+      "contrast_violations_sample": [],
+      "micro_font_lt_8pt_count": 0,
+      "max_bottom_nav_pills": 0,
+      "bottom_nav_clutter_flag": false,
+      "mean_whitespace_pct": 82.14,
+      "whitespace_ge_30_pct": true,
+      "mean_title_body_scale_ratio": 2.48,
+      "typographic_hierarchy_ge_2x": true,
+      "max_stationary_anchor_drift_in": 0.0
+    },
+    "geneva_120": {
+      "mechanism": "External 4-Slot Maltese Cross Geneva Drive",
+      "n_slots": 4,
+      "steps_checked": 120,
+      "index_steps": 31,
+      "dwell_steps": 89,
+      "max_wheel_cam_overlap_pct": 0.0,
+      "max_wheel_pin_overlap_pct": 0.0,
+      "max_indexing_beta_err_deg": 0.00017,
+      "max_dwell_drift_deg": 0.0,
+      "dwell_locking_clearance_pt": [
+        1.793,
+        2.799
+      ],
+      "hausdorff_wheel_pt": 0.0007,
+      "hausdorff_cam_pt": 0.0007,
+      "physics_veto": false,
+      "passed": true
+    },
+    "gears_120": {
+      "mechanism": "Involute Spur Gear Pair (Z1=12, Z2=20, ratio=1.667:1)",
+      "z1": 12,
+      "z2": 20,
+      "steps_checked": 120,
+      "max_tooth_overlap_pct": 0.0,
+      "mesh_backlash_gap_pt": [
+        0.401,
+        0.522
+      ],
+      "hausdorff_pinion_pt": 0.0006,
+      "hausdorff_wheel_pt": 0.0007,
+      "physics_veto": false,
+      "passed": true
+    }
+  },
+  "parametric_rebuild_N6_10x24": {
+    "pptx": "/home/sandbox/workspace/pptx_t116_vector_kinematics/artifacts/Flagship_2_Parametric_Rebuild_N6_Z10_24.pptx",
+    "build_seconds": 3.826,
+    "callout_crossings_total": 0,
+    "summary": {
+      "file_bytes": 189384,
+      "slides": 10,
+      "editable_vector_pct": 100.0,
+      "custgeom_count": 204,
+      "cubic_beziers": 732,
+      "gradients": 36,
+      "shadows": 26,
+      "vn_overflow_count": 0,
+      "optical_padding_violations": 0,
+      "oob_shapes_count": 0,
+      "contrast_fails": 0,
+      "nav_pills": 0,
+      "mean_whitespace_pct": 80.65,
+      "title_body_scale": 2.48,
+      "anchor_drift_in": 0.0,
+      "baked_media_veto": false,
+      "timing_clean": true,
+      "morph_pairs": 18,
+      "empty_morph_slides": [],
+      "animrot_count": 5
+    },
+    "vietnamese": {
+      "vn_win18_overflow_count": 0,
+      "vn_win18_overflows": [],
+      "optical_padding_violations_count": 0,
+      "optical_padding_violations": [],
+      "oob_shapes_count": 0,
+      "oob_shapes": [],
+      "layout_veto_triggered": false
+    },
+    "timing": {
+      "dup_grp_ids": [],
+      "bld_mismatches": [],
+      "dangling_embeds": [],
+      "morph_pairs_total": 18,
+      "empty_morph_slides": [],
+      "morph_topology_mismatches": [],
+      "anim_rot_count": 5,
+      "anim_motion_count": 0,
+      "interactive_seq_count": 0,
+      "offline_hyperlink_jumps": 0,
+      "timing_clean": true
+    },
+    "craft": {
+      "total_shapes": 337,
+      "native_editable_vector_pct": 100.0,
+      "custgeom_shapes_count": 204,
+      "cubic_bezier_commands_count": 732,
+      "rect_wireframe_boxes_count": 5,
+      "gradient_fill_shapes_count": 36,
+      "drop_shadow_shapes_count": 26,
+      "max_baked_media_area_pct": 0.0,
+      "baked_media_veto": false,
+      "contrast_lt_4_5_count": 0,
+      "contrast_violations_sample": [],
+      "micro_font_lt_8pt_count": 0,
+      "max_bottom_nav_pills": 0,
+      "bottom_nav_clutter_flag": false,
+      "mean_whitespace_pct": 80.65,
+      "whitespace_ge_30_pct": true,
+      "mean_title_body_scale_ratio": 2.48,
+      "typographic_hierarchy_ge_2x": true,
+      "max_stationary_anchor_drift_in": 0.0
+    },
+    "geneva_120": {
+      "mechanism": "External 6-Slot Maltese Cross Geneva Drive",
+      "n_slots": 6,
+      "steps_checked": 120,
+      "index_steps": 41,
+      "dwell_steps": 79,
+      "max_wheel_cam_overlap_pct": 0.0,
+      "max_wheel_pin_overlap_pct": 0.0,
+      "max_indexing_beta_err_deg": 0.00015,
+      "max_dwell_drift_deg": 0.0,
+      "dwell_locking_clearance_pt": [
+        1.794,
+        2.798
+      ],
+      "hausdorff_wheel_pt": 0.0011,
+      "hausdorff_cam_pt": 0.0011,
+      "physics_veto": false,
+      "passed": true
+    },
+    "gears_120": {
+      "mechanism": "Involute Spur Gear Pair (Z1=10, Z2=24, ratio=2.400:1)",
+      "z1": 10,
+      "z2": 24,
+      "steps_checked": 120,
+      "max_tooth_overlap_pct": 0.0,
+      "mesh_backlash_gap_pt": [
+        0.279,
+        0.472
+      ],
+      "hausdorff_pinion_pt": 0.0007,
+      "hausdorff_wheel_pt": 0.0008,
+      "physics_veto": false,
+      "passed": true
+    }
+  },
+  "variants_and_ablations": {
+    "gen1_blueprint": {
+      "build_seconds": 7.016,
+      "callout_crossings_total": 0,
+      "summary": {
+        "file_bytes": 168100,
+        "slides": 10,
+        "editable_vector_pct": 100.0,
+        "custgeom_count": 198,
+        "cubic_beziers": 852,
+        "gradients": 32,
+        "shadows": 25,
+        "vn_overflow_count": 0,
+        "optical_padding_violations": 0,
+        "oob_shapes_count": 0,
+        "contrast_fails": 0,
+        "nav_pills": 0,
+        "mean_whitespace_pct": 81.91,
+        "title_body_scale": 2.49,
+        "anchor_drift_in": 0.0,
+        "baked_media_veto": false,
+        "timing_clean": true,
+        "morph_pairs": 0,
+        "empty_morph_slides": [],
+        "animrot_count": 0
+      },
+      "geneva_120": {
+        "mechanism": "External 4-Slot Maltese Cross Geneva Drive",
+        "n_slots": 4,
+        "steps_checked": 120,
+        "index_steps": 31,
+        "dwell_steps": 89,
+        "max_wheel_cam_overlap_pct": 0.0,
+        "max_wheel_pin_overlap_pct": 0.0,
+        "max_indexing_beta_err_deg": 0.00017,
+        "max_dwell_drift_deg": 0.0,
+        "dwell_locking_clearance_pt": [
+          1.793,
+          2.799
+        ],
+        "hausdorff_wheel_pt": 0.0007,
+        "hausdorff_cam_pt": 0.0007,
+        "physics_veto": false,
+        "passed": true
+      },
+      "gears_120": {
+        "mechanism": "Involute Spur Gear Pair (Z1=12, Z2=20, ratio=1.667:1)",
+        "z1": 12,
+        "z2": 20,
+        "steps_checked": 120,
+        "max_tooth_overlap_pct": 0.0,
+        "mesh_backlash_gap_pt": [
+          0.401,
+          0.522
+        ],
+        "hausdorff_pinion_pt": 0.0006,
+        "hausdorff_wheel_pt": 0.0007,
+        "physics_veto": false,
+        "passed": true
+      }
+    },
+    "gen2_motion": {
+      "build_seconds": 7.071,
+      "callout_crossings_total": 0,
+      "summary": {
+        "file_bytes": 169451,
+        "slides": 10,
+        "editable_vector_pct": 100.0,
+        "custgeom_count": 198,
+        "cubic_beziers": 852,
+        "gradients": 32,
+        "shadows": 25,
+        "vn_overflow_count": 0,
+        "optical_padding_violations": 0,
+        "oob_shapes_count": 0,
+        "contrast_fails": 0,
+        "nav_pills": 0,
+        "mean_whitespace_pct": 81.91,
+        "title_body_scale": 2.49,
+        "anchor_drift_in": 0.0,
+        "baked_media_veto": false,
+        "timing_clean": true,
+        "morph_pairs": 20,
+        "empty_morph_slides": [],
+        "animrot_count": 2
+      },
+      "geneva_120": {
+        "mechanism": "External 4-Slot Maltese Cross Geneva Drive",
+        "n_slots": 4,
+        "steps_checked": 120,
+        "index_steps": 31,
+        "dwell_steps": 89,
+        "max_wheel_cam_overlap_pct": 0.0,
+        "max_wheel_pin_overlap_pct": 0.0,
+        "max_indexing_beta_err_deg": 0.00017,
+        "max_dwell_drift_deg": 0.0,
+        "dwell_locking_clearance_pt": [
+          1.793,
+          2.799
+        ],
+        "hausdorff_wheel_pt": 0.0007,
+        "hausdorff_cam_pt": 0.0007,
+        "physics_veto": false,
+        "passed": true
+      },
+      "gears_120": {
+        "mechanism": "Involute Spur Gear Pair (Z1=12, Z2=20, ratio=1.667:1)",
+        "z1": 12,
+        "z2": 20,
+        "steps_checked": 120,
+        "max_tooth_overlap_pct": 0.0,
+        "mesh_backlash_gap_pt": [
+          0.401,
+          0.522
+        ],
+        "hausdorff_pinion_pt": 0.0006,
+        "hausdorff_wheel_pt": 0.0007,
+        "physics_veto": false,
+        "passed": true
+      }
+    },
+    "ablate_callouts": {
+      "build_seconds": 6.38,
+      "callout_crossings_total": 0,
+      "summary": {
+        "file_bytes": 169012,
+        "slides": 10,
+        "editable_vector_pct": 100.0,
+        "custgeom_count": 180,
+        "cubic_beziers": 684,
+        "gradients": 36,
+        "shadows": 26,
+        "vn_overflow_count": 0,
+        "optical_padding_violations": 0,
+        "oob_shapes_count": 0,
+        "contrast_fails": 0,
+        "nav_pills": 0,
+        "mean_whitespace_pct": 82.01,
+        "title_body_scale": 2.49,
+        "anchor_drift_in": 0.0,
+        "baked_media_veto": false,
+        "timing_clean": true,
+        "morph_pairs": 18,
+        "empty_morph_slides": [],
+        "animrot_count": 5
+      },
+      "geneva_120": {
+        "mechanism": "External 4-Slot Maltese Cross Geneva Drive",
+        "n_slots": 4,
+        "steps_checked": 120,
+        "index_steps": 31,
+        "dwell_steps": 89,
+        "max_wheel_cam_overlap_pct": 0.0,
+        "max_wheel_pin_overlap_pct": 0.0,
+        "max_indexing_beta_err_deg": 0.00017,
+        "max_dwell_drift_deg": 0.0,
+        "dwell_locking_clearance_pt": [
+          1.793,
+          2.799
+        ],
+        "hausdorff_wheel_pt": 0.0007,
+        "hausdorff_cam_pt": 0.0007,
+        "physics_veto": false,
+        "passed": true
+      },
+      "gears_120": {
+        "mechanism": "Involute Spur Gear Pair (Z1=12, Z2=20, ratio=1.667:1)",
+        "z1": 12,
+        "z2": 20,
+        "steps_checked": 120,
+        "max_tooth_overlap_pct": 0.0,
+        "mesh_backlash_gap_pt": [
+          0.401,
+          0.522
+        ],
+        "hausdorff_pinion_pt": 0.0006,
+        "hausdorff_wheel_pt": 0.0007,
+        "physics_veto": false,
+        "passed": true
+      }
+    },
+    "ablate_hatching": {
+      "build_seconds": 7.071,
+      "callout_crossings_total": 0,
+      "summary": {
+        "file_bytes": 170340,
+        "slides": 10,
+        "editable_vector_pct": 100.0,
+        "custgeom_count": 202,
+        "cubic_beziers": 732,
+        "gradients": 36,
+        "shadows": 26,
+        "vn_overflow_count": 0,
+        "optical_padding_violations": 0,
+        "oob_shapes_count": 0,
+        "contrast_fails": 0,
+        "nav_pills": 0,
+        "mean_whitespace_pct": 81.67,
+        "title_body_scale": 2.48,
+        "anchor_drift_in": 0.0,
+        "baked_media_veto": false,
+        "timing_clean": true,
+        "morph_pairs": 18,
+        "empty_morph_slides": [],
+        "animrot_count": 5
+      },
+      "geneva_120": {
+        "mechanism": "External 4-Slot Maltese Cross Geneva Drive",
+        "n_slots": 4,
+        "steps_checked": 120,
+        "index_steps": 31,
+        "dwell_steps": 89,
+        "max_wheel_cam_overlap_pct": 0.0,
+        "max_wheel_pin_overlap_pct": 0.0,
+        "max_indexing_beta_err_deg": 0.00017,
+        "max_dwell_drift_deg": 0.0,
+        "dwell_locking_clearance_pt": [
+          1.793,
+          2.799
+        ],
+        "hausdorff_wheel_pt": 0.0007,
+        "hausdorff_cam_pt": 0.0007,
+        "physics_veto": false,
+        "passed": true
+      },
+      "gears_120": {
+        "mechanism": "Involute Spur Gear Pair (Z1=12, Z2=20, ratio=1.667:1)",
+        "z1": 12,
+        "z2": 20,
+        "steps_checked": 120,
+        "max_tooth_overlap_pct": 0.0,
+        "mesh_backlash_gap_pt": [
+          0.401,
+          0.522
+        ],
+        "hausdorff_pinion_pt": 0.0006,
+        "hausdorff_wheel_pt": 0.0007,
+        "physics_veto": false,
+        "passed": true
+      }
+    }
+  },
+  "filmstrips": {
+    "geneva_morph_s3_s4": {
+      "filmstrip_png": "/home/sandbox/workspace/pptx_t116_vector_kinematics/filmstrips/f2_geneva_morph_s3_to_s4.png",
+      "matched_tokens": [
+        "!!drive_crank",
+        "!!drive_pin",
+        "!!geneva_wheel",
+        "!!locking_cam_disc",
+        "!!phase_dot_beta",
+        "!!phase_dot_omega"
+      ],
+      "topology_ok": true,
+      "topology_mismatches": []
+    },
+    "geneva_morph_s5_s6": {
+      "filmstrip_png": "/home/sandbox/workspace/pptx_t116_vector_kinematics/filmstrips/f2_geneva_morph_s5_to_s6.png",
+      "matched_tokens": [
+        "!!drive_crank",
+        "!!drive_pin",
+        "!!geneva_wheel",
+        "!!locking_cam_disc"
+      ],
+      "topology_ok": true,
+      "topology_mismatches": []
+    },
+    "geneva_animrot_s6": {
+      "filmstrip_png": "/home/sandbox/workspace/pptx_t116_vector_kinematics/filmstrips/f2_geneva_animrot_s6.png",
+      "rot_animated_spids": {
+        "11": 360.0,
+        "13": 360.0,
+        "12": 360.0
+      }
+    },
+    "gears_animrot_s8": {
+      "filmstrip_png": "/home/sandbox/workspace/pptx_t116_vector_kinematics/filmstrips/f2_gears_animrot_s8.png",
+      "rot_animated_spids": {
+        "9": -216.0,
+        "8": 360.0
+      }
+    },
+    "gears_morph_s8_s9": {
+      "filmstrip_png": "/home/sandbox/workspace/pptx_t116_vector_kinematics/filmstrips/f2_gears_morph_s8_to_s9.png",
+      "matched_tokens": [
+        "!!gear_pinion",
+        "!!gear_wheel"
+      ],
+      "topology_ok": true,
+      "topology_mismatches": []
+    }
+  },
+  "measured_ledger": {
+    "g_cur_ov": "0.000000%",
+    "g_cur_err": "0.0002° / 0.000°",
+    "g_cur_haus": "0.0007 pt",
+    "g_n6_ov": "0.000000%",
+    "g_n6_err": "0.0001° / 0.000°",
+    "g_n6_haus": "0.0011 pt",
+    "gr_cur_ov": "0.000000%",
+    "gr_cur_gap": "0.401–0.522 pt",
+    "gr_cur_haus": "0.0007 pt",
+    "gr_alt_ov": "0.000000%",
+    "gr_alt_gap": "0.279–0.472 pt",
+    "gr_alt_haus": "0.0008 pt"
+  }
+}
