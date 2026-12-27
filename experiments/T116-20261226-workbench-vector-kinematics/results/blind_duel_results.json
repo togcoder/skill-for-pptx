@@ -1,0 +1,35 @@
+{
+  "evaluator_sha256": "a18ffe11a138e2b1565854f659539aefd20b9883721eee802fd970022d055f77",
+  "protocol": "Swapped-Order A/B and B/A visual blind judging on Skia 2x HiDPI contact sheets + locked XML/physics audit",
+  "matchups": [
+    {
+      "matchup_id": "M1_Editorial_vs_Wireframe",
+      "Deck_Alpha": "T115_Candidate_X",
+      "Deck_Beta": "T116_Flagship_1",
+      "winner_AB": "Deck_Beta (T116_Flagship_1)",
+      "winner_BA": "Deck_Beta (T116_Flagship_1)",
+      "order_invariant": true,
+      "t116_won": true
+    },
+    {
+      "matchup_id": "M2_Editorial_vs_BakedMedia",
+      "Deck_Alpha": "T116_Flagship_1",
+      "Deck_Beta": "T113_CinemaV3",
+      "winner_AB": "Deck_Alpha (T116_Flagship_1)",
+      "winner_BA": "Deck_Alpha (T116_Flagship_1)",
+      "order_invariant": true,
+      "t116_won": true,
+      "nuance": "T113 CinemaV3 exhibits rich dark-mode cover lighting, but triggers D009 baked-media veto (36.75% >= 15%), 0 custGeom, 6 VN overflows, and 9 contrast fails."
+    },
+    {
+      "matchup_id": "M3_DeviceSim_vs_FakeGeneva",
+      "Deck_Alpha": "T115_Exp5A_Geneva",
+      "Deck_Beta": "T116_Flagship_2",
+      "winner_AB": "Deck_Beta (T116_Flagship_2)",
+      "winner_BA": "Deck_Beta (T116_Flagship_2)",
+      "order_invariant": true,
+      "t116_won": true
+    }
+  ],
+  "overall_t116_wins": "3/3 matchups (6/6 swapped-order evaluations, 0 order flips)"
+}

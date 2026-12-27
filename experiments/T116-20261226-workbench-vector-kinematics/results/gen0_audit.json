@@ -1,0 +1,561 @@
+{
+  "env": {
+    "soffice_path": null,
+    "libreoffice_available": false,
+    "pdftoppm_path": "/usr/bin/pdftoppm",
+    "skia_version": "144.1",
+    "shapely_available": true,
+    "evidence_rung_ceiling": "Rung 1-2 (OOXML XML + Shapely 120-step physics + Skia 2x HiDPI True-RGBA vector filmstrip); LibreOffice absent in container; Windows PowerPoint 16+ Rung 4-6 reserved for owner (D001)"
+  },
+  "evaluator_sha256": "a18ffe11a138e2b1565854f659539aefd20b9883721eee802fd970022d055f77",
+  "results": {
+    "T115_Candidate_X": {
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/blind_pair/Candidate_X.pptx",
+      "file_bytes": 67938,
+      "slides": 9,
+      "environment": {
+        "soffice_path": null,
+        "libreoffice_available": false,
+        "pdftoppm_path": "/usr/bin/pdftoppm",
+        "skia_version": "144.1",
+        "shapely_available": true,
+        "evidence_rung_ceiling": "Rung 1-2 (OOXML XML + Shapely 120-step physics + Skia 2x HiDPI True-RGBA vector filmstrip); LibreOffice absent in container; Windows PowerPoint 16+ Rung 4-6 reserved for owner (D001)"
+      },
+      "truth_audit": {
+        "status": "UNCHECKED",
+        "note": "No truth spec attached"
+      },
+      "layout_vn_overflow": {
+        "vn_win18_overflow_count": 3,
+        "vn_win18_overflows": [
+          {
+            "slide": 2,
+            "name": "auto_b2_val_A",
+            "text_preview": "\u0110\u1ed9i A: 87% (4.350/5.000)",
+            "needed_h_pt": 42.2,
+            "avail_h_pt": 31.7
+          },
+          {
+            "slide": 2,
+            "name": "auto_b2_val_B",
+            "text_preview": "\u0110\u1ed9i B: 68% (3.400/5.000)",
+            "needed_h_pt": 42.2,
+            "avail_h_pt": 31.7
+          },
+          {
+            "slide": 5,
+            "name": "TextBox 2",
+            "text_preview": "C\u00f9ng m\u1ed9t v\u1ea1ch 60 ph\u00fat: ph\u00e2n ranh \u0111i\u1ec1u 1 h\u1ed3 s\u01a1",
+            "needed_h_pt": 60.2,
+            "avail_h_pt": 54.7
+          }
+        ],
+        "optical_padding_violations_count": 1,
+        "optical_padding_violations": [
+          {
+            "slide": 1,
+            "name": "!!stage-wait",
+            "lIns_in": 0.1,
+            "rIns_in": 0.1
+          }
+        ],
+        "oob_shapes_count": 0,
+        "oob_shapes": [],
+        "layout_veto_triggered": true
+      },
+      "timing_and_morph": {
+        "dup_grp_ids": [],
+        "bld_mismatches": [],
+        "dangling_embeds": [],
+        "morph_pairs_total": 12,
+        "empty_morph_slides": [],
+        "morph_topology_mismatches": [],
+        "anim_rot_count": 0,
+        "anim_motion_count": 0,
+        "interactive_seq_count": 0,
+        "offline_hyperlink_jumps": 76,
+        "timing_clean": true
+      },
+      "vector_and_craft": {
+        "total_shapes": 246,
+        "native_editable_vector_pct": 100.0,
+        "custgeom_shapes_count": 0,
+        "cubic_bezier_commands_count": 0,
+        "rect_wireframe_boxes_count": 86,
+        "gradient_fill_shapes_count": 0,
+        "drop_shadow_shapes_count": 0,
+        "max_baked_media_area_pct": 0.0,
+        "baked_media_veto": false,
+        "contrast_lt_4_5_count": 1,
+        "contrast_violations_sample": [
+          {
+            "slide": 6,
+            "name": "Rounded Rectangle 24",
+            "text": "\u2190 L\u1ea7n ng\u01b0\u1ee3c H\u1ed3 s\u01a1 #A-S-4500",
+            "contrast": 3.95
+          }
+        ],
+        "micro_font_lt_8pt_count": 0,
+        "max_bottom_nav_pills": 8,
+        "bottom_nav_clutter_flag": true,
+        "mean_whitespace_pct": 79.99,
+        "whitespace_ge_30_pct": true,
+        "mean_title_body_scale_ratio": 2.29,
+        "typographic_hierarchy_ge_2x": true,
+        "max_stationary_anchor_drift_in": 4.81204
+      },
+      "skia_renders": {
+        "slide_count": 9,
+        "dpi": 150,
+        "slide_pngs": [
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_X/slide_01.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_X/slide_02.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_X/slide_03.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_X/slide_04.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_X/slide_05.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_X/slide_06.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_X/slide_07.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_X/slide_08.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_X/slide_09.png"
+        ],
+        "contact_sheet": "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_X/contact_sheet_skia.png",
+        "whitespace_pct_per_slide": [
+          67.81,
+          82.36,
+          78.6,
+          91.43,
+          91.88,
+          85.57,
+          90.38,
+          80.14,
+          51.75
+        ],
+        "mean_whitespace_pct": 79.99
+      }
+    },
+    "T115_Candidate_Y": {
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/blind_pair/Candidate_Y.pptx",
+      "file_bytes": 66933,
+      "slides": 9,
+      "environment": {
+        "soffice_path": null,
+        "libreoffice_available": false,
+        "pdftoppm_path": "/usr/bin/pdftoppm",
+        "skia_version": "144.1",
+        "shapely_available": true,
+        "evidence_rung_ceiling": "Rung 1-2 (OOXML XML + Shapely 120-step physics + Skia 2x HiDPI True-RGBA vector filmstrip); LibreOffice absent in container; Windows PowerPoint 16+ Rung 4-6 reserved for owner (D001)"
+      },
+      "truth_audit": {
+        "status": "UNCHECKED",
+        "note": "No truth spec attached"
+      },
+      "layout_vn_overflow": {
+        "vn_win18_overflow_count": 2,
+        "vn_win18_overflows": [
+          {
+            "slide": 2,
+            "name": "auto_s2_beacon_lbl",
+            "text_preview": "\u2193 H\u1ed3 s\u01a1 #A-S-4500 n\u1eb1m trong v\u00f9ng tr\u1ec5 (b\u1ea5m ch\u1ea5",
+            "needed_h_pt": 24.3,
+            "avail_h_pt": 15.8
+          },
+          {
+            "slide": 5,
+            "name": "auto_s5_title",
+            "text_preview": "M\u1ed9t v\u1ea1ch 60 ph\u00fat nay chia ranh gi\u1edbi gi\u1eefa \u0111i\u1ec1u",
+            "needed_h_pt": 59.5,
+            "avail_h_pt": 54.7
+          }
+        ],
+        "optical_padding_violations_count": 1,
+        "optical_padding_violations": [
+          {
+            "slide": 1,
+            "name": "!!stage-wait",
+            "lIns_in": 0.1,
+            "rIns_in": 0.1
+          }
+        ],
+        "oob_shapes_count": 0,
+        "oob_shapes": [],
+        "layout_veto_triggered": true
+      },
+      "timing_and_morph": {
+        "dup_grp_ids": [],
+        "bld_mismatches": [],
+        "dangling_embeds": [],
+        "morph_pairs_total": 10,
+        "empty_morph_slides": [],
+        "morph_topology_mismatches": [],
+        "anim_rot_count": 0,
+        "anim_motion_count": 0,
+        "interactive_seq_count": 0,
+        "offline_hyperlink_jumps": 76,
+        "timing_clean": true
+      },
+      "vector_and_craft": {
+        "total_shapes": 198,
+        "native_editable_vector_pct": 100.0,
+        "custgeom_shapes_count": 0,
+        "cubic_bezier_commands_count": 0,
+        "rect_wireframe_boxes_count": 93,
+        "gradient_fill_shapes_count": 0,
+        "drop_shadow_shapes_count": 0,
+        "max_baked_media_area_pct": 0.0,
+        "baked_media_veto": false,
+        "contrast_lt_4_5_count": 1,
+        "contrast_violations_sample": [
+          {
+            "slide": 6,
+            "name": "auto_S6_jump_fc",
+            "text": "\u2190 L\u1ea7n ng\u01b0\u1ee3c H\u1ed3 s\u01a1 #A-S-4500 (T",
+            "contrast": 4.37
+          }
+        ],
+        "micro_font_lt_8pt_count": 0,
+        "max_bottom_nav_pills": 8,
+        "bottom_nav_clutter_flag": true,
+        "mean_whitespace_pct": 81.6,
+        "whitespace_ge_30_pct": true,
+        "mean_title_body_scale_ratio": 2.48,
+        "typographic_hierarchy_ge_2x": true,
+        "max_stationary_anchor_drift_in": 4.80387
+      },
+      "skia_renders": {
+        "slide_count": 9,
+        "dpi": 150,
+        "slide_pngs": [
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_Y/slide_01.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_Y/slide_02.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_Y/slide_03.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_Y/slide_04.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_Y/slide_05.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_Y/slide_06.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_Y/slide_07.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_Y/slide_08.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_Y/slide_09.png"
+        ],
+        "contact_sheet": "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Candidate_Y/contact_sheet_skia.png",
+        "whitespace_pct_per_slide": [
+          82.22,
+          67.26,
+          67.25,
+          90.88,
+          91.89,
+          81.23,
+          87.75,
+          83.72,
+          82.23
+        ],
+        "mean_whitespace_pct": 81.6
+      }
+    },
+    "T115_Exp5A_Geneva": {
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec4_5_experiments/exp5a_M2_native_morph_5step.pptx",
+      "file_bytes": 37254,
+      "slides": 5,
+      "environment": {
+        "soffice_path": null,
+        "libreoffice_available": false,
+        "pdftoppm_path": "/usr/bin/pdftoppm",
+        "skia_version": "144.1",
+        "shapely_available": true,
+        "evidence_rung_ceiling": "Rung 1-2 (OOXML XML + Shapely 120-step physics + Skia 2x HiDPI True-RGBA vector filmstrip); LibreOffice absent in container; Windows PowerPoint 16+ Rung 4-6 reserved for owner (D001)"
+      },
+      "truth_audit": {
+        "status": "UNCHECKED",
+        "note": "No truth spec attached"
+      },
+      "layout_vn_overflow": {
+        "vn_win18_overflow_count": 0,
+        "vn_win18_overflows": [],
+        "optical_padding_violations_count": 5,
+        "optical_padding_violations": [
+          {
+            "slide": 1,
+            "name": "TextBox 8",
+            "lIns_in": 0.1,
+            "rIns_in": 0.1
+          },
+          {
+            "slide": 2,
+            "name": "TextBox 8",
+            "lIns_in": 0.1,
+            "rIns_in": 0.1
+          },
+          {
+            "slide": 3,
+            "name": "TextBox 8",
+            "lIns_in": 0.1,
+            "rIns_in": 0.1
+          },
+          {
+            "slide": 4,
+            "name": "TextBox 8",
+            "lIns_in": 0.1,
+            "rIns_in": 0.1
+          },
+          {
+            "slide": 5,
+            "name": "TextBox 8",
+            "lIns_in": 0.1,
+            "rIns_in": 0.1
+          }
+        ],
+        "oob_shapes_count": 0,
+        "oob_shapes": [],
+        "layout_veto_triggered": false
+      },
+      "timing_and_morph": {
+        "dup_grp_ids": [],
+        "bld_mismatches": [],
+        "dangling_embeds": [],
+        "morph_pairs_total": 20,
+        "empty_morph_slides": [],
+        "morph_topology_mismatches": [],
+        "anim_rot_count": 0,
+        "anim_motion_count": 0,
+        "interactive_seq_count": 0,
+        "offline_hyperlink_jumps": 0,
+        "timing_clean": true
+      },
+      "vector_and_craft": {
+        "total_shapes": 40,
+        "native_editable_vector_pct": 100.0,
+        "custgeom_shapes_count": 0,
+        "cubic_bezier_commands_count": 0,
+        "rect_wireframe_boxes_count": 5,
+        "gradient_fill_shapes_count": 0,
+        "drop_shadow_shapes_count": 0,
+        "max_baked_media_area_pct": 0.0,
+        "baked_media_veto": false,
+        "contrast_lt_4_5_count": 0,
+        "contrast_violations_sample": [],
+        "micro_font_lt_8pt_count": 0,
+        "max_bottom_nav_pills": 0,
+        "bottom_nav_clutter_flag": false,
+        "mean_whitespace_pct": 72.1,
+        "whitespace_ge_30_pct": true,
+        "mean_title_body_scale_ratio": 1.69,
+        "typographic_hierarchy_ge_2x": false,
+        "max_stationary_anchor_drift_in": 0.0
+      },
+      "skia_renders": {
+        "slide_count": 5,
+        "dpi": 150,
+        "slide_pngs": [
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Exp5A_Geneva/slide_01.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Exp5A_Geneva/slide_02.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Exp5A_Geneva/slide_03.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Exp5A_Geneva/slide_04.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Exp5A_Geneva/slide_05.png"
+        ],
+        "contact_sheet": "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T115_Exp5A_Geneva/contact_sheet_skia.png",
+        "whitespace_pct_per_slide": [
+          72.11,
+          72.09,
+          72.11,
+          72.08,
+          72.09
+        ],
+        "mean_whitespace_pct": 72.1
+      },
+      "geneva_120_audit": {
+        "passed": false,
+        "physics_veto": true,
+        "reason": "Missing required native <a:custGeom> parts on slide 1: wheel=False, locking_cam=False, drive_pin=False",
+        "steps_checked": 0,
+        "max_wheel_cam_overlap_pct": 100.0,
+        "max_wheel_pin_overlap_pct": 100.0
+      }
+    },
+    "T113_CinemaV3": {
+      "pptx": "/home/sandbox/workspace/pptx_csw_director_v4/sec8_rivals/Rival3_CinemaV3.pptx",
+      "file_bytes": 1527743,
+      "slides": 9,
+      "environment": {
+        "soffice_path": null,
+        "libreoffice_available": false,
+        "pdftoppm_path": "/usr/bin/pdftoppm",
+        "skia_version": "144.1",
+        "shapely_available": true,
+        "evidence_rung_ceiling": "Rung 1-2 (OOXML XML + Shapely 120-step physics + Skia 2x HiDPI True-RGBA vector filmstrip); LibreOffice absent in container; Windows PowerPoint 16+ Rung 4-6 reserved for owner (D001)"
+      },
+      "truth_audit": {
+        "status": "UNCHECKED",
+        "note": "No truth spec attached"
+      },
+      "layout_vn_overflow": {
+        "vn_win18_overflow_count": 6,
+        "vn_win18_overflows": [
+          {
+            "slide": 3,
+            "name": "t03_title",
+            "text_preview": "S\u1ed1 t\u1ed5ng th\u1ec3 t\u01b0\u1edfng nh\u01b0 \u0111\u00e3 ng\u00e3 ng\u0169\nKhi g\u1ed9p c\u1ea3 5",
+            "needed_h_pt": 121.4,
+            "avail_h_pt": 110.0
+          },
+          {
+            "slide": 5,
+            "name": "t05_title",
+            "text_preview": "\u0110\u1ed9i A nh\u1eadn 90% \u0110\u01a1n gi\u1ea3n; \u0110\u1ed9i B g\u00e1nh 90% Ph\u1ee9c ",
+            "needed_h_pt": 154.2,
+            "avail_h_pt": 110.0
+          },
+          {
+            "slide": 6,
+            "name": "t06_title",
+            "text_preview": "Gi\u1ea3 \u0111\u1ecbnh 50/50 \u0111\u1ea3o chi\u1ec1u, nh\u01b0ng ch\u01b0a ch\u1ee9ng mi",
+            "needed_h_pt": 113.4,
+            "avail_h_pt": 87.0
+          },
+          {
+            "slide": 7,
+            "name": "t07_title",
+            "text_preview": "Ki\u1ec3m ch\u1ee9ng gi\u1ea3 thuy\u1ebft kh\u00e2u Ch\u1edd 41 ph\u00fat\nC\u1ea7n ph",
+            "needed_h_pt": 165.0,
+            "avail_h_pt": 110.0
+          },
+          {
+            "slide": 8,
+            "name": "t08_title",
+            "text_preview": "V\u00ec sao 75% vs 80% v\u1eabn ch\u01b0a ch\u1ee9ng minh n\u0103ng l\u1ef1",
+            "needed_h_pt": 167.7,
+            "avail_h_pt": 110.0
+          },
+          {
+            "slide": 9,
+            "name": "t09_epilogue",
+            "text_preview": "\u0110o \u0111\u00fang ph\u00e2n t\u1ea7ng tr\u01b0\u1edbc khi h\u00e0nh \u0111\u1ed9ng\nH\u00f3a gi\u1ea3",
+            "needed_h_pt": 162.6,
+            "avail_h_pt": 135.0
+          }
+        ],
+        "optical_padding_violations_count": 0,
+        "optical_padding_violations": [],
+        "oob_shapes_count": 0,
+        "oob_shapes": [],
+        "layout_veto_triggered": true
+      },
+      "timing_and_morph": {
+        "dup_grp_ids": [],
+        "bld_mismatches": [],
+        "dangling_embeds": [],
+        "morph_pairs_total": 2,
+        "empty_morph_slides": [
+          4
+        ],
+        "morph_topology_mismatches": [],
+        "anim_rot_count": 0,
+        "anim_motion_count": 0,
+        "interactive_seq_count": 0,
+        "offline_hyperlink_jumps": 0,
+        "timing_clean": false
+      },
+      "vector_and_craft": {
+        "total_shapes": 137,
+        "native_editable_vector_pct": 94.89,
+        "custgeom_shapes_count": 0,
+        "cubic_bezier_commands_count": 0,
+        "rect_wireframe_boxes_count": 4,
+        "gradient_fill_shapes_count": 0,
+        "drop_shadow_shapes_count": 0,
+        "max_baked_media_area_pct": 36.75,
+        "baked_media_veto": false,
+        "contrast_lt_4_5_count": 9,
+        "contrast_violations_sample": [
+          {
+            "slide": 2,
+            "name": "t02_kicker",
+            "text": "PH\u1ea6N 01 \u00b7 GI\u1ea2I PH\u1eaaU 1 H\u1ed2 S\u01a0 MI",
+            "contrast": 1.02
+          },
+          {
+            "slide": 5,
+            "name": "t05_kicker",
+            "text": "PH\u1ea6N 02 \u00b7 C\u01a0 CH\u1ebe L\u1ec6CH C\u01a0 C\u1ea4U T",
+            "contrast": 4.45
+          },
+          {
+            "slide": 5,
+            "name": "t05_title",
+            "text": "T\u1ef7 tr\u1ecdng \u0111\u1ea7u v\u00e0o \u0111\u1ed1i ngh\u1ecbch l\u00e0",
+            "contrast": 4.45
+          },
+          {
+            "slide": 5,
+            "name": "t05_st0",
+            "text": "4,500 / 500",
+            "contrast": 4.45
+          },
+          {
+            "slide": 5,
+            "name": "t05_st1",
+            "text": "500 / 4,500",
+            "contrast": 4.45
+          },
+          {
+            "slide": 6,
+            "name": "t06_col0",
+            "text": "75%",
+            "contrast": 3.18
+          },
+          {
+            "slide": 6,
+            "name": "t06_col1",
+            "text": "80%",
+            "contrast": 3.18
+          },
+          {
+            "slide": 6,
+            "name": "t06_col2",
+            "text": "Ch\u01b0a \u0111\u1ee7",
+            "contrast": 3.18
+          },
+          {
+            "slide": 9,
+            "name": "t09_tl2",
+            "text": "03 \u00b7 GI\u1eee K\u1ef6 LU\u1eacT NH\u00c2N QU\u1ea2",
+            "contrast": 2.92
+          }
+        ],
+        "micro_font_lt_8pt_count": 0,
+        "max_bottom_nav_pills": 0,
+        "bottom_nav_clutter_flag": false,
+        "mean_whitespace_pct": 71.55,
+        "whitespace_ge_30_pct": true,
+        "mean_title_body_scale_ratio": 3.23,
+        "typographic_hierarchy_ge_2x": true,
+        "max_stationary_anchor_drift_in": 0.0
+      },
+      "skia_renders": {
+        "slide_count": 9,
+        "dpi": 150,
+        "slide_pngs": [
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T113_CinemaV3/slide_01.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T113_CinemaV3/slide_02.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T113_CinemaV3/slide_03.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T113_CinemaV3/slide_04.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T113_CinemaV3/slide_05.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T113_CinemaV3/slide_06.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T113_CinemaV3/slide_07.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T113_CinemaV3/slide_08.png",
+          "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T113_CinemaV3/slide_09.png"
+        ],
+        "contact_sheet": "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen0_baseline/renders/T113_CinemaV3/contact_sheet_skia.png",
+        "whitespace_pct_per_slide": [
+          62.68,
+          83.62,
+          54.02,
+          86.95,
+          71.2,
+          57.67,
+          43.91,
+          91.95,
+          91.93
+        ],
+        "mean_whitespace_pct": 71.55
+      }
+    }
+  }
+}

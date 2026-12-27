@@ -1,0 +1,35 @@
+[
+  {
+    "matchup_id": "M1_Editorial_vs_Wireframe",
+    "Deck_Alpha_identity": "T115_Candidate_X",
+    "Deck_Beta_identity": "T116_Flagship_1",
+    "Deck_Alpha_pptx": "M1_Editorial_vs_Wireframe_Deck_Alpha.pptx",
+    "Deck_Beta_pptx": "M1_Editorial_vs_Wireframe_Deck_Beta.pptx",
+    "Deck_Alpha_bytes": 67938,
+    "Deck_Beta_bytes": 65373,
+    "Order_AB_png": "M1_Editorial_vs_Wireframe_Order_AB.png",
+    "Order_BA_png": "M1_Editorial_vs_Wireframe_Order_BA.png"
+  },
+  {
+    "matchup_id": "M2_Editorial_vs_BakedMedia",
+    "Deck_Alpha_identity": "T116_Flagship_1",
+    "Deck_Beta_identity": "T113_CinemaV3",
+    "Deck_Alpha_pptx": "M2_Editorial_vs_BakedMedia_Deck_Alpha.pptx",
+    "Deck_Beta_pptx": "M2_Editorial_vs_BakedMedia_Deck_Beta.pptx",
+    "Deck_Alpha_bytes": 65373,
+    "Deck_Beta_bytes": 1527743,
+    "Order_AB_png": "M2_Editorial_vs_BakedMedia_Order_AB.png",
+    "Order_BA_png": "M2_Editorial_vs_BakedMedia_Order_BA.png"
+  },
+  {
+    "matchup_id": "M3_DeviceSim_vs_FakeGeneva",
+    "Deck_Alpha_identity": "T115_Exp5A_Geneva",
+    "Deck_Beta_identity": "T116_Flagship_2",
+    "Deck_Alpha_pptx": "M3_DeviceSim_vs_FakeGeneva_Deck_Alpha.pptx",
+    "Deck_Beta_pptx": "M3_DeviceSim_vs_FakeGeneva_Deck_Beta.pptx",
+    "Deck_Alpha_bytes": 37254,
+    "Deck_Beta_bytes": 171995,
+    "Order_AB_png": "M3_DeviceSim_vs_FakeGeneva_Order_AB.png",
+    "Order_BA_png": "M3_DeviceSim_vs_FakeGeneva_Order_BA.png"
+  }
+]

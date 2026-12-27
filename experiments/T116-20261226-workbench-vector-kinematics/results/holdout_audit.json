@@ -1,0 +1,151 @@
+{
+  "guide_sha256": "c6fc289635b1c2465a7e40a458ac89f59ff0702319cbefb049b13c0c37d23ad8",
+  "evaluator_sha256": "a18ffe11a138e2b1565854f659539aefd20b9883721eee802fd970022d055f77",
+  "domains": {
+    "H1_Static_Grid_Storage": {
+      "control_build_s": 1.735,
+      "treatment_build_s": 0.245,
+      "control": {
+        "file_bytes": 33697,
+        "slides": 4,
+        "editable_vector_pct": 100.0,
+        "custgeom_count": 0,
+        "cubic_beziers": 0,
+        "rect_wireframes": 27,
+        "gradients": 0,
+        "vn_overflow_count": 0,
+        "optical_padding_violations": 7,
+        "contrast_fails": 0,
+        "nav_pills": 4,
+        "mean_whitespace_pct": 91.91,
+        "title_body_scale": 1.81,
+        "timing_clean": true,
+        "morph_pairs": 0,
+        "animrot_count": 0
+      },
+      "treatment": {
+        "file_bytes": 40842,
+        "slides": 4,
+        "editable_vector_pct": 100.0,
+        "custgeom_count": 54,
+        "cubic_beziers": 150,
+        "rect_wireframes": 4,
+        "gradients": 0,
+        "vn_overflow_count": 0,
+        "optical_padding_violations": 0,
+        "contrast_fails": 1,
+        "nav_pills": 0,
+        "mean_whitespace_pct": 81.79,
+        "title_body_scale": 2.56,
+        "timing_clean": true,
+        "morph_pairs": 0,
+        "animrot_count": 0
+      },
+      "blind_mapping": {
+        "Alpha": "Control",
+        "Beta": "Treatment"
+      }
+    },
+    "H2_MixEffect_Hospital_Triage": {
+      "control_build_s": 0.237,
+      "treatment_build_s": 0.217,
+      "control": {
+        "file_bytes": 33525,
+        "slides": 4,
+        "editable_vector_pct": 100.0,
+        "custgeom_count": 0,
+        "cubic_beziers": 0,
+        "rect_wireframes": 22,
+        "gradients": 0,
+        "vn_overflow_count": 0,
+        "optical_padding_violations": 6,
+        "contrast_fails": 0,
+        "nav_pills": 4,
+        "mean_whitespace_pct": 96.41,
+        "title_body_scale": 2.22,
+        "timing_clean": true,
+        "morph_pairs": 0,
+        "animrot_count": 0
+      },
+      "treatment": {
+        "file_bytes": 37609,
+        "slides": 4,
+        "editable_vector_pct": 100.0,
+        "custgeom_count": 19,
+        "cubic_beziers": 34,
+        "rect_wireframes": 9,
+        "gradients": 0,
+        "vn_overflow_count": 0,
+        "optical_padding_violations": 0,
+        "contrast_fails": 4,
+        "nav_pills": 0,
+        "mean_whitespace_pct": 80.94,
+        "title_body_scale": 3.08,
+        "timing_clean": true,
+        "morph_pairs": 0,
+        "animrot_count": 0
+      },
+      "blind_mapping": {
+        "Alpha": "Treatment",
+        "Beta": "Control"
+      }
+    },
+    "H3_Unseen_Scotch_Yoke": {
+      "control_build_s": 0.242,
+      "treatment_build_s": 0.362,
+      "control": {
+        "file_bytes": 33641,
+        "slides": 4,
+        "editable_vector_pct": 100.0,
+        "custgeom_count": 0,
+        "cubic_beziers": 0,
+        "rect_wireframes": 20,
+        "gradients": 0,
+        "vn_overflow_count": 0,
+        "optical_padding_violations": 0,
+        "contrast_fails": 0,
+        "nav_pills": 4,
+        "mean_whitespace_pct": 92.53,
+        "title_body_scale": 2.22,
+        "timing_clean": true,
+        "morph_pairs": 0,
+        "animrot_count": 0
+      },
+      "treatment": {
+        "file_bytes": 61666,
+        "slides": 4,
+        "editable_vector_pct": 100.0,
+        "custgeom_count": 72,
+        "cubic_beziers": 320,
+        "rect_wireframes": 0,
+        "gradients": 12,
+        "vn_overflow_count": 0,
+        "optical_padding_violations": 0,
+        "contrast_fails": 0,
+        "nav_pills": 0,
+        "mean_whitespace_pct": 92.24,
+        "title_body_scale": 2.67,
+        "timing_clean": true,
+        "morph_pairs": 15,
+        "animrot_count": 2
+      },
+      "blind_mapping": {
+        "Alpha": "Control",
+        "Beta": "Treatment"
+      },
+      "scotch_yoke_120_control": {
+        "passed": false,
+        "physics_veto": true,
+        "reason": "Missing !!yoke_slider or !!crank_pin"
+      },
+      "scotch_yoke_120_treatment": {
+        "mechanism": "Scotch Yoke Harmonic Slider",
+        "steps_checked": 120,
+        "max_pin_yoke_overlap_pct": 0.0,
+        "max_harmonic_x_err_pt": 4e-05,
+        "physics_veto": false,
+        "passed": true
+      }
+    }
+  }
+}

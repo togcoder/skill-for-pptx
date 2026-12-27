@@ -1,0 +1,49 @@
+{
+  "campaign": "T116-20261226-workbench-vector-kinematics",
+  "branch": "work/T116-workbench-vector-kinematics",
+  "status": "COMPLETED_READY_FOR_PR",
+  "evaluator_sha256": "a18ffe11a138e2b1565854f659539aefd20b9883721eee802fd970022d055f77",
+  "guide_sha256": "c6fc289635b1c2465a7e40a458ac89f59ff0702319cbefb049b13c0c37d23ad8",
+  "flagship_1": {
+    "pptx": "artifacts/Flagship_1_Editorial_61st_Minute.pptx",
+    "bytes": 65373,
+    "build_seconds": 3.296,
+    "truth_status": "CORRECT",
+    "truth_counts": {
+      "CORRECT": 14,
+      "WRONG": 0,
+      "UNCHECKED": 0
+    },
+    "mutations_passed": "12/12",
+    "three_way_merges_passed": "3/3",
+    "editable_vector_pct": 100.0,
+    "custgeom_count": 122,
+    "vn_overflows": 0,
+    "optical_padding_violations": 0,
+    "contrast_fails": 0
+  },
+  "flagship_2": {
+    "pptx": "artifacts/Flagship_2_Editable_Device_Sim.pptx",
+    "rebuild_pptx": "artifacts/Flagship_2_Parametric_Rebuild_N6_Z10_24.pptx",
+    "bytes": 171995,
+    "rebuild_bytes": 189384,
+    "build_seconds": 3.91,
+    "rebuild_seconds": 3.826,
+    "geneva_n4_120_passed": true,
+    "gears_12x20_120_passed": true,
+    "geneva_n6_120_passed": true,
+    "gears_10x24_120_passed": true,
+    "editable_vector_pct": 100.0,
+    "custgeom_count": 204,
+    "vn_overflows": 0,
+    "optical_padding_violations": 0,
+    "contrast_fails": 0,
+    "callout_crossings_total": 0
+  },
+  "blind_duel": "3/3 matchups (6/6 swapped-order evaluations, 0 order flips)",
+  "holdout_3domain_transfer": {
+    "H1_Static_Grid_Storage": "Treatment wins 2/2 (0 opt_pad, 0 pills)",
+    "H2_MixEffect_Hospital_Triage": "Treatment wins 2/2 (0 opt_pad, 0 pills)",
+    "H3_Unseen_Scotch_Yoke": "Treatment wins 2/2 + 120-step Shapely PASSED (0.0% ov, 4e-05 pt err) vs Control physics_veto"
+  }
+}

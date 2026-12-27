@@ -1,0 +1,394 @@
+{
+  "build_seconds": 3.296,
+  "eval": {
+    "pptx": "/home/sandbox/workspace/pptx_t116_vector_kinematics/artifacts/Flagship_1_Editorial_61st_Minute.pptx",
+    "file_bytes": 65373,
+    "slides": 9,
+    "environment": {
+      "soffice_path": null,
+      "libreoffice_available": false,
+      "pdftoppm_path": "/usr/bin/pdftoppm",
+      "skia_version": "144.1",
+      "shapely_available": true,
+      "evidence_rung_ceiling": "Rung 1-2 (OOXML XML + Shapely 120-step physics + Skia 2x HiDPI True-RGBA vector filmstrip); LibreOffice absent in container; Windows PowerPoint 16+ Rung 4-6 reserved for owner (D001)"
+    },
+    "truth_audit": {
+      "status": "UNCHECKED",
+      "note": "No truth spec attached"
+    },
+    "layout_vn_overflow": {
+      "vn_win18_overflow_count": 0,
+      "vn_win18_overflows": [],
+      "optical_padding_violations_count": 0,
+      "optical_padding_violations": [],
+      "oob_shapes_count": 0,
+      "oob_shapes": [],
+      "layout_veto_triggered": false
+    },
+    "timing_and_morph": {
+      "dup_grp_ids": [],
+      "bld_mismatches": [],
+      "dangling_embeds": [],
+      "morph_pairs_total": 12,
+      "empty_morph_slides": [],
+      "morph_topology_mismatches": [],
+      "anim_rot_count": 0,
+      "anim_motion_count": 0,
+      "interactive_seq_count": 0,
+      "offline_hyperlink_jumps": 10,
+      "timing_clean": true
+    },
+    "vector_and_craft": {
+      "total_shapes": 267,
+      "native_editable_vector_pct": 100.0,
+      "custgeom_shapes_count": 122,
+      "cubic_bezier_commands_count": 304,
+      "rect_wireframe_boxes_count": 9,
+      "gradient_fill_shapes_count": 29,
+      "drop_shadow_shapes_count": 23,
+      "max_baked_media_area_pct": 0.0,
+      "baked_media_veto": false,
+      "contrast_lt_4_5_count": 0,
+      "contrast_violations_sample": [],
+      "micro_font_lt_8pt_count": 0,
+      "max_bottom_nav_pills": 0,
+      "bottom_nav_clutter_flag": false,
+      "mean_whitespace_pct": 84.6,
+      "whitespace_ge_30_pct": true,
+      "mean_title_body_scale_ratio": 2.91,
+      "typographic_hierarchy_ge_2x": true,
+      "max_stationary_anchor_drift_in": 0.0
+    },
+    "skia_renders": {
+      "slide_count": 9,
+      "dpi": 192,
+      "slide_pngs": [
+        "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen4_flagship1/renders/slide_01.png",
+        "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen4_flagship1/renders/slide_02.png",
+        "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen4_flagship1/renders/slide_03.png",
+        "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen4_flagship1/renders/slide_04.png",
+        "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen4_flagship1/renders/slide_05.png",
+        "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen4_flagship1/renders/slide_06.png",
+        "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen4_flagship1/renders/slide_07.png",
+        "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen4_flagship1/renders/slide_08.png",
+        "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen4_flagship1/renders/slide_09.png"
+      ],
+      "contact_sheet": "/home/sandbox/workspace/pptx_t116_vector_kinematics/gen4_flagship1/renders/contact_sheet_skia.png",
+      "whitespace_pct_per_slide": [
+        83.97,
+        91.86,
+        75.9,
+        94.72,
+        49.27,
+        95.38,
+        88.05,
+        92.82,
+        89.45
+      ],
+      "mean_whitespace_pct": 84.6
+    }
+  },
+  "truth": {
+    "pptx": "/home/sandbox/workspace/pptx_t116_vector_kinematics/artifacts/Flagship_1_Editorial_61st_Minute.pptx",
+    "overall_status": "CORRECT",
+    "counts": {
+      "CORRECT": 14,
+      "WRONG": 0,
+      "UNCHECKED": 0
+    },
+    "cheats": [],
+    "fact_results": [
+      {
+        "id": "intake",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "wait",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0, 0])"
+      },
+      {
+        "id": "proc",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "sla",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0, 0, 0])"
+      },
+      {
+        "id": "a_all",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0, 0, 0])"
+      },
+      {
+        "id": "b_all",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0, 0, 0])"
+      },
+      {
+        "id": "a_simple",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "b_simple",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "a_complex",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "b_complex",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0])"
+      },
+      {
+        "id": "a_eq50",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0, 0])"
+      },
+      {
+        "id": "b_eq50",
+        "kind": "quantity",
+        "status": "CORRECT",
+        "detail": "Verified on slide (beats=[0, 0])"
+      },
+      {
+        "id": "qual_hypo",
+        "kind": "qualifier",
+        "status": "CORRECT",
+        "detail": "Qualifier visible on slide (beats=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])"
+      },
+      {
+        "id": "qual_single",
+        "kind": "qualifier",
+        "status": "CORRECT",
+        "detail": "Qualifier visible on slide (beats=[0, 0, 0, 0, 0, 0, 0, 0, 0])"
+      }
+    ],
+    "forbidden_hits": []
+  },
+  "mutations_passed": 12,
+  "mutations_total": 12,
+  "mutations": [
+    {
+      "id": "M01_baseline_codex_10k",
+      "passed": true,
+      "counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {}
+    },
+    {
+      "id": "M02_conclusion_flip_A_wins_both",
+      "passed": true,
+      "counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {}
+    },
+    {
+      "id": "M03_mix_flip_overall_flips_B",
+      "passed": true,
+      "counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {}
+    },
+    {
+      "id": "M04_zero_denominator_0_of_0",
+      "passed": true,
+      "counts": {
+        "CORRECT": 13,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {}
+    },
+    {
+      "id": "M05_missing_stage_unknown",
+      "passed": true,
+      "counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {}
+    },
+    {
+      "id": "M06_explicit_zero_wait_9_0_11",
+      "passed": true,
+      "counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {}
+    },
+    {
+      "id": "M07_exact_tie_all_groups",
+      "passed": true,
+      "counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {}
+    },
+    {
+      "id": "M08_long_vietnamese_labels",
+      "passed": true,
+      "counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {}
+    },
+    {
+      "id": "M09_phrasing_rewrite",
+      "passed": true,
+      "counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {}
+    },
+    {
+      "id": "M10_manual_sticky_note_preserved",
+      "passed": true,
+      "counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {
+        "preserved_shapes": 1,
+        "preserved_styles": 0,
+        "conflicts_flagged": []
+      }
+    },
+    {
+      "id": "M11_manual_formatting_preserved",
+      "passed": true,
+      "counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {
+        "preserved_shapes": 0,
+        "preserved_styles": 1,
+        "conflicts_flagged": []
+      }
+    },
+    {
+      "id": "M12_semantic_conflict_flagged",
+      "passed": true,
+      "counts": {
+        "CORRECT": 14,
+        "WRONG": 0,
+        "UNCHECKED": 0
+      },
+      "forbidden": 0,
+      "cheats": 0,
+      "vn_overflows": 0,
+      "merge_info": {
+        "preserved_shapes": 0,
+        "preserved_styles": 0,
+        "conflicts_flagged": [
+          "Slide 3: Ghi chú thủ công nói Đội B thắng cả hai nhóm, mâu thuẫn dữ liệu mới (Đội A thắng cả hai nhóm)."
+        ]
+      }
+    }
+  ],
+  "ablations": {
+    "Full_Gen4_Master": {
+      "custgeom_shapes": 122,
+      "cubic_beziers": 304,
+      "gradients": 29,
+      "shadows": 23,
+      "title_body_ratio": 2.91,
+      "whitespace_pct": 84.14,
+      "contrast_fails": 0,
+      "vn_overflows": 0
+    },
+    "Ablate_CustGeom_NoCurves": {
+      "custgeom_shapes": 118,
+      "cubic_beziers": 288,
+      "gradients": 24,
+      "shadows": 22,
+      "title_body_ratio": 2.91,
+      "whitespace_pct": 84.29,
+      "contrast_fails": 0,
+      "vn_overflows": 0
+    },
+    "Ablate_Editorial_Craft": {
+      "custgeom_shapes": 113,
+      "cubic_beziers": 304,
+      "gradients": 29,
+      "shadows": 23,
+      "title_body_ratio": 2.68,
+      "whitespace_pct": 86.08,
+      "contrast_fails": 3,
+      "vn_overflows": 0
+    }
+  }
+}
