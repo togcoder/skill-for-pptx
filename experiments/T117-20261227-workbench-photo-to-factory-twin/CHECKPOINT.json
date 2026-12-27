@@ -1,0 +1,39 @@
+{
+  "task_id": "T117",
+  "branch": "work/T117-workbench-photo-to-factory-twin",
+  "domain": "3d/cross/pptx",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-12-27T15:44:36.921252+00:00",
+  "locked_evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+  "locked_guide_sha256": "7a982cedb22caeceab3c06102c5feb99416f36874582719463c8b11aff4e817e",
+  "gen4_4gates_passed": true,
+  "gen4_metrics": {
+    "heldout_full_iou": 0.9877,
+    "heldout_subgroup_mean_iou": 0.9575,
+    "max_keypoint_error_mm": 1.3991,
+    "mean_keypoint_error_mm": 1.1098,
+    "part_count": 55,
+    "sharp_12tri_box_pct": 0.0,
+    "floating_parts_count": 0,
+    "penetration_steps_pct": 0.0,
+    "min_pin_radial_clearance_mm": 0.2916,
+    "max_pu_contact_err_mm": 0.0,
+    "des_max_conservation_error": 0
+  },
+  "holdouts": {
+    "h1_rotary_cam_ho_iou": 0.9721,
+    "h1_rotary_cam_max_kp_mm": 2.985,
+    "h1_rotary_cam_mean_kp_mm": 0.94,
+    "h1_rotary_cam_pen_pct": 0.0,
+    "h2_packaging_rework_passed": true,
+    "h2_control_shock35_error_pct": 27.18
+  },
+  "artifacts": {
+    "html_bytes": 451012,
+    "glb_bytes": 667952,
+    "xml_bytes": 18415,
+    "stl_count": 55,
+    "stl_total_bytes": 1294420,
+    "pptx_bytes": 1152635
+  }
+}

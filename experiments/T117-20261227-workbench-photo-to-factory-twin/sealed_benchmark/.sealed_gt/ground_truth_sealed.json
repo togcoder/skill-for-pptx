@@ -1,0 +1,309 @@
+{
+  "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+  "gt_params": {
+    "tslot_size_mm": 40.0,
+    "frame_inner_w_mm": 244.0,
+    "frame_height_mm": 336.0,
+    "base_depth_mm": 228.0,
+    "base_thick_mm": 14.0,
+    "cyl_body_w_mm": 60.0,
+    "cyl_body_h_mm": 78.0,
+    "guide_x_mm": 68.0,
+    "table_w_mm": 236.0,
+    "table_d_mm": 192.0,
+    "table_z_bot_mm": 52.0,
+    "table_thick_mm": 16.0,
+    "bore_xy_mm": [
+      4.5,
+      -3.0
+    ],
+    "bore_r_mm": 44.0,
+    "pocket_angle_deg": 34.0,
+    "pins": [
+      {
+        "id": "P1",
+        "x": -76.5,
+        "y": 54.0,
+        "pom_top_z": 110.0
+      },
+      {
+        "id": "P2",
+        "x": 81.0,
+        "y": 58.5,
+        "pom_top_z": 110.0
+      },
+      {
+        "id": "P3",
+        "x": -69.0,
+        "y": -57.0,
+        "pom_top_z": 98.0
+      },
+      {
+        "id": "P4",
+        "x": 74.5,
+        "y": -52.5,
+        "pom_top_z": 98.0
+      }
+    ],
+    "pin_radius_mm": 3.0,
+    "pin_protrude_mm": 15.0,
+    "ear_hole_radius_mm": 3.32,
+    "ear_thick_mm": 6.0,
+    "press_stroke_mm": 46.0,
+    "workpiece_lift_mm": 30.0,
+    "carrier_z_open_bot_mm": 212.0,
+    "carrier_thick_mm": 14.0
+  },
+  "gt_sites_mm": {
+    "bore_center": [
+      4.5,
+      -3.0,
+      68.0
+    ],
+    "pin_top_P1": [
+      -76.5,
+      54.0,
+      125.0
+    ],
+    "pom_seat_P1": [
+      -76.5,
+      54.0,
+      110.0
+    ],
+    "pu_foot_open_P1": [
+      -76.5,
+      54.0,
+      162.0
+    ],
+    "pu_foot_closed_P1": [
+      -76.5,
+      54.0,
+      116.0
+    ],
+    "pin_top_P2": [
+      81.0,
+      58.5,
+      125.0
+    ],
+    "pom_seat_P2": [
+      81.0,
+      58.5,
+      110.0
+    ],
+    "pu_foot_open_P2": [
+      81.0,
+      58.5,
+      162.0
+    ],
+    "pu_foot_closed_P2": [
+      81.0,
+      58.5,
+      116.0
+    ],
+    "pin_top_P3": [
+      -69.0,
+      -57.0,
+      113.0
+    ],
+    "pom_seat_P3": [
+      -69.0,
+      -57.0,
+      98.0
+    ],
+    "pu_foot_open_P3": [
+      -69.0,
+      -57.0,
+      150.0
+    ],
+    "pu_foot_closed_P3": [
+      -69.0,
+      -57.0,
+      104.0
+    ],
+    "pin_top_P4": [
+      74.5,
+      -52.5,
+      113.0
+    ],
+    "pom_seat_P4": [
+      74.5,
+      -52.5,
+      98.0
+    ],
+    "pu_foot_open_P4": [
+      74.5,
+      -52.5,
+      150.0
+    ],
+    "pu_foot_closed_P4": [
+      74.5,
+      -52.5,
+      104.0
+    ]
+  },
+  "gt_part_count": 55,
+  "cameras": [
+    {
+      "name": "view_01_iso_overview",
+      "split": "train",
+      "state": "open_seated",
+      "pos_mm": [
+        405.0,
+        -455.0,
+        385.0
+      ],
+      "target_mm": [
+        0.0,
+        0.0,
+        175.0
+      ],
+      "xyaxes": [
+        0.7469562727224301,
+        0.6648731658298555,
+        -0.0,
+        -0.21669833720651763,
+        0.24345121834312472,
+        0.9453958614988637
+      ],
+      "fovy_deg": 42.0,
+      "q_press_mm": 0.0,
+      "q_wp_mm": 0.0,
+      "hide_workpiece": false
+    },
+    {
+      "name": "view_02_table_closeup_empty",
+      "split": "train",
+      "state": "empty_table",
+      "pos_mm": [
+        0.0,
+        -185.0,
+        335.0
+      ],
+      "target_mm": [
+        0.0,
+        0.0,
+        92.0
+      ],
+      "xyaxes": [
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.7956571554269708,
+        0.6057472170946074
+      ],
+      "fovy_deg": 42.0,
+      "q_press_mm": 0.0,
+      "q_wp_mm": 0.0,
+      "hide_workpiece": true
+    },
+    {
+      "name": "view_03_cylinder_head_closeup",
+      "split": "train",
+      "state": "open_seated",
+      "pos_mm": [
+        -225.0,
+        -345.0,
+        345.0
+      ],
+      "target_mm": [
+        0.0,
+        0.0,
+        255.0
+      ],
+      "xyaxes": [
+        0.8376105968386142,
+        -0.5462677805469224,
+        0.0,
+        0.11661201259468082,
+        0.17880508597851055,
+        0.9769495277376593
+      ],
+      "fovy_deg": 40.0,
+      "q_press_mm": 0.0,
+      "q_wp_mm": 0.0,
+      "hide_workpiece": false
+    },
+    {
+      "name": "view_04_feet_pin_contact",
+      "split": "train",
+      "state": "clamped_closed",
+      "pos_mm": [
+        220.0,
+        -255.0,
+        168.0
+      ],
+      "target_mm": [
+        0.0,
+        0.0,
+        118.0
+      ],
+      "xyaxes": [
+        0.7571567291791885,
+        0.6532332565467508,
+        -0.0,
+        -0.09592896060761835,
+        0.11119038615883038,
+        0.9891583960835556
+      ],
+      "fovy_deg": 38.0,
+      "q_press_mm": null,
+      "q_wp_mm": 0.0,
+      "hide_workpiece": false
+    },
+    {
+      "name": "view_05_heldout_rear_iso",
+      "split": "heldout",
+      "state": "open_seated",
+      "pos_mm": [
+        -405.0,
+        445.0,
+        375.0
+      ],
+      "target_mm": [
+        0.0,
+        0.0,
+        172.0
+      ],
+      "xyaxes": [
+        -0.7395639529423028,
+        -0.67308629425086,
+        0.0,
+        0.21516654722849082,
+        -0.23641756423871207,
+        0.9475284123830822
+      ],
+      "fovy_deg": 42.0,
+      "q_press_mm": 0.0,
+      "q_wp_mm": 0.0,
+      "hide_workpiece": false
+    },
+    {
+      "name": "view_06_heldout_low_side",
+      "split": "heldout",
+      "state": "clamped_closed",
+      "pos_mm": [
+        430.0,
+        95.0,
+        185.0
+      ],
+      "target_mm": [
+        0.0,
+        0.0,
+        168.0
+      ],
+      "xyaxes": [
+        -0.21572809341270846,
+        0.9764534754469962,
+        0.0,
+        -0.0376669287359582,
+        -0.008321763325386113,
+        0.9992556983749238
+      ],
+      "fovy_deg": 40.0,
+      "q_press_mm": null,
+      "q_wp_mm": 0.0,
+      "hide_workpiece": false
+    }
+  ]
+}

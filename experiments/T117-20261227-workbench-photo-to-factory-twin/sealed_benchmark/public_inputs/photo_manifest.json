@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "T117_Station3_Pneumatic_Press_Sealed_MultiView",
+  "evaluator_sha256": "dc0a2d80536dd0beceb55d0747ba4faa2e3368f0d97a45380574953d4abf0bb1",
+  "known_scale_reference": {
+    "component": "industrial_4040_tslot_extrusion_width",
+    "value_mm": 40.0,
+    "note": "Only known metric reference; all other dimensions, hole/pin coordinates, heights, and stroke must be recovered from the 4 input photographs."
+  },
+  "machine_topology_hint": {
+    "gantry_columns": 2,
+    "pneumatic_cylinder": 1,
+    "linear_guide_shafts": 2,
+    "locating_pins_count": 4,
+    "pu_pressing_feet_count": 4,
+    "kinematic_joints": [
+      "press_slide (vertical Z)",
+      "workpiece_lift (vertical Z)"
+    ]
+  },
+  "input_photos": [
+    {
+      "filename": "view_01_iso_overview.png",
+      "state": "open_seated",
+      "width_px": 800,
+      "height_px": 600,
+      "exif_fovy_deg": 42.0
+    },
+    {
+      "filename": "view_02_table_closeup_empty.png",
+      "state": "empty_table",
+      "width_px": 800,
+      "height_px": 600,
+      "exif_fovy_deg": 42.0
+    },
+    {
+      "filename": "view_03_cylinder_head_closeup.png",
+      "state": "open_seated",
+      "width_px": 800,
+      "height_px": 600,
+      "exif_fovy_deg": 40.0
+    },
+    {
+      "filename": "view_04_feet_pin_contact.png",
+      "state": "clamped_closed",
+      "width_px": 800,
+      "height_px": 600,
+      "exif_fovy_deg": 38.0
+    }
+  ]
+}
