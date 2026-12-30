@@ -12,6 +12,12 @@ were true at the time. Task IDs and their branches are listed in
 
 
 
+## T110 [cross] English front page with real before/after pictures — 2026-12-30
+
+- `README.md` leads with the problem, a before/after picture of the T093 pair rendered by PowerPoint 16,
+  and what an agent learns to do. All earlier links are kept; `README.vi.md` is unchanged.
+- Documentation only; no new evidence about the skill.
+
 ## T109 [pptx] PowerPoint vision, research and contribution handoff — 2026-12-15
 
 - [Development brief](PPTX_VISION.md) and [research method](PPTX_RESEARCH.md) for accurate,
